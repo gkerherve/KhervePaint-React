@@ -15,6 +15,10 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 - `node scripts/library/sheet.mjs <library> [material] out.png` draws a contact
   sheet of a library. Look at it after changing objects.
 
+- A release: `gh workflow run windows.yml --ref dev`, wait for it, then
+  `scripts/release.sh NOTES.md` (builds the Mac DMG, publishes both as `v<N>`).
+  The app shows the notes' lines as "what is new".
+
 ## Layout
 
 - `src/core/paint/` — the drawing model, no UI. `paintModel` (items as plain

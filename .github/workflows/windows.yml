@@ -1,0 +1,47 @@
+# KhervePaint-React — GPL-3.0-or-later. See LICENSE.
+# The Windows installer: tested, built, installed and started. Runs on a v<N>
+# tag or by hand; the installer is the run's artifact. The Mac DMG is built on
+# a Mac (scripts/release.sh, which also publishes): no paid macOS runner.
+name: Windows installer
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 23, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: npm ci
+      - run: npx tsc -b
+      - run: npx vitest run
+      - run: npx tauri build --bundles nsis
+      - run: cargo test --release --lib
+        working-directory: src-tauri
+      - name: Install it and start it
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/kPaint/*.exe" | Where-Object Name -notlike 'unins*' | Select-Object -First 1
+          if (-not $exe) { throw 'nothing was installed' }
+          $p = Start-Process $exe.FullName -PassThru
+          Start-Sleep 20
+          if ($p.HasExited) { throw "it stopped by itself with $($p.ExitCode)" }
+          $p.Refresh(); "Running: $($exe.Name), window '$($p.MainWindowTitle)'"
+          if (-not $p.MainWindowTitle) { throw 'no window' }
+          Stop-Process $p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          retention-days: 7
+          if-no-files-found: error
