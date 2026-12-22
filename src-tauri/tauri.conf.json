@@ -1,0 +1,103 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "kPaint",
+  "version": "../package.json",
+  "identifier": "com.kerherve.khervepaint",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5178",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "kPaint",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 760,
+        "minHeight": 500,
+        "resizable": true,
+        "center": true,
+        "dragDropEnabled": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 14,
+          "y": 20
+        },
+        "visible": false
+      },
+      {
+        "label": "splash",
+        "url": "index.html#splash",
+        "title": "kPaint",
+        "width": 640,
+        "height": 404,
+        "resizable": false,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg",
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "kpaint"
+        ],
+        "name": "KhervePaint drawing",
+        "description": "KhervePaint drawing",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "svg"
+        ],
+        "name": "SVG drawing",
+        "description": "SVG drawing",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "publisher": "Gwilherm Kerherve",
+    "shortDescription": "Scientific drawing: figures, apparatus, molecules and 3D",
+    "copyright": "Gwilherm Kerherve",
+    "category": "GraphicsAndDesign",
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+// KhervePaint-React — scientific drawing (Rust + React).
+// Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import './App.css'
+import App from './App.tsx'
+import { ErrorBoundary } from './ui/ErrorBoundary.tsx'
+import { blankScene, confirmDiscard, openFile, startTitleService } from './app/file.ts'
+import { getState, setState } from './app/store.ts'
+import { resetHistory } from './app/doc.ts'
+import * as doc from './app/doc.ts'
+import { runAction } from './app/actions.tsx'
+import { isTauri, launchArgs, onOpenFiles, openedFiles, pageLog } from './platform/tauri.ts'
+import { Splash, SPLASH_HASH, splashStep } from './ui/Splash.tsx'
+
+// Errors go to the page log too: a desktop build has no console.
+window.addEventListener('error', e => pageLog('error:', e.error ?? e.message))
+window.addEventListener('unhandledrejection', e => pageLog('unhandled rejection:', e.reason))
+for (const level of ['error', 'warn'] as const) {
+  const orig = console[level].bind(console)
+  console[level] = (...args: unknown[]) => { orig(...args); pageLog(`console.${level}:`, ...args) }
+}
+
+// The scripts that take the guide's pictures (scripts/guide) read the
+// store; the shipped app never exposes it.
+if (location.protocol === 'file:' || import.meta.env.DEV) Object.assign(window, { __kpaint: { getState, setState, runAction, doc } })
+
+const splash = location.hash === SPLASH_HASH
+if (splash) {
+  // The start-up splash window (tauri.conf.json): the card on a clear page.
+  for (const el of [document.documentElement, document.body]) el.style.background = 'transparent'
+  document.body.style.margin = '0'
+  document.body.style.overflow = 'hidden'
+  createRoot(document.getElementById('root')!).render(<Splash />)
+} else {
+  // The saved theme before the first paint, so nothing flashes light.
+  document.documentElement.dataset.theme = getState().settings.theme
+  createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><App /></ErrorBoundary></StrictMode>)
+  {
+    const scene = blankScene()
+    const pt = scene.dpi / 72
+    setState({ scene, style: { ...getState().style, pen: { color: '#ff1a1a1a', width: pt }, size: 9 * pt } })
+  }
+  resetHistory()
+  startTitleService()
+  void splashStep('Building the window')
+  // The main window appears and the splash goes once the drawing or the
+  // start page is there.
+  void start().finally(() => splashStep('Ready'))
+}
+
+async function start() {
+  // A drawing given to the app (a double-click in Finder / Explorer) opens;
+  // else the start page, unless it was turned off: then a blank page.
+  void splashStep('Opening the drawing')
+  const drawing = (l: string[]) => l.find(a => /\.(svg|kpaint)$/i.test(a))
+  const file = drawing([...await openedFiles(), ...await launchArgs()])
+  void onOpenFiles(() => { void openedFiles().then(l => { const f = drawing(l); if (f) void openFile(f) }) })
+  if (file && await openFile(file)) return
+  if (getState().settings.showStart) setState({ start: true, startBack: false })
+}
+
+// Closing with unsaved changes asks first (MainWindow.closeEvent).
+if (splash) { /* the splash has nothing to save */ } else if (isTauri) {
+  void import('@tauri-apps/api/window').then(({ getCurrentWindow }) => {
+    const win = getCurrentWindow()
+    void win.onCloseRequested(async e => {
+      if (!(await confirmDiscard())) e.preventDefault()
+    })
+  })
+} else {
+  window.addEventListener('beforeunload', e => { if (document.title.endsWith('•')) e.preventDefault() })
+}

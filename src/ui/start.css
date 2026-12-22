@@ -1,0 +1,98 @@
+/* KhervePaint-React — GPL-3.0-or-later. See LICENSE.
+   The start page (StartPage.tsx), with kSlide's measures
+   (kherveslide/start_page.py) in kPaint's gold: an 84 px rail, 36 px page
+   margins, 168 x 94 cards, 46 px recent rows, a bottom bar. */
+.start-page { --sp-accent: var(--kp-accent); --sp-link: var(--kp-accent-text); --sp-rail: var(--kp-bar);
+  --sp-pick: var(--kp-pick); --sp-hover: var(--kp-hover);
+  --sp-ink: #222222; --sp-muted: #666666; --sp-hint: #5c5c5c; --sp-line: #ececec; --sp-rule: #d6d6d6; --sp-field: #c8c8c8;
+  --sp-row-hover: #f2f2f2; --sp-bg: #ffffff;
+  flex: 1 1 0; min-height: 0; display: flex; background: var(--sp-bg); color: var(--sp-ink); outline: none; }
+:root[data-theme='dark'] .start-page { --sp-ink: #e6e6e6; --sp-muted: #a0a0a0; --sp-hint: #a8a8a8; --sp-line: #333;
+  --sp-rule: #484848; --sp-field: #555; --sp-row-hover: #2a2d31; --sp-bg: var(--base); }
+
+/* The rail: the app icon, Home / New / Open, Back at the foot. */
+.sp-rail { flex: 0 0 84px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px;
+  box-sizing: border-box; background: var(--sp-rail); --icon-ink: #fff; --icon-blue: #fff; --icon-paper: var(--sp-rail);
+  --icon-tint: rgba(255, 255, 255, .18); }
+.sp-logo { margin-bottom: 10px; border-radius: 8px; }
+.sp-rail-btn { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px;
+  border: none; border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.sp-rail-btn:hover { background: rgba(255, 255, 255, .16); }
+.sp-rail-btn.on { background: rgba(0, 0, 0, .24); }
+.sp-fill { flex: 1; }
+
+.sp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sp-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 36px; display: flex; flex-direction: column; gap: 12px; }
+.sp-scroll > * { flex: 0 0 auto; }
+.sp-title-row { display: flex; align-items: center; }
+.sp-title-row h1 { margin: 0; font-size: 22px; font-weight: 400; color: var(--sp-ink); }
+.sp-search { margin-left: auto; width: 300px; display: flex; align-items: center; gap: 6px; padding: 0 6px; box-sizing: border-box;
+  border: 1px solid var(--sp-field); border-radius: 4px; background: var(--sp-bg); color: var(--sp-muted); }
+.sp-search:focus-within { border-color: var(--sp-accent); }
+.sp-search input { flex: 1; min-width: 0; height: 28px; border: none; outline: none; background: transparent; color: var(--sp-ink); font: inherit; }
+.start-page h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--sp-ink); }
+.start-page h2.sp-gap { margin-top: 6px; }
+.sp-head-row { display: flex; align-items: center; }
+.sp-link { margin-left: auto; padding: 2px 4px; border: none; background: transparent; color: var(--sp-link); font: inherit; cursor: pointer; white-space: pre; }
+.sp-link:hover { text-decoration: underline; }
+.sp-hint { margin: 0; color: var(--sp-hint); line-height: 1.35; }
+.sp-muted { color: var(--sp-muted); }
+
+/* The cards: a picture over its name, as kSlide's theme row. */
+.sp-cards { display: flex; flex-wrap: wrap; margin: 0 -8px; }
+.sp-card { width: 184px; margin: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 4px 10px;
+  border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--sp-ink); font: inherit; font-size: 13px;
+  cursor: pointer; }
+.sp-card:hover { background: var(--sp-hover); }
+.sp-card.picked { background: var(--sp-pick); }
+.sp-card.later { opacity: .55; cursor: default; }
+.sp-card.later:hover { background: transparent; }
+.sp-thumb { display: block; flex: 0 0 auto; }
+.sp-card-label { text-align: center; line-height: 1.25; }
+
+/* Recommended: the drawing edited last. */
+.sp-recommended { width: 260px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px 12px;
+  box-sizing: border-box; border: 1px solid var(--sp-rule); border-radius: 8px; background: var(--sp-bg); color: var(--sp-ink);
+  font: inherit; text-align: left; cursor: pointer; }
+.sp-recommended:hover { border-color: var(--sp-accent); }
+.sp-rec-thumb { width: 234px; height: 132px; display: grid; place-items: center; background: #f3f3f3; border: 1px solid #e3e3e3; box-sizing: border-box; }
+:root[data-theme='dark'] .sp-rec-thumb { background: #2a2a2a; border-color: #3a3a3a; }
+
+/* Recents: icon, name over its folder, last opened. */
+.sp-recents { display: flex; flex-direction: column; }
+.sp-rrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; width: 100%; min-height: 46px;
+  padding: 0 2px; box-sizing: border-box; border: none; border-bottom: 1px solid var(--sp-line); background: transparent;
+  color: var(--sp-ink); font: inherit; text-align: left; cursor: pointer; }
+button.sp-rrow:hover { background: var(--sp-row-hover); }
+.sp-rhead { min-height: 0; padding: 4px 2px; border-bottom-color: var(--sp-rule); color: var(--sp-muted); cursor: default; }
+.sp-none { color: var(--sp-muted); cursor: default; }
+.sp-rname { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sp-rname > span { display: flex; flex-direction: column; min-width: 0; }
+.sp-rname b { font-weight: 400; }
+.sp-rname b, .sp-rname small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-rname small { font-size: 13px; color: var(--sp-ink); }
+.sp-rwhen { color: var(--sp-ink); white-space: nowrap; padding-right: 8px; }
+.sp-rrow.missing { cursor: default; }
+.sp-rrow.missing, .sp-rrow.missing .sp-rname small, .sp-rrow.missing .sp-rwhen { color: var(--sp-muted); }
+.sp-rrow.missing img { opacity: .5; }
+
+.sp-open-row { display: flex; gap: 8px; }
+.sp-plain, .sp-create { min-width: 96px; padding: 6px 14px; border-radius: 4px; font: inherit; cursor: pointer; }
+.sp-plain { border: 1px solid var(--sp-field); background: var(--sp-bg); color: var(--sp-ink); }
+.sp-plain:hover { border-color: var(--sp-accent); }
+.sp-create { border: 1px solid var(--sp-accent); background: var(--sp-accent); color: #fff; }
+.sp-create:hover { border-color: var(--kp-bar); background: var(--kp-bar); }
+
+/* The bottom bar: show at start, Cancel, Create. */
+.sp-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 10px 24px 10px 36px;
+  border-top: 1px solid #e1e1e1; background: var(--sp-bg); color: #444; }
+:root[data-theme='dark'] .sp-bar { border-top-color: #3a3a3a; color: var(--sp-ink); }
+.sp-bar label { display: flex; align-items: center; gap: 2px; }
+.sp-recommended > span:last-child { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.start-page input[type='checkbox'] { accent-color: var(--kp-accent); }
+
+.sp-page { display: grid; place-items: center; width: 168px; height: 96px; border: 1px solid var(--sp-line); border-radius: 5px; background: #e4e2dc; overflow: hidden; }
+.sp-page i { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.sp-page img { max-width: 160px; max-height: 90px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+:root[data-theme='dark'] .sp-page { background: #3a3a38; }
+.sp-card-label small { display: block; margin-top: 2px; color: var(--sp-muted); font-size: 12px; }

@@ -1,0 +1,53 @@
+# Chemistry
+
+![The Chemistry tab](images/tab-chemistry.png)
+
+## Molecules
+
+![Finding a molecule](images/molecule.png)
+
+**Molecule** finds a compound by name or formula, from almost 700. You can
+also type a **SMILES** string, for example `CC(=O)Oc1ccccc1C(=O)O`, and kPaint
+builds the molecule. Choose how to draw it, then place it.
+
+The same molecule can be shown in six ways. **Draw As** changes it at any time:
+
+![Ethanol in six drawings](images/molecules.png)
+
+A molecule drawn as balls and sticks turns as every 3D object does: double-click
+and drag.
+
+## Drawing a structure by hand
+
+![A structure drawn bond by bond](images/skeleton.png)
+
+1. Click a **ring** and place it.
+2. Choose a **bond** and drag from a corner. Bonds keep the same length and steps of 30°.
+3. Click an **atom**, then click the end of a bond to label it.
+
+**Chain** draws bond after bond as you click. Esc ends it.
+
+## Reactions
+
+![Balancing a combustion](images/reaction.png)
+
+**Reaction** draws a whole scheme from one line of text. Write names or
+formulas:
+
+- `ethanol + O2 -> CO2 + H2O`
+- `acetic acid + ethanol <=>[H2SO4] ethyl acetate + water`
+- `MnO4^- + Fe^2+ + H+ -> Mn^2+ + Fe^3+ + H2O`
+
+**Balance** finds the coefficients, and counts the charges too. What is in
+square brackets after the arrow is written above it; a second pair goes below.
+Write a state after a compound, such as `H2O(g)`.
+
+Double-click a reaction on the page to change it.
+
+## Crystals
+
+![Unit cells](images/crystals.png)
+
+**Crystal structures** has the common ones, such as FCC, rock salt, diamond and
+perovskite; **Lattice systems** has the lattices. **Unit Cells** stacks several
+cells into a block.

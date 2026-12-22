@@ -1,0 +1,39 @@
+# Welcome to kPaint
+
+kPaint draws scientific figures: diagrams of experiments, device
+cross-sections, graphical abstracts, molecules, crystals and reactions. It is
+part of the Kherve office, beside kBook, kTeX, kSlide, kSheet and kCAD.
+
+![A graphical abstract made in kPaint](images/figure-abstract.png)
+
+What makes it a scientist's drawing program:
+
+- **More than 1200 ready objects.** Glassware, vacuum parts, optics,
+  materials, biology, circuits, process plant, flowcharts, molecules and
+  crystals. All are drawn as vectors, so they stay sharp at any size.
+- **Real 3D objects.** Drag a solid, a molecule or a crystal to turn it, at
+  any time.
+- **Pages that fit your journal.** A new drawing has the width of a journal
+  column, and lengths are in millimetres.
+- **Files that open anywhere.** A drawing is an ordinary SVG file.
+
+## Your first figure
+
+1. Start kPaint. On the start page, double-click **ACS — double column**.
+2. In the **Objects** panel at the left, click *Beaker*, then click on the page.
+3. Press <kbd>A</kbd> and drag an arrow away from it.
+4. Press <kbd>T</kbd>, click under the beaker and type its name.
+5. Press **Ctrl+S** (⌘S on a Mac) to save, or **Ctrl+E** to export a picture.
+
+On a Mac, read **⌘** wherever this guide says **Ctrl**.
+
+## The start page
+
+![The start page](images/start.png)
+
+The start page offers page sizes, finished examples and your recent drawings.
+**Examples** in the left bar shows all of them: six figures made of kPaint's
+objects, and 21 labelled schematics of laboratory techniques, from XPS to HPLC.
+An example opens as a new drawing, so change it as you like.
+
+To start with a blank page instead, untick *Show this page when kPaint starts*.

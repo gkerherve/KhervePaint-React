@@ -1,0 +1,51 @@
+# kPaint — notes for Claude
+
+kPaint (small k) is the scientific drawing app of the Kherve office: Tauri 2 +
+React 19 + TypeScript, the successor of the Python KhervePaint
+(`../KhervePaint`). Its look and shell follow kBook (`../KherveBook-React`).
+
+## Commands
+
+- `npm run tauri dev`; `npm run dev` alone serves the page on port 5178.
+- `npx tsc -b` and `npx vitest run` before every commit.
+- `npm run tauri build -- --debug --bundles app` for a quick Mac app.
+- `node scripts/guide/shots.mjs [names]` retakes the guide's pictures (needs
+  `npm run dev`; set KPAINT_PORT to run several at once).
+- `node scripts/icon/make.mjs [icon|splash]`, then `npx tauri icon public/icon.png`.
+- `node scripts/library/sheet.mjs <library> [material] out.png` draws a contact
+  sheet of a library. Look at it after changing objects.
+
+## Layout
+
+- `src/core/paint/` — the drawing model, no UI. `paintModel` (items as plain
+  objects, geometry), `paintSvg` (SVG and JSON reading and writing), `paintOps`
+  (what tools do), `paintAtoms` (atom labels on bonds), `paintRender`, `paintPdf`.
+- `src/core/symbols/` — the object libraries, one file each; `kit.ts` has the
+  drawing helpers and the shared palette.
+- `src/core/three/` — meshes, solids, materials, turning.
+- `src/core/mol/` — compounds, SMILES, 2D and 3D drawing, crystals, reactions.
+- `src/app/` — state (`store`), undo (`doc`), commands (`actions`), files,
+  the object catalog, examples (`figures`).
+- `src/canvas/` — the page: mouse, tools, handles, guides.
+- `src/ui/` — title bar, ribbon (`ribbonModel` lists it), panels, dialogs, guide.
+- `src-tauri/src/` — window and file access.
+- `docs/user-guide/NN-*.md` — the guide, shown in the app as it is.
+
+## Rules
+
+- **Undo**: every finished action that changes the drawing calls `capture()`
+  once. It keeps whole snapshots, so only what is in them comes back.
+- **Properties**: a new item property goes in both `itemToDict`/`itemFromDict`
+  and the SVG writer and reader, with a round-trip test.
+- **Files**: SVG, with our extras under the `kp:` prefix. Older files must open.
+- **Guide**: change it with the feature it describes, pictures too.
+- Files stay near 1500 lines; new source files carry the GPL notice.
+- Commit on `dev`, subject `v<N>: <type>: …` (feat fix refactor style docs perf),
+  under 70 characters, the body says why, no `Co-Authored-By`. Push at once.
+  N is the commit count + 192, where the Python app stopped; `.githooks` checks
+  it and sets package.json (`git config core.hooksPath .githooks`).
+
+## Not carried over from the Python app
+
+MCP server, AI chat, translations, in-app updates, tilting single crystal cells,
+building a molecule atom by atom in 3D (SMILES instead).
