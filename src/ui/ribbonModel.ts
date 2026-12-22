@@ -156,6 +156,7 @@ const cmds: Command[] = [
   { id: 'repr_menu', text: 'Draw molecules as', ribbon: 'Draw As', icon: 'skeletal', popup: 'instant', tooltip: 'How the picked molecules, and new ones, are drawn', menu: REPR_MODES.map(([id, t]) => item(t, `repr:${id}`)) },
   ...CRYSTAL_CATEGORIES.map(([name, names], i): Command => ({ id: `crystals_${i}`, text: name, icon: 'thumb', iconArg: `crystal:${names[i ? 2 : 5]}`, popup: 'instant', menu: names.map((n: string) => item(crystalLabel(n), `place:crystal:${n}`, 'thumb', `crystal:${n}`)) })),
   { id: 'cells_menu', text: 'Unit cells', ribbon: 'Unit Cells', icon: 'thumb', iconArg: 'crystal:simple_cubic', popup: 'instant', tooltip: 'Stack several cells', menu: ['1x1x1', '2x1x1', '2x2x1', '2x2x2', '3x2x1', '3x3x1', '3x3x3'].map(c => item(c.replace(/x/g, ' × '), `cells:${c}`)) },
+  { id: 'tilt_cells', text: 'Tilt cells…', ribbon: 'Tilt Cells', icon: 'tilt', tooltip: 'Turn single cells of the picked crystal; their neighbours bend to follow' },
   // Pictures
   { id: 'crop', text: 'Crop', icon: 'crop', checkable: true }, { id: 'remove_bg', text: 'Remove background', ribbon: 'Remove Background', icon: 'remove_bg', tooltip: 'Clear the plain colour round the subject' },
   { id: 'edit_label', text: 'Edit text', ribbon: 'Edit Text', icon: 'text', shortcut: 'F2', tooltip: 'Type in the shape' },
@@ -277,7 +278,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   // Shown while one such object is picked.
   { name: '3D Object', context: 'solid', groups: [TURN, { label: 'Look', large: ['materials', { widget: 'solidcolor' }] }, { label: 'Edit', large: ['explode', 'save_object', 'export'] }] },
   { name: 'Molecule', context: 'molecule', groups: [{ label: 'Show', large: ['repr_menu'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
-  { name: 'Crystal', context: 'crystal', groups: [{ label: 'Lattice', large: ['cells_menu'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
+  { name: 'Crystal', context: 'crystal', groups: [{ label: 'Lattice', large: ['cells_menu', 'tilt_cells'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Reaction', context: 'reaction', groups: [{ label: 'Reaction', large: ['edit_reaction'] }, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Picture', context: 'image', groups: [{ label: 'Picture', large: ['crop', 'remove_bg'] }, { label: 'Turn & Flip', large: ['rotate_l', 'rotate_r', 'flip_h', 'flip_v'] }] },
   { name: 'Shape', context: 'shape', groups: [{ label: 'Shape', large: ['points', 'edit_label'] }, { label: 'Line', large: [{ widget: 'line' }] }, { label: 'Fill', large: [{ widget: 'fill' }] }, { label: 'Make 3D', large: ['extrude', 'revolve'] }] },

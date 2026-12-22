@@ -15,6 +15,7 @@ import { exportDrawing, exportRect, type ExportKind } from '../app/file.ts'
 import { build, placeReaction, take } from '../app/insert.ts'
 import { PRESETS, presetPx } from '../app/page.ts'
 import { getState, setSettings, setState, useStore } from '../app/store.ts'
+import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
 import { Num } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
@@ -160,6 +161,7 @@ export function AppDialogs() {
     case 'export': return <ExportDialog />
     case 'molecule': return <MoleculeDialog smiles={d.data === 'smiles'} />
     case 'reaction': return <ReactionDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'tilt': return <TiltDialog item={d.data as GroupItem} />
     case 'guide': return <Guide page={typeof d.data === 'string' ? d.data : undefined} onClose={close} />
   }
   return null

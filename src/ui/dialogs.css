@@ -81,3 +81,12 @@
 .guide li { margin: 3px 0; }
 .guide mark { background: #ffe28a; color: #222; }
 .guide a { color: var(--kp-accent-text); }
+.kdlg-shot.tilt { height: 330px; }
+.kdlg-cols.mol > .tilt-side { flex: 0 0 300px; }
+.tilt-side input[type='range'] { width: 130px; accent-color: var(--kp-accent); }
+.tilt-layers button { width: 34px; height: 28px; }
+.tilt-grid { display: grid; gap: 3px; margin: 4px 0 8px; }
+.tilt-grid button { width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--base); color: var(--kp-accent-text); font-size: 13px; cursor: pointer; }
+.tilt-grid button:hover { background: var(--kp-hover); }
+.tilt-grid button.on { border-color: var(--kp-accent-hi); background: var(--kp-pick); }
+.kdlg-shot.tilt img { width: 94%; height: 94%; object-fit: contain; }

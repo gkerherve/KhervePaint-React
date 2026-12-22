@@ -106,7 +106,8 @@ export const TOOLS: ToolSpec[] = [
       w: say(NUM, 'New width, mm; alone it keeps the proportions of groups, pictures and text.'), h: NUM, x1: NUM, y1: NUM, x2: NUM, y2: NUM, text: STR, ...LOOK,
     }, ['id']) } }, ['updates']) },
   { name: 'configure_3d', description: 'Change 3D solids, molecules and crystals: where they are seen from, a solid\'s colour and material, how a molecule is drawn, how many unit cells a crystal has.',
-    input_schema: obj({ ids: IDS, view: oneOf(VIEW_NAMES), azimuth: say(NUM, 'Degrees.'), elevation: say(NUM, 'Degrees.'), color: STR, material: oneOf(Object.keys(MATERIALS)), shadow: BOOL, as: oneOf(REPRS), cells: { type: 'array', items: INT } }, ['ids']) },
+    input_schema: obj({ ids: IDS, view: oneOf(VIEW_NAMES), azimuth: say(NUM, 'Degrees.'), elevation: say(NUM, 'Degrees.'), color: STR, material: oneOf(Object.keys(MATERIALS)), shadow: BOOL, as: oneOf(REPRS), cells: { type: 'array', items: INT },
+      tilts: say({ type: 'object', additionalProperties: { type: 'array', items: NUM } }, 'Turn single cells of a stacked crystal, {"i,j,k": [rx, ry, rz]} in degrees, cells from 0; the neighbours bend to follow. {} straightens all.') }, ['ids']) },
   { name: 'delete_items', description: 'Delete items.', input_schema: obj({ ids: IDS }, ['ids']) },
   { name: 'group_items', description: 'Make one group of two items or more.', input_schema: obj({ ids: IDS }, ['ids']) },
   { name: 'ungroup_items', description: 'Take groups apart. Library objects come apart into their shapes.', input_schema: obj({ ids: IDS }, ['ids']) },
@@ -245,7 +246,7 @@ export class ToolExecutor {
     if (it.type === 'group') {
       const [s, m] = [solidOf(it), modelOf(it)]
       if (s) out.solid = { color: s.color, material: s.material ?? 'plastic', azimuth: r2(s.az * 180 / Math.PI), elevation: r2(s.el * 180 / Math.PI) }
-      else if (m) out.model = { as: m.repr, azimuth: r2(m.az * 180 / Math.PI), elevation: r2(m.el * 180 / Math.PI), ...(m.cells ? { cells: m.cells } : {}) }
+      else if (m) out.model = { as: m.repr, azimuth: r2(m.az * 180 / Math.PI), elevation: r2(m.el * 180 / Math.PI), ...(m.cells ? { cells: m.cells } : {}), ...(m.tilts ? { tilts: m.tilts } : {}) }
       else if (it.reaction) out.equation = toEquation(it.reaction as unknown as Reaction)
       else if (!it.symbol) out.children = it.children.map(c => nameOf(c)).slice(0, 12)
     }
@@ -433,9 +434,19 @@ export class ToolExecutor {
       if (!solid) fail(`${where}: only 3D solids have a colour, a material and a shadow.`)
       changeSolid(it as GroupItem, { ...(given(a.color) ? { color: '#' + colour(a.color, `${where}.color`).slice(3) } : {}), ...(given(a.material) ? { material: choice(a.material, Object.keys(MATERIALS), `${where}.material`) } : {}), ...(given(a.shadow) ? { shadow: !!a.shadow } : {}) })
     }
-    if (given(a.as) || given(a.cells)) {
+    if (given(a.as) || given(a.cells) || given(a.tilts)) {
       if (!model) return fail(`${where}: this is not a molecule or a crystal.`)
       if (given(a.cells)) { if (!isCrystal(model.name) || !canStack(model.name)) fail(`${where}: ${nameOf(it)} does not stack.`); if (!changeModel(it as GroupItem, { cells: cellCounts(a.cells) })) fail(`${where}: could not stack it.`) }
+      if (given(a.tilts)) {
+        const cells = modelOf(it)!.cells ?? [1, 1, 1]
+        for (const [k, t] of Object.entries(a.tilts as Args)) {
+          const at = k.split(',').map(Number)
+          if (at.length !== 3 || at.some((n, q) => !Number.isInteger(n) || n < 0 || n >= cells[q])) fail(`${where}: no cell "${k}" in ${cells.join(' × ')} (counted from 0).`)
+          if (!Array.isArray(t) || t.length !== 3) fail(`${where}: a tilt is [rx, ry, rz].`)
+          for (const v of t as unknown[]) num(v, `${where}.tilts`)
+        }
+        changeModel(it as GroupItem, { tilts: a.tilts as Record<string, number[]> })
+      }
       if (given(a.as)) { if (isCrystal(model.name) && !['3d', 'space_filling', 'sticks'].includes(String(a.as))) fail(`${where}: a crystal has no such formula.`); changeModel(it as GroupItem, { repr: choice(a.as, REPRS, `${where}.as`) }) }
     }
     if (turned) {

@@ -51,3 +51,12 @@ Double-click a reaction on the page to change it.
 **Crystal structures** has the common ones, such as FCC, rock salt, diamond and
 perovskite; **Lattice systems** has the lattices. **Unit Cells** stacks several
 cells into a block.
+
+### Tilting single cells
+
+![One tilted cell](images/tilt.png)
+
+**Tilt Cells** turns one cell of a stack, to show a defect or a tilted octahedron
+layer. Pick the crystal, open the **Crystal** tab and click **Tilt Cells**. Choose a
+cell in the grid (it turns gold in the preview), then move the sliders. The atoms it
+shares with its neighbours go with it, so the lattice stays joined.

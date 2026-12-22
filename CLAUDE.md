@@ -54,5 +54,5 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 ## Not carried over from the Python app
 
 AI chat (on purpose: Claude connects instead), translations, in-app updates,
-tilting single crystal cells, building a molecule atom by atom in 3D (SMILES
+building a molecule atom by atom in 3D (SMILES
 instead).
