@@ -32,6 +32,9 @@ React 19 + TypeScript, the successor of the Python KhervePaint
   one capture() a call, `revert()` on error), `bridge` (access levels, log),
   `service` (the app behind the tools), `hosts` (writes the assistants'
   configs), `McpDialog`. A new tool: an entry in `TOOLS` and a `t_<name>`.
+- `src/app/updates.ts` + `updater.rs` — updates: a copy run from
+  `src-tauri/target/release` pulls, builds and restarts; any other offers the
+  newest GitHub release. `KHERVEPAINT_NO_UPDATE=1` turns it off.
 - `src-tauri/src/` — window and file access; `mcp.rs` (loopback socket, token,
   endpoint file `kpaint-bridge.json`), `mcp_server.rs` (`--mcp-server`, the
   stdio process an assistant starts; `KHERVEPAINT_STATE_DIR` for tests).
@@ -53,4 +56,4 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 
 ## Not carried over from the Python app
 
-AI chat (on purpose: Claude connects instead), translations, in-app updates.
+AI chat (on purpose: Claude connects instead), translations.

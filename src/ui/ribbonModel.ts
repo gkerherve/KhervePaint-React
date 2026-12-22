@@ -174,6 +174,8 @@ const cmds: Command[] = [
   { id: 'zoom_sel', text: 'Zoom to what is picked', ribbon: 'Zoom to Selection', icon: 'zoom_in', shortcut: 'Ctrl+Shift+0' },
   { id: 'objects_panel', text: 'Objects panel', ribbon: 'Objects', icon: 'objects', checkable: true, shortcut: 'Ctrl+Shift+O' }, { id: 'props_panel', text: 'Properties panel', ribbon: 'Properties', icon: 'props', checkable: true, shortcut: 'Ctrl+Shift+P' },
   { id: 'items_panel', text: 'List of items', ribbon: 'Items', icon: 'items', checkable: true, shortcut: 'Ctrl+Shift+I' },
+  { id: 'check_updates', text: 'Check for updates…', ribbon: 'Check for Updates', icon: 'update', tooltip: 'Look for a newer kPaint and see what changed' },
+  { id: 'auto_updates', text: 'Look for updates by itself', ribbon: 'Look by Itself', icon: 'update_auto', checkable: true, tooltip: 'Look after the start and every few hours; it asks before it changes anything' },
   { id: 'light', text: 'Light theme', ribbon: 'Light', icon: 'light', checkable: true }, { id: 'dark', text: 'Dark theme', ribbon: 'Dark', icon: 'dark', checkable: true },
   // Help
   { id: 'user_guide', text: 'User guide', ribbon: 'User Guide', icon: 'help', shortcut: 'F1' }, { id: 'shortcuts', text: 'Keyboard shortcuts', ribbon: 'Keyboard Shortcuts', icon: 'shortcuts' },
@@ -274,6 +276,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   { name: 'Help', groups: [
     { label: 'Learn', large: ['user_guide', 'shortcuts', 'examples'] },
     { label: 'Assistants', large: ['connect_ai'] },
+    { label: 'Updates', large: ['check_updates', 'auto_updates'] },
     { label: 'kPaint', large: ['start_page', 'about'] },
   ] },
   // Shown while one such object is picked.

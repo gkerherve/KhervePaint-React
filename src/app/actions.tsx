@@ -52,6 +52,7 @@ const DO: Record<string, () => unknown> = {
   light: () => setSettings({ theme: 'light' }), dark: () => setSettings({ theme: 'dark' }),
   user_guide: dialog('guide'), shortcuts: dialog('guide', 'shortcuts'), about: about,
   connect_ai: () => showMcpDialog(),
+  check_updates: async () => (await import('./updates.ts')).checkUpdates(), auto_updates: () => setSettings({ updateCheck: !getState().settings.updateCheck }),
   build_molecule: () => {
     const it = one()
     const mine = it?.type === 'group' && it.model && !isCrystal(String(it.model)) && molOf(modelOf(it)!)
@@ -116,6 +117,7 @@ export function liveChecked(id: string): boolean | null {
     case 'grid': return s.scene.showGrid
     case 'snap': return s.scene.snap
     case 'infinite': return s.scene.infinite
+    case 'auto_updates': return s.settings.updateCheck
     case 'guides': case 'rulers': return s.settings[id]
     case 'objects_panel': return s.settings.objectsPanel
     case 'props_panel': return s.settings.propsPanel

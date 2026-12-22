@@ -13,6 +13,7 @@ import * as doc from './app/doc.ts'
 import { runAction } from './app/actions.tsx'
 import { isTauri, launchArgs, onOpenFiles, openedFiles, pageLog } from './platform/tauri.ts'
 import { startMcpIfEnabled } from './mcp/service.ts'
+import { scheduleUpdates } from './app/updates.ts'
 import { Splash, SPLASH_HASH, splashStep } from './ui/Splash.tsx'
 
 // Errors go to the page log too: a desktop build has no console.
@@ -47,6 +48,7 @@ if (splash) {
   startTitleService()
   void splashStep('Building the window')
   void startMcpIfEnabled()
+  scheduleUpdates()
   // The main window appears and the splash goes once the drawing or the
   // start page is there.
   void start().finally(() => splashStep('Ready'))

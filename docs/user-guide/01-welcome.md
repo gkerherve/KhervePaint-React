@@ -27,6 +27,13 @@ What makes it a scientist's drawing program:
 
 On a Mac, read **⌘** wherever this guide says **Ctrl**.
 
+## Staying up to date
+
+kPaint looks for a newer version after it starts and every few hours, and shows what
+changed. Choose **Update** to get it, or **Skip this version**. It changes nothing
+without asking. **Help ▸ Check for Updates** looks at once, and **Look by Itself**
+turns the automatic look on or off.
+
 ## The start page
 
 ![The start page](images/start.png)

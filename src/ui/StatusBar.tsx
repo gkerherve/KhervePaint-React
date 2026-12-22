@@ -20,6 +20,7 @@ export function StatusBar() {
   const sel = useStore(s => s.sel)
   const tool = useStore(s => s.tool)
   const placing = useStore(s => s.placing)
+  const updating = useStore(s => s.updating)
   const zoom = useStore(s => s.zoom)
   const mm = (v: number) => (v / scene.dpi * 25.4).toFixed(1)
   // 100 % is the printed size on a 96 dpi screen.
@@ -33,6 +34,7 @@ export function StatusBar() {
         <span className='sb-tool'>{placing ? `Placing: ${labelOf(placing)}` : sel.length > 1 ? `${sel.length} objects` : sel.length ? nameOf(sel[0]) : COMMANDS['tool:' + tool]?.text ?? (tool === 'chem_atom' ? 'Atom label' : '')}</span>
         {r && <span className='sb-num'>{mm(r.w)} × {mm(r.h)} mm</span>}
       </>}
+      {updating && <span className='sb-tool sb-update' role='status'>{updating}</span>}
       <span className='sb-path' />
       {!start && <>
         <span className='sb-num sb-pos'>{cursor ? `${mm(cursor.x)}, ${mm(cursor.y)} mm` : ''}</span>

@@ -37,9 +37,12 @@ export interface Settings {
   mcpEnabled: boolean
   mcpPort: number
   mcpAccess: string
+  // Look for a new version now and then; the one the user said no to.
+  updateCheck: boolean
+  updateSkip: number
 }
 const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true,
-  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full' }
+  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full', updateCheck: true, updateSkip: 0 }
 const KEY = 'kpaint.settings'
 
 export interface State {
@@ -48,6 +51,8 @@ export interface State {
   path: string | null
   name: string
   dirty: boolean
+  // What the update is doing, '' when nothing (the status bar shows it).
+  updating: string
   start: boolean
   startBack: boolean
   startSection: 'home' | 'new' | 'examples' | 'open'
@@ -77,7 +82,7 @@ function loadSettings(): Settings {
 }
 
 let state: State = {
-  scene: newScene(975, 750), tick: 0, path: null, name: 'Untitled', dirty: false, start: false, startBack: false, startSection: 'home',
+  scene: newScene(975, 750), tick: 0, path: null, name: 'Untitled', dirty: false, updating: '', start: false, startBack: false, startSection: 'home',
   tool: 'pointer', placing: null, atom: 'O', sel: [], editing: null, mode: null, zoom: 1, cursor: null, canUndo: false, canRedo: false,
   style: { pen: { color: '#ff1a1a1a', width: 2 }, arrowHead: 'filled', fillEnabled: false, fillColor: '#5b8fd9', fillColor2: '#ffffff',
     fillStyle: 'solid', fillAngle: 90, family: DEFAULT_FONT_FAMILY, size: 32, bold: false, italic: false },

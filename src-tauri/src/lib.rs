@@ -9,6 +9,7 @@ mod fsops;
 mod mcp;
 mod mcp_json;
 pub mod mcp_server;
+mod updater;
 mod windowdrag;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -64,6 +65,9 @@ pub fn run() {
             mcp::mcp_copy,
             mcp::mcp_which,
             mcp::mcp_run,
+            updater::update_check,
+            updater::update_build,
+            updater::update_restart,
         ])
         .build(tauri::generate_context!())
         .expect("error while running kPaint")
