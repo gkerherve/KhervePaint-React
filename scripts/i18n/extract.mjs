@@ -6,12 +6,13 @@
 // dictionaries lack; tests/i18n.test.ts fails on the same list.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { PAGES } from '../../src/app/catalog.ts'
 import { COMMANDS, RIBBON_TABS } from '../../src/ui/ribbonModel.ts'
 import { keyOf, has, setWords } from '../../src/i18n/index.ts'
 
-const ROOT = new URL('../../src/', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('../../src/', import.meta.url))
 const files = ['ui', 'app', 'canvas'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => /\.tsx?$/.test(f) && !/icons|ribbonModel|figures|examples/i.test(f)).map(f => join(ROOT, d, f)))
 files.push(join(ROOT, 'mcp/McpDialog.tsx'), join(ROOT, 'core/mol/repr.ts'), join(ROOT, 'core/mol/reaction.ts'), join(ROOT, 'core/mol/build.ts'), join(ROOT, 'core/mol/model.ts'))
 const out = new Set()
