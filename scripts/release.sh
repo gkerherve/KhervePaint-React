@@ -21,5 +21,7 @@ export CARGO_TARGET_DIR="${KPAINT_RELEASE_TARGET:-$PWD/src-tauri/target/dmg}"
 rm -rf "$CARGO_TARGET_DIR/release/bundle"
 CI=true npx tauri build --bundles app,dmg
 cp "$CARGO_TARGET_DIR"/release/bundle/dmg/*.dmg "$OUT/"
+# The website links to this name, in the latest release.
+cp "$OUT"/*-setup.exe "$OUT/KhervePaint-Setup.exe"
 ls -l "$OUT"
 gh release create "$V" "$OUT"/* --target "$SHA" --title "kPaint $V" --notes-file "$NOTES"

@@ -1,7 +1,7 @@
 {
   "name": "khervepaint",
   "private": true,
-  "version": "201.0.0",
+  "version": "202.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
