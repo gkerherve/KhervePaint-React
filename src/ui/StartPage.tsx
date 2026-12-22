@@ -43,7 +43,7 @@ function Recents({ entries, query }: { entries: RecentEntry[] | null, query: str
       {entries && !shown.length && <div className='sp-rrow sp-none' role='row'>{q ? 'Nothing matches the search' : 'No recent drawings yet'}</div>}
       {shown.map(e => (
         <button type='button' role='row' key={e.path} className={'sp-rrow' + (e.exists ? '' : ' missing')} disabled={!e.exists} title={e.exists ? e.path : `${e.path} — not found`} onClick={() => void openFile(e.path)}>
-          <span className='sp-rname'><Icon name='paint_file' size={28} /><span><b>{e.name.replace(/\.(svg|kpaint)$/i, '')}</b><small>{e.folder}</small></span></span>
+          <span className='sp-rname'><Icon name='paint_file' size={28} /><span><b translate='no'>{e.name.replace(/\.(svg|kpaint)$/i, '')}</b><small translate='no'>{e.folder}</small></span></span>
           <span className='sp-rwhen'>{e.exists ? openedText(e.modified) : 'Not found'}</span>
         </button>))}
     </div>

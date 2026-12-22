@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
 //
 // What to call an item: in the list of items, and to an assistant.
+import { t } from '../i18n/index.ts'
 import { TYPE_NAMES } from '../canvas/editorTools.ts'
 import type { Item } from '../core/paint/paintModel.ts'
 import { MESHES } from '../core/three/mesh.ts'
@@ -23,5 +24,5 @@ export function nameOf(it: Item): string {
   const label = 'label' in it && typeof it.label === 'string' ? it.label.split('\n')[0] : ''
   const kind = 'kind' in it && typeof it.kind === 'string' ? COMMANDS[`tool:${it.kind}`]?.text : undefined
   const base = kind ?? (it.type === 'line' && it.bend ? 'Curved line' : TYPE_NAMES[it.type])
-  return label ? `${base}: ${label}` : base
+  return label ? `${t(base)}: ${label}` : base
 }

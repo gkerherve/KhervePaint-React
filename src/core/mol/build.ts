@@ -106,7 +106,7 @@ export function addAtom(m: Build, anchor: number | null, element: string, order 
     const one: Build = { atoms: [[element, 0, 0, 0]], bonds: [] }
     return { ...(hydrogens ? fill(one, [0]) : one), at: 0 }
   }
-  if (valence(element) < order) no(`${element} takes ${valence(element) || 'no'} bond${valence(element) === 1 ? '' : 's'}.`)
+  if (valence(element) < order) no(`${element} takes ${valence(element)} bonds at most.`)
   const { gone, dir } = makeRoom(m, anchor, order)
   const cut = without(m, gone)
   const out = copy(cut.m)
@@ -128,7 +128,7 @@ function refill(m: Build, which: readonly number[], at?: number): Edit {
 
 export function setElement(m: Build, i: number, element: string, hydrogens = true): Edit {
   const heavy = neighbours(m, i).filter(n => m.atoms[n.k][0] !== 'H').reduce((s, n) => s + n.order, 0)
-  if (heavy > valence(element)) no(`${element} takes ${valence(element) || 'no'} bond${valence(element) === 1 ? '' : 's'}; this atom has ${heavy}.`)
+  if (heavy > valence(element)) no(`${element} takes ${valence(element)} bonds at most; this atom has ${heavy}.`)
   const extra = -freeValence({ ...m, atoms: m.atoms.map((a, k) => (k === i ? [element, a[1], a[2], a[3]] as Atom3 : a)) }, i)
   const cut = without(m, extra > 0 ? hydrogensOf(m, i).slice(-extra) : [])
   const at = cut.keep(i)

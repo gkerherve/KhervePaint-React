@@ -5,6 +5,7 @@
 // every item of its menus) with where it lives, "Arrange ▸ Order", then
 // every object of the libraries: type "beaker" and it is in your hand.
 import { searchCatalog } from '../app/catalog.ts'
+import { t } from '../i18n/index.ts'
 import { COMMANDS, RIBBON_TABS, shortText, type MenuEntry, type RibbonItem } from './ribbonModel.ts'
 
 export interface ToolHit {
@@ -45,19 +46,19 @@ export function toolIndex(): ToolHit[] {
       else if (label && e.command) add({ label, where, tab, group, command: e.command, icon: e.icon, iconArg: e.iconArg, keywords: e.detail ?? '' })
     }
   }
-  for (const t of RIBBON_TABS) {
-    for (const g of t.groups) {
-      const where = `${t.name} ▸ ${g.label}`
+  for (const tab of RIBBON_TABS) {
+    for (const g of tab.groups) {
+      const where = `${tab.name} ▸ ${g.label}`
       const items: RibbonItem[] = [...(g.large ?? []), ...(g.rows ?? []).flat()]
       for (const it of items) {
         if (typeof it !== 'string') continue
         const c = COMMANDS[it]
         if (!c) continue
         add({
-          label: shortText(c.ribbon ?? c.text), where, tab: t.name, group: g.label, command: c.menu && c.popup === 'instant' ? undefined : c.id,
+          label: shortText(c.ribbon ?? c.text), where, tab: tab.name, group: g.label, command: c.menu && c.popup === 'instant' ? undefined : c.id,
           icon: c.icon, iconArg: c.iconArg, keywords: `${shortText(c.text)} ${c.tooltip ?? ''} ${c.shortcut ?? ''}`,
         })
-        if (c.menu) menu(c.menu, `${where} ▸ ${shortText(c.ribbon ?? c.text)}`, t.name, g.label)
+        if (c.menu) menu(c.menu, `${where} ▸ ${shortText(c.ribbon ?? c.text)}`, tab.name, g.label)
       }
     }
   }
@@ -75,7 +76,8 @@ export function searchTools(query: string, limit = 14): ToolHit[] {
   const words = q.split(/\s+/)
   const scored: [number, ToolHit][] = []
   for (const h of toolIndex()) {
-    const label = norm(h.label), where = norm(h.where), kw = norm(h.keywords)
+    // In the language on screen; the English words find it too.
+    const label = norm(t(h.label)), where = norm(t(h.where)), kw = norm(`${t(h.keywords)} ${h.label} ${h.where} ${h.keywords}`)
     if (!words.every(w => label.includes(w) || where.includes(w) || kw.includes(w))) continue
     let s = 4
     if (label.startsWith(q)) s = 0

@@ -35,6 +35,9 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 - `src/app/updates.ts` + `updater.rs` — updates: a copy run from
   `src-tauri/target/release` pulls, builds and restarts; any other offers the
   newest GitHub release. `KHERVEPAINT_NO_UPDATE=1` turns it off.
+- `src/i18n/` — French, Spanish, Chinese. Components stay in plain English: the
+  JSX runtime (`jsx.ts`) looks every text up as it is made. `translate='no'`
+  on what the user wrote; `t()` for texts cut or measured in code.
 - `src-tauri/src/` — window and file access; `mcp.rs` (loopback socket, token,
   endpoint file `kpaint-bridge.json`), `mcp_server.rs` (`--mcp-server`, the
   stdio process an assistant starts; `KHERVEPAINT_STATE_DIR` for tests).
@@ -48,6 +51,10 @@ React 19 + TypeScript, the successor of the Python KhervePaint
   and the SVG writer and reader, with a round-trip test.
 - **Files**: SVG, with our extras under the `kp:` prefix. Older files must open.
 - **Guide**: change it with the feature it describes, pictures too.
+- **Words**: a new English text gets its translations in
+  `scripts/i18n/interface.txt` (objects: `objects.txt`), then
+  `node scripts/i18n/build.mjs`. `tests/i18n.test.ts` fails on a missing one;
+  `node scripts/i18n/extract.mjs` lists them. One English word, one meaning.
 - Files stay near 1500 lines; new source files carry the GPL notice.
 - Commit on `dev`, subject `v<N>: <type>: …` (feat fix refactor style docs perf),
   under 70 characters, the body says why, no `Co-Authored-By`. Push at once.
@@ -56,4 +63,4 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 
 ## Not carried over from the Python app
 
-AI chat (on purpose: Claude connects instead), translations.
+AI chat, on purpose: Claude connects instead.

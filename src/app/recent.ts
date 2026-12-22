@@ -5,6 +5,7 @@
 // and Home ▸ Open ▾ show them: one list, kept in the settings (newest
 // first), each with its name, folder, date and whether it is still there.
 import { baseName, dirName, fileInfo } from '../platform/tauri.ts'
+import { language } from '../i18n/index.ts'
 import { getState } from './store.ts'
 
 export interface RecentEntry {
@@ -25,6 +26,14 @@ export async function recentEntries(paths: string[] = getState().settings.recent
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const two = (n: number) => String(n).padStart(2, '0')
 
+// The same in another language, as that language says it.
+function inWords(d: Date, days: number, time: string, how: Intl.DateTimeFormatOptions): string {
+  const lang = language()
+  if (days > 1) return new Intl.DateTimeFormat(lang, how).format(d)
+  const day = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(-Math.max(0, days), 'day')
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)} ${time}`
+}
+
 // "Today 14:05", "Yesterday 09:30", "12 Dec", "3 Mar 2025" (another year).
 export function whenText(ms: number | null, now = new Date()): string {
   if (ms === null) return ''
@@ -32,6 +41,7 @@ export function whenText(ms: number | null, now = new Date()): string {
   const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
   const days = Math.round((day(now) - day(d)) / 86400000)
   const time = `${two(d.getHours())}:${two(d.getMinutes())}`
+  if (language() !== 'en') return inWords(d, days, time, { day: 'numeric', month: 'short', ...(d.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) })
   if (days === 0) return `Today ${time}`
   if (days === 1) return `Yesterday ${time}`
   const date = `${d.getDate()} ${MONTHS[d.getMonth()]}`
@@ -49,6 +59,7 @@ export function openedText(ms: number | null, now = new Date()): string {
   const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
   const days = Math.round((day(now) - day(d)) / 86400000)
   const time = `${two(d.getHours())}:${two(d.getMinutes())}`
+  if (language() !== 'en') return inWords(d, days, time, days < 7 ? { weekday: 'long', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: '2-digit', year: 'numeric' })
   if (days <= 0) return `Today at ${time}`
   if (days === 1) return `Yesterday at ${time}`
   if (days < 7) return `${WEEKDAYS[d.getDay()]} at ${time}`

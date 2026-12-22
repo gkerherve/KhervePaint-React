@@ -21,13 +21,15 @@ import {
 } from './ribbonModel'
 import { StyleWidget } from './StyleTools.tsx'
 import { searchTools, TOOL_GO_EVENT, type ToolHit } from './ribbonSearch'
+import { t } from '../i18n/index.ts'
 import './ribbon.css'
 
-const cmdLabel = (c: Command) => shortText(c.ribbon ?? c.text)
+// In the language on screen here already: a label is cut into two lines.
+const cmdLabel = (c: Command) => t(shortText(c.ribbon ?? c.text))
 
 function tipFor(c: Command): string {
-  const head = shortText(c.text) + (c.shortcut ? `  (${c.shortcut})` : '')
-  return c.tooltip ? `${head}\n${c.tooltip}` : head
+  const head = t(shortText(c.text)) + (c.shortcut ? `  (${c.shortcut})` : '')
+  return c.tooltip ? `${head}\n${t(c.tooltip)}` : head
 }
 
 interface OpenMenu {
@@ -209,7 +211,7 @@ function Group({ g, ctx, contextual }: { g: RibbonGroup, ctx: Ctx, contextual?: 
         <button type='button' className={'rb-btn rb-big rb-collapsed' + (drop ? ' on' : '')} title={g.label}
           onClick={e => setDrop(drop ? null : e.currentTarget.getBoundingClientRect())}>
           <span className='rb-icon32'>{icon && iconOf(icon, 32)}</span>
-          <span className='rb-label'>{bigLabel(g.label)[0]}<br /><span className='rb-collapsed-l2'>{bigLabel(g.label)[1]}<Chevron /></span></span>
+          <span className='rb-label'>{bigLabel(t(g.label))[0]}<br /><span className='rb-collapsed-l2'>{bigLabel(t(g.label))[1]}<Chevron /></span></span>
         </button>
         {drop && (
           <div ref={panel} className='rb-drop' style={{ left: Math.max(4, Math.min(drop.left, window.innerWidth - 40)), top: drop.bottom + 2 }}

@@ -4,6 +4,7 @@
 // The ribbon as plain data, in the family's shape (kTeX's and kBook's
 // ribbonModel.ts): COMMANDS says what there is, RIBBON_TABS lays it out,
 // app/actions.tsx does it. `&` marks the menu mnemonic.
+import { LANGUAGES } from '../i18n/index.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
 import { MATERIALS } from '../core/three/solids.ts'
 import { SOLID_CATEGORIES, MESHES } from '../core/three/mesh.ts'
@@ -68,7 +69,7 @@ export interface RibbonTab {
 }
 
 const SHAPES: [string, string][] = [['rect', 'Rectangle'], ['roundrect', 'Rounded rectangle'], ['circle', 'Circle'], ['ellipse', 'Ellipse'], ['triangle', 'Triangle'],
-  ['right_triangle', 'Right triangle'], ['diamond', 'Diamond'], ['parallelogram', 'Parallelogram'], ['trapezoid', 'Trapezoid'], ['pentagon', 'Pentagon'], ['hexagon', 'Hexagon'],
+  ['right_triangle', 'Right triangle'], ['diamond', 'Diamond shape'], ['parallelogram', 'Parallelogram'], ['trapezoid', 'Trapezoid'], ['pentagon', 'Pentagon'], ['hexagon', 'Hexagon'],
   ['heptagon', 'Heptagon'], ['octagon', 'Octagon'], ['star', 'Star, 5 points'], ['star6', 'Star, 6 points'], ['plus', 'Cross'], ['chevron', 'Chevron'], ['arrow_right', 'Block arrow'],
   ['lightning', 'Lightning bolt'], ['house', 'House'], ['halfcircle', 'Half circle'], ['quartercircle', 'Quarter circle']]
 const ATOMS: [string, string][] = [['C', 'Carbon'], ['H', 'Hydrogen'], ['O', 'Oxygen'], ['N', 'Nitrogen'], ['S', 'Sulfur'], ['P', 'Phosphorus'], ['F', 'Fluorine'], ['Cl', 'Chlorine'], ['Br', 'Bromine'],
@@ -176,6 +177,7 @@ const cmds: Command[] = [
   { id: 'items_panel', text: 'List of items', ribbon: 'Items', icon: 'items', checkable: true, shortcut: 'Ctrl+Shift+I' },
   { id: 'check_updates', text: 'Check for updates…', ribbon: 'Check for Updates', icon: 'update', tooltip: 'Look for a newer kPaint and see what changed' },
   { id: 'auto_updates', text: 'Look for updates by itself', ribbon: 'Look by Itself', icon: 'update_auto', checkable: true, tooltip: 'Look after the start and every few hours; it asks before it changes anything' },
+  { id: 'language_menu', text: 'Language', icon: 'language', popup: 'instant', tooltip: 'The language of kPaint: English, Français, Español, 简体中文', menu: LANGUAGES.map(([id, name]) => item(name, `language:${id}`)) },
   { id: 'light', text: 'Light theme', ribbon: 'Light', icon: 'light', checkable: true }, { id: 'dark', text: 'Dark theme', ribbon: 'Dark', icon: 'dark', checkable: true },
   // Help
   { id: 'user_guide', text: 'User guide', ribbon: 'User Guide', icon: 'help', shortcut: 'F1' }, { id: 'shortcuts', text: 'Keyboard shortcuts', ribbon: 'Keyboard Shortcuts', icon: 'shortcuts' },
@@ -272,6 +274,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Panels', large: ['objects_panel', 'props_panel', 'items_panel'] },
     { label: 'Show', large: ['rulers', 'grid', 'guides'] },
     { label: 'Theme', large: ['light', 'dark'] },
+    { label: 'Language', large: ['language_menu'] },
   ] },
   { name: 'Help', groups: [
     { label: 'Learn', large: ['user_guide', 'shortcuts', 'examples'] },

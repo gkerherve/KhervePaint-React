@@ -31,7 +31,7 @@ export function StatusBar() {
     <footer className='statusbar'>
       <RecentButton />
       {!start && <>
-        <span className='sb-tool'>{placing ? `Placing: ${labelOf(placing)}` : sel.length > 1 ? `${sel.length} objects` : sel.length ? nameOf(sel[0]) : COMMANDS['tool:' + tool]?.text ?? (tool === 'chem_atom' ? 'Atom label' : '')}</span>
+        <span className='sb-tool' translate={!placing && sel.length === 1 && sel[0].type === 'text' ? 'no' : undefined}>{placing ? `Placing: ${labelOf(placing)}` : sel.length > 1 ? `${sel.length} objects` : sel.length ? nameOf(sel[0]) : COMMANDS['tool:' + tool]?.text ?? (tool === 'chem_atom' ? 'Atom label' : '')}</span>
         {r && <span className='sb-num'>{mm(r.w)} × {mm(r.h)} mm</span>}
       </>}
       {updating && <span className='sb-tool sb-update' role='status'>{updating}</span>}

@@ -34,6 +34,12 @@ changed. Choose **Update** to get it, or **Skip this version**. It changes nothi
 without asking. **Help ▸ Check for Updates** looks at once, and **Look by Itself**
 turns the automatic look on or off.
 
+## Your language
+
+**View ▸ Language** changes kPaint to French, Spanish or Chinese at once: menus,
+dialogs and the names of the objects. Search then works in that language and in
+English. Compounds keep their English names, and so does this guide.
+
 ## The start page
 
 ![The start page](images/start.png)

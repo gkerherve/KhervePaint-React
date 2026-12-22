@@ -4,6 +4,7 @@
 // Every object there is to put on the page, in one list: the libraries,
 // the 3D solids, the crystals and the molecules. The Objects panel shows
 // it by page, the search looks through all of it.
+import { t } from '../i18n/index.ts'
 import { CATEGORIES, COMPOUNDS } from '../core/mol/chem.ts'
 import { LIBRARIES } from '../core/symbols/index.ts'
 import { MESHES, SOLID_CATEGORIES } from '../core/three/mesh.ts'
@@ -33,8 +34,8 @@ export function searchCatalog(query: string, limit = 200): CatalogItem[] {
   const words = q.split(/\s+/)
   const hits: [number, CatalogItem][] = []
   for (const c of CATALOG) {
-    const label = norm(c.label)
-    const all = `${label} ${norm(c.category)} ${norm(c.page)} ${norm(c.tags)}`
+    const label = norm(t(c.label))
+    const all = `${label} ${norm(`${t(c.category)} ${t(c.page)} ${c.label} ${c.category} ${c.page} ${c.tags}`)}`
     if (!words.every(w => all.includes(w))) continue
     hits.push([(label === q ? 0 : label.startsWith(q) ? 1 : label.split(/[\s(/-]+/).some(w => w.startsWith(words[0])) ? 2 : label.includes(q) ? 3 : 4) * 1000 + label.length, c])
   }

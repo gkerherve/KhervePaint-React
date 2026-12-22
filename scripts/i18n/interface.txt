@@ -1,0 +1,835 @@
+3D & Molecules|3D et molécules|3D y moléculas|三维与分子
+3D Object|Objet 3D|Objeto 3D|三维对象
+3D ball and stick|3D boules et bâtons|3D bolas y varillas|三维球棍模型
+3D solids|Solides 3D|Sólidos 3D|三维实体
+3D space filling|3D compact|3D compacto|三维空间填充模型
+3D sticks|3D bâtons|3D varillas|三维棍状模型
+{0} objects, in the panel at the left|{0} objets, dans le panneau de gauche|{0} objetos, en el panel de la izquierda|{0} 个对象，在左侧面板中
+A blank page of the size used last; the arrow offers the others|Une page vierge de la dernière taille utilisée ; la flèche propose les autres|Una página en blanco del último tamaño usado; la flecha ofrece los demás|使用上次尺寸的空白页面；箭头可选其他尺寸
+A bond is picked. Choose single, double or triple.|Une liaison est choisie. Prenez simple, double ou triple.|Hay un enlace elegido. Elija simple, doble o triple.|已选中一个键。请选择单键、双键或三键。
+A broad see-through stroke|Un trait large et transparent|Un trazo ancho y transparente|宽而透明的笔画
+A drawing other programs can edit.|Un dessin que d’autres programmes peuvent modifier.|Un dibujo que otros programas pueden editar.|其他程序可以编辑的图形。
+A fixed local port (for a firewall rule); empty = any free port|Un port local fixe (pour une règle de pare-feu) ; vide = n’importe quel port libre|Un puerto local fijo (para una regla del cortafuegos); vacío = cualquier puerto libre|固定的本地端口（用于防火墙规则）；留空则使用任意空闲端口
+A measured length, in mm, cm or inches|Une longueur mesurée, en mm, cm ou pouces|Una longitud medida, en mm, cm o pulgadas|测量的长度，单位为毫米、厘米或英寸
+A molecule here has {0} atoms at most.|Une molécule a ici {0} atomes au plus.|Aquí una molécula tiene {0} átomos como máximo.|此处的分子最多有 {0} 个原子。
+A name (caffeine), a formula (C2H6O) or SMILES (CC(=O)O)|Un nom (caffeine), une formule (C2H6O) ou un SMILES (CC(=O)O)|Un nombre (caffeine), una fórmula (C2H6O) o SMILES (CC(=O)O)|名称（caffeine）、分子式（C2H6O）或 SMILES（CC(=O)O）
+A new version|Une nouvelle version|Una versión nueva|新版本
+A one-page document at the drawing’s real size; lines stay sharp at any zoom.|Un document d’une page à la taille réelle du dessin ; les traits restent nets à tout zoom.|Un documento de una página al tamaño real del dibujo; las líneas se ven nítidas con cualquier zoom.|按图形实际尺寸生成的单页文档；任意缩放线条都清晰。
+A picture with sharp edges: figures, slides, web pages.|Une image aux bords nets : figures, diapositives, pages web.|Una imagen de bordes nítidos: figuras, diapositivas, páginas web.|边缘清晰的图片：适合插图、幻灯片和网页。
+A smaller picture without transparency.|Une image plus légère, sans transparence.|Una imagen más ligera, sin transparencia.|较小的图片，不支持透明。
+A stroke that swells and thins with speed or pen pressure|Un trait qui s’épaissit et s’affine selon la vitesse ou la pression|Un trazo que se ensancha y afina según la velocidad o la presión|粗细随速度或笔压变化的笔画
+A3 landscape|A3 paysage|A3 horizontal|A3 横向
+A4 landscape|A4 paysage|A4 horizontal|A4 横向
+A4 portrait|A4 portrait|A4 vertical|A4 纵向
+{0} — double column|{0} — double colonne|{0} — doble columna|{0} — 双栏
+{0} — single column|{0} — simple colonne|{0} — una columna|{0} — 单栏
+{0} — 1.5 columns|{0} — 1,5 colonne|{0} — 1,5 columnas|{0} — 1.5 栏
+{0} — 1 column|{0} — 1 colonne|{0} — 1 columna|{0} — 1 栏
+{0} — 2 columns|{0} — 2 colonnes|{0} — 2 columnas|{0} — 2 栏
+{0} — 3 columns|{0} — 3 colonnes|{0} — 3 columnas|{0} — 3 栏
+About|À propos|Acerca de|关于
+About kPaint|À propos de kPaint|Acerca de kPaint|关于 kPaint
+About x|Autour de x|Sobre x|绕 x 轴
+About y|Autour de y|Sobre y|绕 y 轴
+About z|Autour de z|Sobre z|绕 z 轴
+Above|Au-dessus|Encima|上方
+Acids & esters|Acides et esters|Ácidos y ésteres|酸与酯
+Across|Horizontal|Horizontal|水平
+Add atom|Ajouter un atome|Añadir átomo|添加原子
+Add reactants and products first.|Ajoutez d’abord des réactifs et des produits.|Añada primero reactivos y productos.|请先添加反应物和产物。
+Add reactants and products.|Ajoutez des réactifs et des produits.|Añada reactivos y productos.|请添加反应物和产物。
+After|Après|Después|之后
+Agrochemicals & misc|Agrochimie et divers|Agroquímicos y varios|农用化学品及其他
+Alcohols & polyols|Alcools et polyols|Alcoholes y polioles|醇与多元醇
+Alcohols (series)|Alcools (série)|Alcoholes (serie)|醇（系列）
+Alcohols, ethers & carbonyls|Alcools, éthers et carbonyles|Alcoholes, éteres y carbonilos|醇、醚与羰基化合物
+Aldehydes (series)|Aldéhydes (série)|Aldehídos (serie)|醛（系列）
+Align|Aligner|Alinear|对齐
+Align bottom|Aligner en bas|Alinear abajo|底端对齐
+Align centres|Aligner les centres|Alinear centros|水平居中
+Align left|Aligner à gauche|Alinear a la izquierda|左对齐
+Align middles|Aligner les milieux|Alinear medios|垂直居中
+Align right|Aligner à droite|Alinear a la derecha|右对齐
+Align top|Aligner en haut|Alinear arriba|顶端对齐
+Alkanes (series)|Alcanes (série)|Alcanos (serie)|烷烃（系列）
+Alkenes (series)|Alcènes (série)|Alquenos (serie)|烯烃（系列）
+Alkynes (series)|Alcynes (série)|Alquinos (serie)|炔烃（系列）
+All files|Tous les fichiers|Todos los archivos|所有文件
+All sizes →|Toutes les tailles →|Todos los tamaños →|所有尺寸 →
+All {0} examples →|Les {0} exemples →|Los {0} ejemplos →|全部 {0} 个示例 →
+Already looking for updates.|Recherche de mises à jour déjà en cours.|Ya se están buscando actualizaciones.|正在查找更新。
+Also draw, change and delete, and save to the drawing's own file.|Aussi dessiner, modifier, supprimer, et enregistrer dans le fichier du dessin.|También dibujar, cambiar y borrar, y guardar en el archivo del dibujo.|还可绘制、修改、删除，并保存到图形自身的文件。
+Also open, save and export files the assistant names.|Aussi ouvrir, enregistrer et exporter les fichiers que l’assistant nomme.|También abrir, guardar y exportar los archivos que nombre el asistente.|还可打开、保存和导出助手指定的文件。
+Amine|Amine|Amina|氨基
+Amines (series)|Amines (série)|Aminas (serie)|胺（系列）
+Angle of the gradient|Angle du dégradé|Ángulo del degradado|渐变角度
+Another program may be holding it.|Un autre programme l’utilise peut-être.|Puede que otro programa lo esté usando.|可能被其他程序占用。
+Apparatus|Appareils|Aparatos|仪器
+Arc|Arc|Arco|圆弧
+Aromatics|Aromatiques|Aromáticos|芳香族
+Arrange|Disposition|Organizar|排列
+Arrow|Flèche|Flecha|箭头
+Arrowhead|Pointe de flèche|Punta de flecha|箭头样式
+Arrows|Flèches|Flechas|箭头
+Arrows & callouts|Flèches et bulles|Flechas y globos|箭头与标注
+As large as it prints, on a 96 dpi screen|Aussi grand qu’à l’impression, sur un écran à 96 ppp|Tan grande como se imprime, en una pantalla de 96 ppp|在 96 dpi 屏幕上与打印尺寸相同
+As the scheme|Comme le schéma|Como el esquema|与反应式一致
+Assistants|Assistants|Asistentes|助手
+Atom label|Étiquette d’atome|Etiqueta de átomo|原子标签
+Atoms|Atomes|Átomos|原子
+Back|Arrière|Atrás|后
+Back to the drawing (Esc)|Retour au dessin (Échap)|Volver al dibujo (Esc)|返回图形（Esc）
+Backward|Reculer|Atrás|后移
+Balance|Équilibrer|Ajustar|配平
+Balanced ✓|Équilibrée ✓|Ajustada ✓|已配平 ✓
+Ball & stick|Boules et bâtons|Bolas y varillas|球棍
+Beams|Faisceaux|Haces|光束
+Before|Avant|Antes|之前
+Below|En dessous|Debajo|下方
+Benzene|Benzène|Benceno|苯
+Benzene derivatives|Dérivés du benzène|Derivados del benceno|苯衍生物
+Benzene ring|Cycle benzène|Anillo de benceno|苯环
+Bio lab|Labo de biologie|Laboratorio de biología|生物实验室
+Biology|Biologie|Biología|生物
+Biology & medicine|Biologie et médecine|Biología y medicina|生物与医学
+Biomolecules & drugs|Biomolécules et médicaments|Biomoléculas y fármacos|生物分子与药物
+Block arrow|Flèche pleine|Flecha de bloque|块状箭头
+Block arrows|Flèches pleines|Flechas de bloque|块状箭头
+Body colour|Couleur du corps|Color del cuerpo|主体颜色
+Bold|Gras|Negrita|粗体
+Bond|Liaison|Enlace|化学键
+Bonds|Liaisons|Enlaces|化学键
+Bonds keep one length and 30° steps|Les liaisons gardent une longueur et des pas de 30°|Los enlaces mantienen una longitud y pasos de 30°|化学键保持统一长度，角度以 30° 为步长
+Boron|Bore|Boro|硼
+Both ends|Les deux bouts|Ambos extremos|两端
+Bottom|Bas|Abajo|底部
+Boxes & plates|Boîtes et plaques|Cajas y placas|盒与板
+Break objects into the shapes and lines they are made of|Séparer les objets en leurs formes et leurs traits|Separar los objetos en sus formas y líneas|将对象拆分为组成它的形状和线条
+Bring Forward|Avancer|Traer adelante|上移一层
+Bring to Front|Mettre au premier plan|Traer al frente|置于顶层
+Bromine|Brome|Bromo|溴
+Browse|Parcourir|Explorar|浏览
+Brush|Pinceau|Pincel|画笔
+Build|Construire|Construir|构建
+Building it (a minute or two)|Construction (une minute ou deux)|Compilando (uno o dos minutos)|正在构建（一两分钟）
+Building the window|Préparation de la fenêtre|Preparando la ventana|正在创建窗口
+By name, formula or SMILES, drawn in 3D or as a structural formula|Par nom, formule ou SMILES, en 3D ou en formule développée|Por nombre, fórmula o SMILES, en 3D o como fórmula estructural|按名称、分子式或 SMILES，绘制为三维或结构式
+Callouts & marks|Bulles et repères|Globos y marcas|标注与标记
+Can't count {0}.|Impossible de compter {0}.|No se puede contar {0}.|无法计数 {0}。
+Cancel|Annuler|Cancelar|取消
+Cannot be edited automatically.|Ne peut pas être modifié automatiquement.|No se puede editar automáticamente.|无法自动编辑。
+Carbon|Carbone|Carbono|碳
+Carboxylic acid|Acide carboxylique|Ácido carboxílico|羧酸
+Carboxylic acids (series)|Acides carboxyliques (série)|Ácidos carboxílicos (serie)|羧酸（系列）
+Cells|Mailles|Celdas|晶胞数
+Cells & microbes|Cellules et microbes|Células y microbios|细胞与微生物
+Cells along {0}|Mailles suivant {0}|Celdas a lo largo de {0}|沿 {0} 方向的晶胞数
+Cells of this layer|Mailles de cette couche|Celdas de esta capa|本层的晶胞
+Centre|Centre|Centro|居中
+Ceramic|Céramique|Cerámica|陶瓷
+Chain|Chaîne|Cadena|链
+Chain of bonds, click by click|Chaîne de liaisons, clic par clic|Cadena de enlaces, clic a clic|逐次点击绘制键链
+Chambers & sources|Enceintes et sources|Cámaras y fuentes|腔体与源
+Change atom|Changer l’atome|Cambiar átomo|更改原子
+Check for Updates|Rechercher des mises à jour|Buscar actualizaciones|检查更新
+Chemistry|Chimie|Química|化学
+Chevron|Chevron|Cheurón|V 形
+Chlorine|Chlore|Cloro|氯
+Choose|Choisir|Elegir|选择
+Choose the application's MCP config file|Choisir le fichier de configuration MCP de l’application|Elegir el archivo de configuración MCP de la aplicación|选择该应用的 MCP 配置文件
+Circle|Cercle|Círculo|圆
+Circuits|Circuits|Circuitos|电路
+Claude Code (command line)|Claude Code (ligne de commande)|Claude Code (línea de comandos)|Claude Code（命令行）
+Clear background|Fond transparent|Fondo transparente|透明背景
+Clear recent drawings|Effacer les dessins récents|Borrar los dibujos recientes|清除最近的图形
+Clear Recent Files|Effacer les fichiers récents|Borrar los archivos recientes|清除最近的文件
+Clear the plain colour round the subject|Effacer la couleur unie autour du sujet|Quitar el color liso alrededor del motivo|清除主体周围的纯色
+Click a bond’s end to label it|Cliquez au bout d’une liaison pour l’étiqueter|Haga clic en el extremo de un enlace para etiquetarlo|点击键的末端添加标签
+Click an atom. Hold Shift for a second one.|Cliquez sur un atome. Maj pour en prendre un second.|Haga clic en un átomo. Mayús para elegir otro.|点击一个原子。按住 Shift 选择第二个。
+{0} is picked. Click an element to bond it here.|{0} est choisi. Cliquez sur un élément pour le lier ici.|{0} está elegido. Haga clic en un elemento para unirlo aquí.|已选中 {0}。点击元素以在此成键。
+{0} is picked. Click an element to change it.|{0} est choisi. Cliquez sur un élément pour le changer.|{0} está elegido. Haga clic en un elemento para cambiarlo.|已选中 {0}。点击元素以更改它。
+Click an element to start.|Cliquez sur un élément pour commencer.|Haga clic en un elemento para empezar.|点击一个元素开始。
+Click and type. A shape takes text too: double-click it|Cliquez et tapez. Une forme prend aussi du texte : double-cliquez dessus|Haga clic y escriba. Una forma también admite texto: haga doble clic|点击并输入。形状也可带文字：双击即可
+Click corner after corner|Cliquez coin après coin|Haga clic esquina tras esquina|逐个点击拐角
+Click each point · double-click or Enter ends · click the first point to close|Cliquez chaque point · double-clic ou Entrée pour finir · cliquez le premier point pour fermer|Haga clic en cada punto · doble clic o Intro termina · clic en el primer punto cierra|点击各点 · 双击或回车结束 · 点击首点闭合
+Click point after point; the curve passes through them|Cliquez point après point ; la courbe y passe|Haga clic punto tras punto; la curva pasa por ellos|逐点点击；曲线将经过这些点
+Click the corner, then a point on each arm|Cliquez le sommet, puis un point sur chaque côté|Haga clic en el vértice y luego en un punto de cada lado|点击顶点，再在每条边上点击一点
+Click to pick, double-click to edit|Cliquez pour choisir, double-cliquez pour modifier|Clic para elegir, doble clic para editar|单击选择，双击编辑
+Click to place it|Cliquez pour le placer|Haga clic para colocarlo|点击放置
+Click to place · drag for its size · Shift+click for several · Esc to stop|Cliquez pour placer · glissez pour la taille · Maj+clic pour plusieurs · Échap pour arrêter|Clic para colocar · arrastre para el tamaño · Mayús+clic para varios · Esc para parar|点击放置 · 拖动定尺寸 · Shift+点击放多个 · Esc 停止
+Clipboard|Presse-papiers|Portapapeles|剪贴板
+Close|Fermer|Cerrar|关闭
+Close (Esc)|Fermer (Échap)|Cerrar (Esc)|关闭（Esc）
+Close the panel|Fermer le panneau|Cerrar el panel|关闭面板
+Colour|Couleur|Color|颜色
+Colour of solids|Couleur des solides|Color de los sólidos|实体颜色
+Colour of the picked solids, and of new ones|Couleur des solides choisis et des nouveaux|Color de los sólidos elegidos y de los nuevos|所选实体及新实体的颜色
+Colour picker|Pipette|Cuentagotas|取色器
+Combustion|Combustion|Combustión|燃烧
+Components|Composants|Componentes|元件
+Compounds|Composés|Compuestos|化合物
+Computing & network|Informatique et réseau|Informática y redes|计算与网络
+Condensed formula|Formule semi-développée|Fórmula semidesarrollada|结构简式
+Configuration snippet|Extrait de configuration|Fragmento de configuración|配置片段
+Connect|Connecter|Conectar|连接
+Connect all|Tout connecter|Conectar todo|全部连接
+Connect an application|Connecter une application|Conectar una aplicación|连接应用
+Connect every application found on this computer|Connecter toutes les applications trouvées sur cet ordinateur|Conectar todas las aplicaciones encontradas en este equipo|连接本机上找到的所有应用
+Connect to Claude|Connexion à Claude|Conectar con Claude|连接 Claude
+Connected: {0}.|Connecté : {0}.|Conectado: {0}.|已连接：{0}。
+{0} — connected|{0} — connecté|{0} — conectado|{0} — 已连接
+{0} — not connected|{0} — non connecté|{0} — no conectado|{0} — 未连接
+{0} — not installed|{0} — non installé|{0} — no instalado|{0} — 未安装
+Connectors|Connecteurs|Conectores|连接线
+Copied as a picture: paste it in kTeX, kSlide, Word|Copié en image : collez-la dans kTeX, kSlide, Word|Copiado como imagen: péguela en kTeX, kSlide, Word|已复制为图片：可粘贴到 kTeX、kSlide、Word
+Copy|Copier|Copiar|复制
+Copy Picture|Copier l’image|Copiar imagen|复制图片
+Copy as Picture|Copier en image|Copiar como imagen|复制为图片
+Corner radius, mm|Rayon des coins, mm|Radio de las esquinas, mm|圆角半径，毫米
+Corners|Coins|Esquinas|圆角
+Could not configure {0}.|Impossible de configurer {0}.|No se pudo configurar {0}.|无法配置 {0}。
+Could not copy the picture: {0}|Impossible de copier l’image : {0}|No se pudo copiar la imagen: {0}|无法复制图片：{0}
+Could not draw {0}.|Impossible de dessiner {0}.|No se pudo dibujar {0}.|无法绘制 {0}。
+Could not export: {0}|Export impossible : {0}|No se pudo exportar: {0}|无法导出：{0}
+Could not look for updates. {0}|Impossible de rechercher les mises à jour. {0}|No se pudieron buscar actualizaciones. {0}|无法检查更新。{0}
+Could not open a local port.|Impossible d’ouvrir un port local.|No se pudo abrir un puerto local.|无法打开本地端口。
+Could not open {0}: {1}|Impossible d’ouvrir {0} : {1}|No se pudo abrir {0}: {1}|无法打开 {0}：{1}
+Could not save it: {0}|Enregistrement impossible : {0}|No se pudo guardar: {0}|无法保存：{0}
+Could not save: {0}|Enregistrement impossible : {0}|No se pudo guardar: {0}|无法保存：{0}
+Create|Créer|Crear|创建
+Crop|Rogner|Recortar|裁剪
+Cross / plus|Croix / plus|Cruz / más|十字 / 加号
+Crystal|Cristal|Cristal|晶体
+Crystal structures|Structures cristallines|Estructuras cristalinas|晶体结构
+Crystals|Cristaux|Cristales|晶体
+Curve|Courbe|Curva|曲线
+Curved line|Ligne courbe|Línea curva|曲线
+Cut|Couper|Cortar|剪切
+Cycloalkanes (series)|Cycloalcanes (série)|Cicloalcanos (serie)|环烷烃（系列）
+Cyclohexane|Cyclohexane|Ciclohexano|环己烷
+Cyclohexane ring|Cycle cyclohexane|Anillo de ciclohexano|环己烷环
+Cyclopentane|Cyclopentane|Ciclopentano|环戊烷
+Cyclopentane ring|Cycle cyclopentane|Anillo de ciclopentano|环戊烷环
+Dark|Sombre|Oscuro|深色
+Dark theme|Thème sombre|Tema oscuro|深色主题
+Dash-dot|Trait-point|Raya y punto|点划线
+Dashed|Tirets|Discontinua|虚线
+Dashes|Tirets|Rayas|虚线
+Data & links|Données et liens|Datos y enlaces|数据与链接
+Decimals|Décimales|Decimales|小数位数
+Delete|Supprimer|Eliminar|删除
+Delete what is picked (Delete or Backspace)|Supprimer la sélection (Suppr ou Retour arrière)|Eliminar lo elegido (Supr o Retroceso)|删除所选（Delete 或 Backspace）
+Detectors|Détecteurs|Detectores|探测器
+Devices & energy|Dispositifs et énergie|Dispositivos y energía|器件与能源
+Devices & network|Appareils et réseau|Dispositivos y redes|设备与网络
+Diagrams|Schémas|Diagramas|图示
+Diamond shape|Losange|Rombo|菱形
+Dimension|Cote|Cota|尺寸标注
+Disconnect|Déconnecter|Desconectar|断开
+Don’t Save|Ne pas enregistrer|No guardar|不保存
+Dots|Points|Puntos|圆点
+Dotted|Pointillé|Punteada|点线
+Double|Double|Doble|双键
+Double bond|Liaison double|Enlace doble|双键
+Double-ended|Double pointe|Doble punta|双向
+Down|Bas|Abajo|向下
+Download|Télécharger|Descargar|下载
+Drag over what to keep, then|Glissez sur ce qu’il faut garder, puis|Arrastre sobre lo que quiera conservar y luego|拖选要保留的部分，然后
+Drag the corners · Esc when done|Glissez les coins · Échap pour finir|Arrastre las esquinas · Esc al terminar|拖动角点 · 完成后按 Esc
+Drag the object to turn it. A double-click on it does the same|Glissez l’objet pour le tourner. Un double-clic dessus fait de même|Arrastre el objeto para girarlo. Un doble clic hace lo mismo|拖动对象使其旋转。双击也可以
+Drag the page about. Holding Space does it with any tool|Déplacez la page. Espace le permet avec tout outil|Mueva la página. Con Espacio funciona con cualquier herramienta|拖动页面。使用任何工具时按住空格也可以
+Drag the walls of a room, then place doors and furniture|Tracez les murs d’une pièce, puis placez portes et meubles|Trace las paredes de una sala y coloque puertas y muebles|拖出房间墙壁，再放置门和家具
+Drag to draw; Shift keeps it regular|Glissez pour dessiner ; Maj la garde régulière|Arrastre para dibujar; Mayús la mantiene regular|拖动绘制；按 Shift 保持规则形状
+Drag to turn it · Esc when done|Glissez pour tourner · Échap pour finir|Arrastre para girar · Esc al terminar|拖动旋转 · 完成后按 Esc
+Draw|Dessin|Dibujar|绘图
+Draw As|Dessiner comme|Dibujar como|绘制方式
+Draw by hand; the line is smoothed and stays editable|Dessin à main levée ; le trait est lissé et reste modifiable|Dibujo a mano; la línea se suaviza y sigue editable|徒手绘制；线条会被平滑并保持可编辑
+Draw molecules as|Dessiner les molécules comme|Dibujar las moléculas como|分子绘制方式
+Draw past the page’s edge; Fit to Drawing sets the page afterwards|Dessinez hors de la page ; Ajuster au dessin règle la page ensuite|Dibuje fuera de la página; Ajustar al dibujo fija la página después|可画到页面之外；之后用“适应图形”设定页面
+Drawing|Dessin|Dibujo|图形
+Drawing size|Taille du dessin|Tamaño del dibujo|图形尺寸
+Drawn as|Dessiné comme|Dibujado como|绘制为
+Drugs & bioactive|Médicaments et bioactifs|Fármacos y bioactivos|药物与活性物质
+Duplicate|Dupliquer|Duplicar|创建副本
+Each opens as a new drawing, every part of it editable: change it, take pieces, save it anywhere.|Chacun s’ouvre comme un nouveau dessin entièrement modifiable : changez-le, prenez-en des morceaux, enregistrez-le où vous voulez.|Cada uno se abre como un dibujo nuevo, todo editable: cámbielo, tome partes, guárdelo donde quiera.|每个示例都会作为新图形打开，各部分均可编辑：可修改、取用部件、任意保存。
+Edit|Modifier|Editar|编辑
+Edit Atoms|Modifier les atomes|Editar átomos|编辑原子
+Edit Label|Modifier l’étiquette|Editar etiqueta|编辑标签
+Edit Points|Modifier les points|Editar puntos|编辑顶点
+Edit Reaction|Modifier la réaction|Editar reacción|编辑反应
+Edit Text|Modifier le texte|Editar texto|编辑文字
+Elements|Éléments|Elementos|元素
+Elements & allotropes|Éléments et allotropes|Elementos y alótropos|单质与同素异形体
+Ellipse|Ellipse|Elipse|椭圆
+Endless page|Page sans fin|Página sin fin|无限页面
+Ends|Bouts|Extremos|端点
+Engineering|Ingénierie|Ingeniería|工程
+Equation|Équation|Ecuación|方程式
+Eraser|Gomme|Borrador|橡皮擦
+Esterification|Estérification|Esterificación|酯化
+Every application found on this computer is already connected.|Toutes les applications trouvées sur cet ordinateur sont déjà connectées.|Todas las aplicaciones encontradas en este equipo ya están conectadas.|本机上找到的应用均已连接。
+Every library|Toutes les bibliothèques|Todas las bibliotecas|所有图库
+Example drawings|Exemples de dessins|Dibujos de ejemplo|示例图形
+Examples|Exemples|Ejemplos|示例
+Explode|Décomposer|Descomponer|分解
+Explode into shapes|Décomposer en formes|Descomponer en formas|分解为形状
+Export|Exporter|Exportar|导出
+Exported {0}|{0} exporté|{0} exportado|已导出 {0}
+Exporting|Exportation|Exportando|正在导出
+Extrude|Extruder|Extruir|拉伸
+Extrude a flat shape|Extruder une forme plane|Extruir una forma plana|拉伸平面形状
+Extrude to 3D|Extruder en 3D|Extruir a 3D|拉伸为三维
+Extruded shape|Forme extrudée|Forma extruida|拉伸体
+Fatty acids|Acides gras|Ácidos grasos|脂肪酸
+Figures|Figures|Figuras|插图
+Fill|Fond|Relleno|填充
+Fill a shape, or the area several lines enclose. Shift makes a new shape of the area|Remplir une forme, ou la zone que des traits entourent. Maj en fait une nouvelle forme|Rellenar una forma o el área que encierran varias líneas. Mayús crea con ella una forma nueva|填充形状或多条线围成的区域。按 Shift 将该区域变为新形状
+Fill bucket|Pot de peinture|Cubo de pintura|油漆桶
+Fill colour|Couleur de remplissage|Color de relleno|填充颜色
+Fill style|Style de remplissage|Estilo de relleno|填充样式
+Fill with hydrogens|Compléter en hydrogènes|Completar con hidrógenos|补全氢原子
+Filled|Pleine|Rellena|实心
+Films & microstructures|Films et microstructures|Películas y microestructuras|薄膜与微结构
+Fit page to drawing|Ajuster la page au dessin|Ajustar la página al dibujo|使页面适应图形
+Fit to drawing|Ajuster au dessin|Ajustar al dibujo|适应图形
+Flip Across|Miroir horizontal|Voltear en horizontal|左右翻转
+Flip Down|Miroir vertical|Voltear en vertical|上下翻转
+Flip Horizontal|Retourner horizontalement|Voltear horizontalmente|水平翻转
+Flip Vertical|Retourner verticalement|Voltear verticalmente|垂直翻转
+Flowchart|Organigramme|Diagrama de flujo|流程图
+Fluorine|Fluor|Flúor|氟
+Font|Police|Fuente|字体
+Format|Format|Formato|格式
+Forward|Avancer|Adelante|前移
+Freehand|À main levée|A mano alzada|徒手
+From SMILES|Depuis SMILES|Desde SMILES|由 SMILES 生成
+Front|Avant|Delante|前
+Full (recommended)|Complet (conseillé)|Completo (recomendado)|完全（推荐）
+Functional groups|Groupes fonctionnels|Grupos funcionales|官能团
+Gases & simple molecules|Gaz et molécules simples|Gases y moléculas simples|气体与简单分子
+Gauges|Jauges|Manómetros|真空计
+Geometry|Géométrie|Geometría|几何
+Getting its parts|Téléchargement des composants|Descargando sus componentes|正在获取组件
+Getting the new version|Téléchargement de la nouvelle version|Descargando la versión nueva|正在获取新版本
+GitHub answered {0}.|GitHub a répondu {0}.|GitHub respondió {0}.|GitHub 返回 {0}。
+Give the picked shape a thickness|Donner une épaisseur à la forme choisie|Dar grosor a la forma elegida|为所选形状赋予厚度
+Glass|Verre|Vidrio|玻璃
+Glassware|Verrerie|Material de vidrio|玻璃器皿
+Graphical abstract|Résumé graphique|Resumen gráfico|图形摘要
+Graphs|Graphes|Gráficas|图形
+Grid|Grille|Cuadrícula|网格
+Grid & Guides|Grille et repères|Cuadrícula y guías|网格与参考线
+Grid step|Pas de la grille|Paso de la cuadrícula|网格间距
+Grid step, mm|Pas de la grille, mm|Paso de la cuadrícula, mm|网格间距，毫米
+Group|Grouper|Agrupar|组合
+Group of {0}|Groupe de {0}|Grupo de {0}|{0} 个对象的组
+Haber process|Procédé Haber|Proceso Haber|哈伯法
+Half circle|Demi-cercle|Semicírculo|半圆
+Halogen compounds|Composés halogénés|Compuestos halogenados|卤代化合物
+Hash bond|Liaison hachurée|Enlace rayado|虚楔形键
+Hash bond (away from you)|Liaison hachurée (vers l’arrière)|Enlace rayado (hacia atrás)|虚楔形键（远离观察者）
+Height|Hauteur|Alto|高度
+Height, mm|Hauteur, mm|Alto, mm|高度，毫米
+Help|Aide|Ayuda|帮助
+Heptagon|Heptagone|Heptágono|七边形
+Heterocycles|Hétérocycles|Heterociclos|杂环
+Hex colour|Couleur hexadécimale|Color hexadecimal|十六进制颜色
+Hexagon|Hexagone|Hexágono|六边形
+Highlighter|Surligneur|Resaltador|荧光笔
+Home|Accueil|Inicio|开始
+Hormones & neuro|Hormones et neuro|Hormonas y neuro|激素与神经
+House|Maison|Casa|房屋形
+How the picked molecules, and new ones, are drawn|Le dessin des molécules choisies et des nouvelles|Cómo se dibujan las moléculas elegidas y las nuevas|所选分子及新分子的绘制方式
+Hydrocarbons|Hydrocarbures|Hidrocarburos|烃
+Hydrogen|Hydrogène|Hidrógeno|氢
+Hydrogen bond|Liaison hydrogène|Enlace de hidrógeno|氢键
+Hydroxyl|Hydroxyle|Hidroxilo|羟基
+Image|Image|Imagen|图像
+Inorganic acids, bases & ions|Acides, bases et ions minéraux|Ácidos, bases e iones inorgánicos|无机酸、碱与离子
+Insert|Insertion|Insertar|插入
+Installation|Installation électrique|Instalación|电气安装
+Instruments|Instruments|Instrumentos|仪表
+Iodine|Iode|Yodo|碘
+Isometric|Isométrique|Isométrica|等轴测
+Italic|Italique|Cursiva|斜体
+Items|Éléments|Elementos|项目
+Items, front first|Éléments, devant d’abord|Elementos, primero los de delante|项目，最前的在先
+Journal columns, paper, slides, or your own size and resolution|Colonnes de revue, papier, diapositives, ou votre taille et résolution|Columnas de revista, papel, diapositivas o su propio tamaño y resolución|期刊栏宽、纸张、幻灯片或自定义尺寸与分辨率
+Journal figures|Figures de revue|Figuras de revista|期刊插图
+Journals|Revues|Revistas|期刊
+Keep Selection|Garder la sélection|Guardar selección|保留所选
+Keep as my object|Garder comme mon objet|Guardar como mi objeto|存为我的对象
+Keep what is picked|Garder la sélection|Guardar lo elegido|保留所选
+Keep what is picked in My objects, to use in any drawing|Garder la sélection dans Mes objets, pour tout dessin|Guardar lo elegido en Mis objetos, para usarlo en cualquier dibujo|将所选保存到“我的对象”，可用于任何图形
+Keyboard shortcuts|Raccourcis clavier|Atajos de teclado|键盘快捷键
+Kitchen & bathroom|Cuisine et salle de bain|Cocina y baño|厨房与卫浴
+Lab ware|Matériel de labo|Material de laboratorio|实验器皿
+Label|Étiquette|Etiqueta|标签
+Laboratory|Laboratoire|Laboratorio|实验室
+Language|Langue|Idioma|语言
+The language of kPaint: {0}|La langue de kPaint : {0}|El idioma de kPaint: {0}|kPaint 的语言：{0}
+Larger|Plus grand|Más grande|放大
+Last opened|Dernière ouverture|Última apertura|上次打开
+Later|Plus tard|Más tarde|稍后
+Lattice|Réseau|Red|晶格
+Lattice systems|Systèmes cristallins|Sistemas cristalinos|晶系
+Layer|Couche|Capa|层
+Layers & surfaces|Couches et surfaces|Capas y superficies|层与表面
+Learn|Apprendre|Aprender|学习
+Left|Gauche|Izquierda|左
+Left, mm|Gauche, mm|Izquierda, mm|左，毫米
+Let Claude work in this drawing|Laisser Claude travailler dans ce dessin|Permitir que Claude trabaje en este dibujo|允许 Claude 在此图形中工作
+Let Claude, ChatGPT or Gemini draw in kPaint|Laisser Claude, ChatGPT ou Gemini dessiner dans kPaint|Permitir que Claude, ChatGPT o Gemini dibujen en kPaint|让 Claude、ChatGPT 或 Gemini 在 kPaint 中绘图
+Let Claude, ChatGPT or Gemini draw in kPaint directly — no API key, they use the login you already have. Works with Claude Desktop, Claude Code, the ChatGPT desktop app and Codex, Gemini CLI, and Cursor, Windsurf, VS Code, Cline and LM Studio.|Laissez Claude, ChatGPT ou Gemini dessiner directement dans kPaint — sans clé d’API, avec le compte que vous avez déjà. Fonctionne avec Claude Desktop, Claude Code, l’application ChatGPT et Codex, Gemini CLI, ainsi que Cursor, Windsurf, VS Code, Cline et LM Studio.|Permita que Claude, ChatGPT o Gemini dibujen directamente en kPaint: sin clave de API, con la cuenta que ya tiene. Funciona con Claude Desktop, Claude Code, la aplicación ChatGPT y Codex, Gemini CLI, y Cursor, Windsurf, VS Code, Cline y LM Studio.|让 Claude、ChatGPT 或 Gemini 直接在 kPaint 中绘图——无需 API 密钥，使用您已有的登录。支持 Claude Desktop、Claude Code、ChatGPT 桌面应用与 Codex、Gemini CLI，以及 Cursor、Windsurf、VS Code、Cline 和 LM Studio。
+Lewis|Lewis|Lewis|路易斯
+Lewis structure|Structure de Lewis|Estructura de Lewis|路易斯结构式
+Library|Bibliothèque|Biblioteca|图库
+Light|Clair|Claro|浅色
+Light sources|Sources de lumière|Fuentes de luz|光源
+Light theme|Thème clair|Tema claro|浅色主题
+Lightning bolt|Éclair|Rayo|闪电形
+Line|Trait|Línea|线条
+Line colour|Couleur du trait|Color de línea|线条颜色
+Line style|Style du trait|Estilo de línea|线型
+Line width|Épaisseur du trait|Grosor de línea|线宽
+Line width in points|Épaisseur du trait en points|Grosor de línea en puntos|线宽（磅）
+Line width, in points|Épaisseur du trait, en points|Grosor de línea, en puntos|线宽，磅
+Linear|Linéaire|Lineal|线性
+Linear gradient|Dégradé linéaire|Degradado lineal|线性渐变
+Lines|Lignes|Líneas|线条
+Lines & fittings|Conduites et raccords|Líneas y racores|管路与接头
+Lines that show when edges or middles line up|Des lignes qui apparaissent quand bords ou milieux s’alignent|Líneas que aparecen cuando bordes o medios se alinean|边缘或中点对齐时显示的参考线
+List of items|Liste des éléments|Lista de elementos|项目列表
+Listening|À l’écoute|A la escucha|正在监听
+Loading the objects|Chargement des objets|Cargando los objetos|正在加载对象
+Logic|Logique|Lógica|逻辑
+Look|Aspect|Aspecto|外观
+Look after the start and every few hours; it asks before it changes anything|Recherche après le démarrage puis toutes les quelques heures ; rien ne change sans votre accord|Busca tras el inicio y cada pocas horas; pregunta antes de cambiar nada|启动后及每隔几小时检查一次；更改前会先询问
+Look at the drawing and search the objects.|Regarder le dessin et chercher les objets.|Ver el dibujo y buscar objetos.|查看图形并搜索对象。
+Look by Itself|Recherche automatique|Buscar automáticamente|自动检查
+Look for a newer kPaint and see what changed|Chercher une version plus récente et voir les changements|Buscar un kPaint más nuevo y ver los cambios|查找更新的 kPaint 并查看更改内容
+Look for updates by itself|Rechercher les mises à jour automatiquement|Buscar actualizaciones automáticamente|自动检查更新
+Looking for a newer version|Recherche d’une version plus récente|Buscando una versión más nueva|正在查找新版本
+Machine parts|Pièces mécaniques|Piezas mecánicas|机械零件
+Machines|Machines|Máquinas|机械
+Make 3D|Passer en 3D|Hacer 3D|生成三维
+Make a molecule in 3D atom by atom, or change the picked one|Construire une molécule en 3D atome par atome, ou modifier celle choisie|Crear una molécula en 3D átomo a átomo, o cambiar la elegida|逐个原子构建三维分子，或修改所选分子
+Material|Matière|Material|材质
+Materials|Matériaux|Materiales|材料
+Materials & physics|Matériaux et physique|Materiales y física|材料与物理
+Maths|Maths|Matemáticas|数学
+Maths & graphs|Maths et graphes|Matemáticas y gráficas|数学与图形
+Matte|Mat|Mate|哑光
+Maximise|Agrandir|Maximizar|最大化
+Measure|Mesure|Medir|测量
+Medicines: antibiotics, antifungals & antivirals|Médicaments : antibiotiques, antifongiques et antiviraux|Medicamentos: antibióticos, antifúngicos y antivirales|药物：抗生素、抗真菌与抗病毒
+Medicines: brain & nerves|Médicaments : cerveau et nerfs|Medicamentos: cerebro y nervios|药物：脑与神经
+Medicines: diabetes, hormones & vitamins|Médicaments : diabète, hormones et vitamines|Medicamentos: diabetes, hormonas y vitaminas|药物：糖尿病、激素与维生素
+Medicines: heart & blood|Médicaments : cœur et sang|Medicamentos: corazón y sangre|药物：心脏与血液
+Medicines: pain & inflammation|Médicaments : douleur et inflammation|Medicamentos: dolor e inflamación|药物：疼痛与炎症
+Medicines: stomach, allergy & breathing|Médicaments : estomac, allergie et respiration|Medicamentos: estómago, alergia y respiración|药物：胃、过敏与呼吸
+Metal|Métal|Metal|金属
+Methyl|Méthyle|Metilo|甲基
+Middle|Milieu|Medio|中间
+Minimise|Réduire|Minimizar|最小化
+Molecular formula|Formule brute|Fórmula molecular|分子式
+Molecular shapes (VSEPR)|Géométries moléculaires (VSEPR)|Geometrías moleculares (RPECV)|分子构型（VSEPR）
+Molecule|Molécule|Molécula|分子
+Molecule builder|Constructeur de molécules|Constructor de moléculas|分子构建器
+Molecule from SMILES|Molécule depuis SMILES|Molécula desde SMILES|由 SMILES 生成分子
+Molecule in 3D, {0}|Molécule en 3D, {0}|Molécula en 3D, {0}|三维分子，{0}
+Molecules|Molécules|Moléculas|分子
+Molecules of life|Molécules du vivant|Moléculas de la vida|生命分子
+Monomers|Monomères|Monómeros|单体
+More|Plus|Más|更多
+More atoms and groups|Autres atomes et groupes|Más átomos y grupos|更多原子与基团
+More salts & minerals|Autres sels et minéraux|Más sales y minerales|更多盐与矿物
+More than one independent reaction here: set some coefficients by hand.|Il y a ici plusieurs réactions indépendantes : fixez des coefficients à la main.|Aquí hay más de una reacción independiente: fije algunos coeficientes a mano.|此处包含多个独立反应：请手动设定部分系数。
+Move the points of a curve or the corners of a polygon|Déplacer les points d’une courbe ou les coins d’un polygone|Mover los puntos de una curva o las esquinas de un polígono|移动曲线的点或多边形的角
+Move the view|Déplacer la vue|Mover la vista|移动视图
+My object|Mon objet|Mi objeto|我的对象
+My objects|Mes objets|Mis objetos|我的对象
+Name|Nom|Nombre|名称
+Name (use Folder/Name to file it in a folder)|Nom (Dossier/Nom pour le ranger dans un dossier)|Nombre (use Carpeta/Nombre para guardarlo en una carpeta)|名称（用“文件夹/名称”归入文件夹）
+Name, formula or SMILES|Nom, formule ou SMILES|Nombre, fórmula o SMILES|名称、分子式或 SMILES
+Names|Noms|Nombres|名称
+Nano|Nano|Nano|纳米
+Natural bond lengths and angles|Longueurs et angles de liaison naturels|Longitudes y ángulos de enlace naturales|自然的键长与键角
+Network|Réseau|Red|网络
+Neutralisation|Neutralisation|Neutralización|中和
+New|Nouveau|Nuevo|新建
+New drawing|Nouveau dessin|Dibujo nuevo|新建图形
+New molecules are drawn this way.|Les nouvelles molécules seront dessinées ainsi.|Las moléculas nuevas se dibujarán así.|新分子将以此方式绘制。
+Next shapes|Formes suivantes|Formas siguientes|后续形状
+Nitro|Nitro|Nitro|硝基
+Nitrogen|Azote|Nitrógeno|氮
+Nitrogen compounds & solvents|Composés azotés et solvants|Compuestos nitrogenados y disolventes|含氮化合物与溶剂
+No fill|Sans remplissage|Sin relleno|无填充
+No line|Sans trait|Sin línea|无线条
+No positive solution: is every species on the right side?|Pas de solution positive : chaque espèce est-elle du bon côté ?|Sin solución positiva: ¿está cada especie en su lado?|无正数解：各物质是否在正确的一侧？
+No recent drawings yet|Pas encore de dessins récents|Aún no hay dibujos recientes|暂无最近的图形
+No recent files|Aucun fichier récent|No hay archivos recientes|没有最近的文件
+(no recent files)|(aucun fichier récent)|(no hay archivos recientes)|（没有最近的文件）
+No way to balance these species: check the formulas.|Impossible d’équilibrer ces espèces : vérifiez les formules.|No se pueden ajustar estas especies: revise las fórmulas.|无法配平这些物质：请检查化学式。
+Nodes|Nœuds|Nodos|节点
+None|Aucun|Ninguno|无
+Not balanced: {0}|Non équilibrée : {0}|Sin ajustar: {0}|未配平：{0}
+Not connected: {0}|Non connecté : {0}|No conectado: {0}|未连接：{0}
+Not found|Introuvable|No encontrado|未找到
+Not in the list: read as a formula or SMILES.|Absent de la liste : lu comme formule ou SMILES.|No está en la lista: se lee como fórmula o SMILES.|列表中没有：按分子式或 SMILES 解析。
+Nothing found.|Rien trouvé.|No se encontró nada.|未找到任何内容。
+Nothing kept yet. Pick something on the page and keep it here, to use it in any drawing.|Rien pour l’instant. Choisissez quelque chose sur la page et gardez-le ici, pour tout dessin.|Aún no hay nada. Elija algo de la página y guárdelo aquí para usarlo en cualquier dibujo.|尚未保存任何内容。在页面上选中对象并保存到此处，即可用于任何图形。
+Nothing matches the search|Rien ne correspond à la recherche|Nada coincide con la búsqueda|没有匹配的搜索结果
+Nothing matches “{0}”.|Rien ne correspond à « {0} ».|Nada coincide con «{0}».|没有与“{0}”匹配的内容。
+Nothing to paste yet. A picture on the clipboard is pasted with the keyboard shortcut.|Rien à coller. Une image du presse-papiers se colle avec le raccourci clavier.|Aún no hay nada que pegar. Una imagen del portapapeles se pega con el atajo de teclado.|暂无可粘贴内容。剪贴板中的图片可用快捷键粘贴。
+Number|Nombre|Número|数量
+OK|OK|Aceptar|确定
+Objects|Objets|Objetos|对象
+Objects panel|Panneau des objets|Panel de objetos|对象面板
+Octagon|Octogone|Octógono|八边形
+Office & home|Bureau et maison|Oficina y hogar|办公与家居
+Only what is drawn, without the margins|Seulement le dessin, sans les marges|Solo lo dibujado, sin los márgenes|仅图形内容，不含边距
+Opacity|Opacité|Opacidad|不透明度
+Open|Ouvrir|Abrir|打开
+Open an SVG or an old .kpaint drawing|Ouvrir un SVG ou un ancien dessin .kpaint|Abrir un SVG o un dibujo .kpaint antiguo|打开 SVG 或旧的 .kpaint 图形
+Opening the drawing|Ouverture du dessin|Abriendo el dibujo|正在打开图形
+Optical elements|Éléments optiques|Elementos ópticos|光学元件
+Optics|Optique|Óptica|光学
+Optics & light|Optique et lumière|Óptica y luz|光学与照明
+Or drop it on the page, or paste it|Ou déposez-la sur la page, ou collez-la|O suéltela en la página, o péguela|也可拖放到页面或直接粘贴
+Or set it up by hand:|Ou à la main :|O configúrelo a mano:|或手动设置：
+Order|Ordre|Orden|层次
+Organisms|Organismes|Organismos|生物体
+Organs|Organes|Órganos|器官
+Other|Autre|Otro|其他
+Other application|Autre application|Otra aplicación|其他应用
+Other element|Autre élément|Otro elemento|其他元素
+Oxides & nitrogen oxides|Oxydes et oxydes d’azote|Óxidos y óxidos de nitrógeno|氧化物与氮氧化物
+Oxygen|Oxygène|Oxígeno|氧
+PNG, JPEG, PDF or SVG at the resolution your journal asks for|PNG, JPEG, PDF ou SVG à la résolution demandée par votre revue|PNG, JPEG, PDF o SVG a la resolución que pide su revista|按期刊要求的分辨率导出 PNG、JPEG、PDF 或 SVG
+Page|Page|Página|页面
+Page height, mm|Hauteur de la page, mm|Alto de la página, mm|页面高度，毫米
+Page width, mm|Largeur de la page, mm|Ancho de la página, mm|页面宽度，毫米
+Pan|Main|Mano|平移
+Panels|Panneaux|Paneles|面板
+Paper|Papier|Papel|纸张
+Parallelogram|Parallélogramme|Paralelogramo|平行四边形
+Part of the Kherve office: kBook, kTeX, kSheet, kSlide, kCAD and kPaint.|Fait partie de la suite Kherve : kBook, kTeX, kSheet, kSlide, kCAD et kPaint.|Parte de la suite Kherve: kBook, kTeX, kSheet, kSlide, kCAD y kPaint.|Kherve 办公套件之一：kBook、kTeX、kSheet、kSlide、kCAD 和 kPaint。
+Paste|Coller|Pegar|粘贴
+Paste objects or a picture|Coller des objets ou une image|Pegar objetos o una imagen|粘贴对象或图片
+Path|Tracé|Trazado|路径
+Pencil|Crayon|Lápiz|铅笔
+Pentagon|Pentagone|Pentágono|五边形
+Pharmaceuticals|Produits pharmaceutiques|Productos farmacéuticos|药品
+Phosphorus|Phosphore|Fósforo|磷
+Photosynthesis|Photosynthèse|Fotosíntesis|光合作用
+Physics|Physique|Física|物理
+Pick Colour|Prendre une couleur|Tomar color|取色
+Pick a cell. A dot marks the tilted ones.|Choisissez une maille. Un point marque celles inclinées.|Elija una celda. Un punto marca las inclinadas.|选择一个晶胞。圆点表示已倾斜的晶胞。
+Pick a crystal that stacks first.|Choisissez d’abord un cristal empilable.|Elija primero un cristal apilable.|请先选择可堆叠的晶体。
+Pick a picture first.|Choisissez d’abord une image.|Elija primero una imagen.|请先选择图片。
+Pick any MCP client's JSON config file and add kPaint to it.|Choisir le fichier JSON d’un client MCP et y ajouter kPaint.|Elegir el archivo JSON de un cliente MCP y añadirle kPaint.|选择任意 MCP 客户端的 JSON 配置文件并添加 kPaint。
+Pick one 3D object, molecule or crystal to turn it.|Choisissez un objet 3D, une molécule ou un cristal à tourner.|Elija un objeto 3D, una molécula o un cristal para girarlo.|选择一个三维对象、分子或晶体进行旋转。
+Pick one curve or polygon to edit its points.|Choisissez une courbe ou un polygone pour en modifier les points.|Elija una curva o un polígono para editar sus puntos.|选择一条曲线或一个多边形以编辑顶点。
+Pick one flat shape (a rectangle, a polygon, a closed curve…) first.|Choisissez d’abord une forme plane (rectangle, polygone, courbe fermée…).|Elija primero una forma plana (rectángulo, polígono, curva cerrada…).|请先选择一个平面形状（矩形、多边形、闭合曲线等）。
+Pick the atom to bond it to first.|Choisissez d’abord l’atome à lier.|Elija primero el átomo al que unirlo.|请先选择要成键的原子。
+Pick the size it will be printed at: line widths and letters are then right without scaling. Page ▸ Drawing Size changes it later.|Choisissez la taille d’impression : traits et lettres sont alors justes sans mise à l’échelle. Page ▸ Taille du dessin la change ensuite.|Elija el tamaño de impresión: así los grosores y las letras son correctos sin escalar. Página ▸ Tamaño del dibujo lo cambia después.|选择打印尺寸：线宽和文字无需缩放即正确。之后可用“页面 ▸ 图形尺寸”更改。
+Pick three objects or more to space them evenly.|Choisissez au moins trois objets à espacer.|Elija tres objetos o más para espaciarlos.|请选择三个或更多对象以均匀分布。
+Pick two atoms.|Choisissez deux atomes.|Elija dos átomos.|请选择两个原子。
+Pick what to keep first.|Choisissez d’abord ce qu’il faut garder.|Elija primero lo que quiere guardar.|请先选择要保留的内容。
+Pick, move, resize and turn objects. Double-click edits one|Choisir, déplacer, redimensionner et tourner. Un double-clic modifie l’objet|Elegir, mover, cambiar de tamaño y girar objetos. Doble clic edita uno|选择、移动、缩放和旋转对象。双击可编辑
+Picture|Image|Imagen|图片
+Picture from a file|Image d’un fichier|Imagen de un archivo|来自文件的图片
+Place and size|Position et taille|Posición y tamaño|位置与大小
+Place on the page|Placer sur la page|Colocar en la página|放到页面
+Placing: {0}|À placer : {0}|Colocando: {0}|正在放置：{0}
+Plain|Uni|Liso|纯色
+Plain colour or a gradient|Couleur unie ou dégradé|Color liso o degradado|纯色或渐变
+Plastic|Plastique|Plástico|塑料
+Plots & arrows|Courbes et flèches|Gráficas y flechas|曲线与箭头
+Polycyclic & fused aromatics|Aromatiques polycycliques et condensés|Aromáticos policíclicos y fusionados|多环与稠环芳烃
+Polygon|Polygone|Polígono|多边形
+Polygons|Polygones|Polígonos|多边形
+Polyline|Ligne brisée|Polilínea|折线
+Port:|Port :|Puerto:|端口：
+Preset|Modèle|Predefinido|预设
+Press Connect all to set up every application found on this computer, or pick one and press Connect — kPaint writes itself into that application's own settings (backing them up first), so there is no file to edit.|Appuyez sur Tout connecter pour régler toutes les applications trouvées, ou choisissez-en une et appuyez sur Connecter — kPaint s’inscrit dans les réglages de l’application (après une copie de sauvegarde) : aucun fichier à modifier.|Pulse Conectar todo para configurar todas las aplicaciones encontradas, o elija una y pulse Conectar: kPaint se añade a los ajustes de esa aplicación (con copia de seguridad), sin editar ningún archivo.|按“全部连接”设置本机上找到的所有应用，或选择一个后按“连接”——kPaint 会将自己写入该应用的设置（先备份），无需编辑任何文件。
+Preview|Aperçu|Vista previa|预览
+Previous version saved as {0}|Version précédente enregistrée sous {0}|Versión anterior guardada como {0}|先前版本已保存为 {0}
+Printed Size|Taille imprimée|Tamaño impreso|打印尺寸
+Prisms & polyhedra|Prismes et polyèdres|Prismas y poliedros|棱柱与多面体
+Process plant|Procédés|Planta de proceso|工艺流程
+Process plant (P&ID)|Procédés (P&ID)|Planta de proceso (P&ID)|工艺流程（P&ID）
+Products|Produits|Productos|产物
+Properties|Propriétés|Propiedades|属性
+Properties panel|Panneau des propriétés|Panel de propiedades|属性面板
+Pumps|Pompes|Bombas|泵
+Put the picked objects, or the whole page, on the clipboard as a picture|Mettre les objets choisis, ou toute la page, dans le presse-papiers en image|Poner los objetos elegidos, o toda la página, en el portapapeles como imagen|将所选对象或整个页面以图片形式放入剪贴板
+Quarter circle|Quart de cercle|Cuarto de círculo|四分之一圆
+Quit and reopen each of them so they load kPaint.|Quittez et rouvrez chacune pour qu’elle charge kPaint.|Cierre y vuelva a abrir cada una para que carguen kPaint.|请逐个退出并重新打开这些应用以加载 kPaint。
+Quit and reopen the application after connecting — it reads its tool list once at startup — and leave kPaint running with the box above ticked.|Quittez et rouvrez l’application après la connexion — elle lit ses outils au démarrage — et laissez kPaint ouvert, la case ci-dessus cochée.|Cierre y vuelva a abrir la aplicación tras conectar (lee sus herramientas al iniciarse) y deje kPaint abierto con la casilla de arriba marcada.|连接后请退出并重新打开该应用（它只在启动时读取工具列表），并保持 kPaint 运行且勾选上方选项。
+R group|Groupe R|Grupo R|R 基团
+Radial|Radial|Radial|径向
+Radial gradient|Dégradé radial|Degradado radial|径向渐变
+Reactants|Réactifs|Reactivos|反应物
+Reaction|Réaction|Reacción|反应
+Read only|Lecture seule|Solo lectura|只读
+Ready|Prêt|Listo|就绪
+Reagents|Réactifs|Reactivos|试剂
+Recent|Récents|Recientes|最近
+Recent activity|Activité récente|Actividad reciente|最近活动
+Recent drawings|Dessins récents|Dibujos recientes|最近的图形
+Recents|Récents|Recientes|最近
+Rectangle|Rectangle|Rectángulo|矩形
+Redo|Rétablir|Rehacer|重做
+Redox|Rédox|Redox|氧化还原
+Remove|Retirer|Quitar|移除
+Remove Background|Retirer l’arrière-plan|Quitar el fondo|去除背景
+Remove kPaint from {0}'s settings? Other servers are left untouched.|Retirer kPaint des réglages de {0} ? Les autres serveurs ne changent pas.|¿Quitar kPaint de los ajustes de {0}? Los demás servidores no se tocan.|要从 {0} 的设置中移除 kPaint 吗？其他服务器不受影响。
+Remove {0}|Retirer {0}|Quitar {0}|移除 {0}
+Remove “{0}” from My objects?|Retirer « {0} » de Mes objets ?|¿Quitar «{0}» de Mis objetos?|要从“我的对象”中移除“{0}”吗？
+Replace|Remplacer|Reemplazar|替换
+Resolution|Résolution|Resolución|分辨率
+Restart now|Redémarrer|Reiniciar ahora|立即重启
+Restart {0} for it to take effect.|Redémarrez {0} pour que cela prenne effet.|Reinicie {0} para que surta efecto.|重新启动 {0} 后生效。
+Restart {0} to pick up the change.|Redémarrez {0} pour prendre en compte le changement.|Reinicie {0} para aplicar el cambio.|重新启动 {0} 以应用更改。
+Revolve|Révolution|Revolucionar|旋转成体
+Revolve a flat shape|Faire tourner une forme plane|Revolucionar una forma plana|旋转平面形状
+Revolve to 3D|Révolution en 3D|Revolucionar a 3D|旋转为三维
+Revolved shape|Forme de révolution|Forma de revolución|旋转体
+Right|Droite|Derecha|右
+Right triangle|Triangle rectangle|Triángulo rectángulo|直角三角形
+Rings|Cycles|Anillos|环
+Room|Pièce|Sala|房间
+Rooms & Labs|Pièces et labos|Salas y laboratorios|房间与实验室
+Rooms & lab layout|Plans de pièces et de labos|Planos de salas y laboratorios|房间与实验室布局
+Rotate Left|Tourner à gauche|Girar a la izquierda|向左旋转
+Rotate Right|Tourner à droite|Girar a la derecha|向右旋转
+Rotate left 90°|Tourner de 90° à gauche|Girar 90° a la izquierda|向左旋转 90°
+Rotate right 90°|Tourner de 90° à droite|Girar 90° a la derecha|向右旋转 90°
+Rotation, degrees|Rotation, degrés|Rotación, grados|旋转角度，度
+Round|Rond|Redondo|圆形
+Round solids|Solides ronds|Sólidos redondos|圆形实体
+Round, degrees|Autour, degrés|Alrededor, grados|绕轴，度
+Rounded rectangle|Rectangle arrondi|Rectángulo redondeado|圆角矩形
+Rub out whole objects|Effacer des objets entiers|Borrar objetos enteros|擦除整个对象
+Rulers|Règles|Reglas|标尺
+SVG drawings, from kPaint or any other program, and the .kpaint files of the older {0}.|Dessins SVG, de kPaint ou d’un autre programme, et fichiers .kpaint de l’ancien {0}.|Dibujos SVG, de kPaint o de otro programa, y archivos .kpaint del antiguo {0}.|来自 kPaint 或其他程序的 SVG 图形，以及旧版 {0} 的 .kpaint 文件。
+Salts, oxides & minerals|Sels, oxydes et minéraux|Sales, óxidos y minerales|盐、氧化物与矿物
+Save|Enregistrer|Guardar|保存
+Save As|Enregistrer sous|Guardar como|另存为
+Save as SVG: any program shows it, and kPaint opens it with every object editable|Enregistrer en SVG : tout programme l’affiche, et kPaint le rouvre avec chaque objet modifiable|Guardar como SVG: cualquier programa lo muestra y kPaint lo abre con todo editable|保存为 SVG：任何程序都能显示，kPaint 打开后每个对象仍可编辑
+Save the changes to “{0}”?|Enregistrer les changements de « {0} » ?|¿Guardar los cambios de «{0}»?|要保存对“{0}”的更改吗？
+Save to My Objects|Garder dans Mes objets|Guardar en Mis objetos|保存到我的对象
+Saved {0}|{0} enregistré|{0} guardado|已保存 {0}
+Scale the drawing to the new page|Adapter le dessin à la nouvelle page|Escalar el dibujo a la nueva página|将图形缩放至新页面
+Screen|Écran|Pantalla|屏幕
+Search|Rechercher|Buscar|搜索
+Search examples and recent drawings|Chercher dans les exemples et dessins récents|Buscar en ejemplos y dibujos recientes|搜索示例和最近的图形
+Search objects|Chercher des objets|Buscar objetos|搜索对象
+Search the examples|Chercher dans les exemples|Buscar en los ejemplos|搜索示例
+Search the guide|Chercher dans le guide|Buscar en la guía|搜索指南
+Search tools and objects|Chercher outils et objets|Buscar herramientas y objetos|搜索工具和对象
+Search {0} objects|Chercher parmi {0} objets|Buscar entre {0} objetos|搜索 {0} 个对象
+Second colour|Seconde couleur|Segundo color|第二种颜色
+Select|Sélection|Seleccionar|选择
+Select All|Tout sélectionner|Seleccionar todo|全选
+Send Backward|Reculer|Enviar atrás|下移一层
+Send to Back|Mettre à l’arrière-plan|Enviar al fondo|置于底层
+Shadow on the ground|Ombre au sol|Sombra en el suelo|地面阴影
+Shape|Forme|Forma|形状
+Shapes|Formes|Formas|形状
+Shift keeps it to 15° steps|Maj garde des pas de 15°|Mayús fija pasos de 15°|按 Shift 以 15° 为步长
+Show|Afficher|Mostrar|显示
+Show As|Afficher comme|Mostrar como|显示为
+Show grid|Afficher la grille|Mostrar la cuadrícula|显示网格
+Show the whole page|Afficher toute la page|Mostrar toda la página|显示整页
+Silicon|Silicium|Silicio|硅
+Single|Simple|Simple|单键
+Single bond|Liaison simple|Enlace simple|单键
+Size|Taille|Tamaño|大小
+Skeletal|Topologique|Esquelética|键线式
+Skeletal (line-angle)|Topologique (squelettique)|Esquelética (líneas y ángulos)|键线式
+Skip this version|Ignorer cette version|Omitir esta versión|跳过此版本
+Slide 16:9|Diapositive 16:9|Diapositiva 16:9|幻灯片 16:9
+Slide 4:3|Diapositive 4:3|Diapositiva 4:3|幻灯片 4:3
+Slides|Diapositives|Diapositivas|幻灯片
+Small organic building blocks|Petites briques organiques|Pequeños bloques orgánicos|小型有机砌块
+Smaller|Plus petit|Más pequeño|缩小
+Smart guides|Repères intelligents|Guías inteligentes|智能参考线
+Snap to grid|Aligner sur la grille|Ajustar a la cuadrícula|对齐网格
+Solid|Plein|Continua|实线
+Solid, dashed or dotted|Plein, tirets ou pointillé|Continua, discontinua o punteada|实线、虚线或点线
+Solids|Solides|Sólidos|实体
+Solvents|Solvants|Disolventes|溶剂
+Some species have no formula to count.|Certaines espèces n’ont pas de formule à compter.|Algunas especies no tienen fórmula que contar.|部分物质没有可计数的化学式。
+Sources & meters|Sources et mesures|Fuentes y medidores|电源与仪表
+Space Evenly|Espacer|Espaciar|均匀分布
+Space evenly across|Espacer horizontalement|Espaciar en horizontal|水平均匀分布
+Space evenly down|Espacer verticalement|Espaciar en vertical|垂直均匀分布
+Space filling|Compact|Compacto|空间填充
+Special arrows|Flèches spéciales|Flechas especiales|特殊箭头
+Sphere highlight|Reflet de sphère|Brillo de esfera|球面高光
+Spin the picked shape round its left edge, as on a lathe|Faire tourner la forme autour de son bord gauche, comme au tour|Girar la forma elegida sobre su borde izquierdo, como en un torno|使所选形状绕其左边缘旋转，如同车床加工
+Square, 100 mm|Carré, 100 mm|Cuadrado, 100 mm|正方形，100 毫米
+Stack several cells|Empiler plusieurs mailles|Apilar varias celdas|堆叠多个晶胞
+Stack two cells or more first.|Empilez d’abord deux mailles ou plus.|Apile primero dos celdas o más.|请先堆叠两个或更多晶胞。
+Star (5-point)|Étoile (5 branches)|Estrella (5 puntas)|五角星
+Star (6-point)|Étoile (6 branches)|Estrella (6 puntas)|六角星
+Star, 5 points|Étoile à 5 branches|Estrella de 5 puntas|五角星
+Star, 6 points|Étoile à 6 branches|Estrella de 6 puntas|六角星
+Stars & symbols|Étoiles et symboles|Estrellas y símbolos|星形与符号
+Start|Début|Inicio|起点
+Start page|Page d’accueil|Página de inicio|起始页
+State|État|Estado|状态
+States|États|Estados|状态
+Stealth|Effilée|Afilada|尖锐
+Sticks|Bâtons|Varillas|棍状
+Stopped|Arrêté|Detenido|已停止
+Straighten all|Tout redresser|Enderezar todo|全部复位
+Structural|Développée|Estructural|结构式
+Structural formula|Formule développée|Fórmula estructural|结构式
+Style|Style|Estilo|样式
+Sugars & vitamins|Sucres et vitamines|Azúcares y vitaminas|糖与维生素
+Sulfur|Soufre|Azufre|硫
+Switch to the dark theme|Passer au thème sombre|Cambiar al tema oscuro|切换到深色主题
+Switch to the light theme|Passer au thème clair|Cambiar al tema claro|切换到浅色主题
+Symbols|Symboles|Símbolos|符号
+Take a colour from the page for fills; Shift takes it for lines|Prendre une couleur de la page pour les remplissages ; Maj, pour les traits|Tomar un color de la página para rellenos; con Mayús, para líneas|从页面取色用于填充；按 Shift 用于线条
+Terpenes & fragrances|Terpènes et parfums|Terpenos y fragancias|萜类与香料
+Text|Texte|Texto|文字
+Text & Pictures|Texte et images|Texto e imágenes|文字与图片
+Text size in points|Taille du texte en points|Tamaño del texto en puntos|文字大小（磅）
+That hydrogen is already bonded.|Cet hydrogène est déjà lié.|Ese hidrógeno ya está enlazado.|该氢原子已成键。
+That shape has no outline to make a solid from.|Cette forme n’a pas de contour dont faire un solide.|Esa forma no tiene contorno para hacer un sólido.|该形状没有可用于生成实体的轮廓。
+The assistant may:|L’assistant peut :|El asistente puede:|助手权限：
+The assistant only comes here when you point it here — "in kPaint, draw a gas line from the cylinder to the reactor". After that it carries on in the open drawing.|L’assistant ne vient ici que si vous le dites — « dans kPaint, dessine une ligne de gaz de la bouteille au réacteur ». Ensuite il continue dans le dessin ouvert.|El asistente solo viene aquí si se lo indica: «en kPaint, dibuja una línea de gas de la bombona al reactor». Después sigue en el dibujo abierto.|只有当您指明时助手才会来到这里——例如“在 kPaint 中画一条从气瓶到反应器的气路”。之后它会继续在打开的图形中工作。
+The atoms it shares with its neighbours go with it, so the lattice stays joined.|Les atomes qu’elle partage avec ses voisines la suivent : le réseau reste lié.|Los átomos que comparte con sus vecinas la siguen, así la red sigue unida.|与相邻晶胞共享的原子会随之移动，晶格保持相连。
+The objects you have kept|Les objets que vous avez gardés|Los objetos que ha guardado|您保存的对象
+The page|La page|La página|页面
+The page is empty. Draw something, or take an object from the left.|La page est vide. Dessinez, ou prenez un objet à gauche.|La página está vacía. Dibuje algo o tome un objeto de la izquierda.|页面为空。请绘制内容，或从左侧选取对象。
+The scheme|Le schéma|El esquema|反应式
+The update did not work|La mise à jour a échoué|La actualización no funcionó|更新未成功
+Theme|Thème|Tema|主题
+Then say "kPaint" in the chat, e.g. "in kPaint, draw an XPS instrument with labels".|Puis dites « kPaint » dans la discussion, par ex. « dans kPaint, dessine un appareil XPS avec ses légendes ».|Luego diga «kPaint» en el chat, p. ej. «en kPaint, dibuja un equipo XPS con etiquetas».|然后在对话中说“kPaint”，例如“在 kPaint 中画一台带标注的 XPS 仪器”。
+Then say "kPaint" in the chat.|Puis dites « kPaint » dans la discussion.|Luego diga «kPaint» en el chat.|然后在对话中说“kPaint”。
+They can use every object, molecule and 3D solid in kPaint, draw and label figures, look at the result and correct it, and save or export. Ctrl+Z takes back each of their changes.|Ils disposent de tous les objets, molécules et solides 3D de kPaint, dessinent et légendent des figures, regardent le résultat, le corrigent, enregistrent et exportent. Ctrl+Z annule chacun de leurs changements.|Pueden usar todos los objetos, moléculas y sólidos 3D de kPaint, dibujar y rotular figuras, ver el resultado y corregirlo, y guardar o exportar. Ctrl+Z deshace cada cambio.|它们可以使用 kPaint 中的所有对象、分子和三维实体，绘制并标注插图，查看并修正结果，保存或导出。Ctrl+Z 可撤销其每一次更改。
+This picture’s border is clear already.|Le bord de cette image est déjà transparent.|El borde de esta imagen ya es transparente.|此图片的边缘已是透明的。
+Ticks|Traits|Marcas|短线
+Tidy|Ranger|Ordenar|整理
+Tilt about {0}|Inclinaison autour de {0}|Inclinación sobre {0}|绕 {0} 轴倾斜
+Tilt about {0}, degrees|Inclinaison autour de {0}, degrés|Inclinación sobre {0}, grados|绕 {0} 轴倾斜，度
+Tilt cells|Incliner des mailles|Inclinar celdas|倾斜晶胞
+Tilt, degrees|Inclinaison, degrés|Inclinación, grados|倾斜，度
+To Back|Arrière-plan|Al fondo|置底
+To Front|Premier plan|Al frente|置顶
+Tools|Outils|Herramientas|工具
+Top|Haut|Arriba|顶部
+Top, mm|Haut, mm|Arriba, mm|上，毫米
+Trapezoid|Trapèze|Trapecio|梯形
+Triangle|Triangle|Triángulo|三角形
+Triple|Triple|Triple|三键
+Triple bond|Liaison triple|Enlace triple|三键
+Try again|Réessayer|Reintentar|重试
+Try: {0}|Essayez : {0}|Pruebe: {0}|试试：{0}
+Try:|Essayez :|Pruebe:|试试：
+Turn|Tourner|Girar|旋转
+Turn & Flip|Tourner et retourner|Girar y voltear|旋转与翻转
+Turn in 3D|Tourner en 3D|Girar en 3D|三维旋转
+Turn single cells of the picked crystal; their neighbours bend to follow|Tourner certaines mailles du cristal choisi ; leurs voisines suivent|Girar celdas sueltas del cristal elegido; sus vecinas se doblan con ellas|转动所选晶体的单个晶胞；相邻晶胞随之变形
+Turned|Tourné|Girado|旋转
+Two atoms are picked. Choose a bond to join them.|Deux atomes sont choisis. Prenez une liaison pour les unir.|Hay dos átomos elegidos. Elija un enlace para unirlos.|已选中两个原子。选择一种键将其连接。
+Type an equation; kPaint balances it and draws every compound|Tapez une équation ; kPaint l’équilibre et dessine chaque composé|Escriba una ecuación; kPaint la ajusta y dibuja cada compuesto|输入方程式；kPaint 自动配平并绘制各化合物
+Type in the shape|Écrire dans la forme|Escribir en la forma|在形状中输入
+Type or pick a molecule.|Tapez ou choisissez une molécule.|Escriba o elija una molécula.|输入或选择一个分子。
+US Letter|Lettre US|Carta EE. UU.|美国信纸
+Undo|Annuler|Deshacer|撤销
+Ungroup|Dégrouper|Desagrupar|取消组合
+Unit|Unité|Unidad|单位
+Unit Cells|Mailles|Celdas unidad|晶胞
+Untitled|Sans titre|Sin título|未命名
+Up|Haut|Arriba|向上
+Update|Mettre à jour|Actualizar|更新
+Update entry|Mettre à jour l’entrée|Actualizar la entrada|更新条目
+Updated|Mis à jour|Actualizado|已更新
+Updates|Mises à jour|Actualizaciones|更新
+Updates are turned off for this copy.|Les mises à jour sont désactivées pour cette copie.|Las actualizaciones están desactivadas en esta copia.|此副本已关闭更新。
+Used lately|Utilisés récemment|Usados hace poco|最近使用
+User Guide|Guide d’utilisation|Guía de uso|用户指南
+{0} user guide|Guide d’utilisation de {0}|Guía de uso de {0}|{0} 用户指南
+Vacuum|Vide|Vacío|真空
+Vacuum & surface science|Vide et science des surfaces|Vacío y ciencia de superficies|真空与表面科学
+Valves|Vannes|Válvulas|阀门
+Vessels|Récipients|Recipientes|容器
+View|Affichage|Ver|视图
+View From|Vue de|Ver desde|视角
+Vitamins|Vitamines|Vitaminas|维生素
+Walls & doors|Murs et portes|Paredes y puertas|墙与门
+Wedge bond|Liaison en coin|Enlace en cuña|楔形键
+Wedge bond (towards you)|Liaison en coin (vers l’avant)|Enlace en cuña (hacia delante)|楔形键（朝向观察者）
+What an element does|Effet d’un élément|Qué hace un elemento|元素的作用
+Whole Page|Page entière|Página completa|整页
+Width|Largeur|Ancho|宽度
+Width, mm|Largeur, mm|Ancho, mm|宽度，毫米
+Witness lines|Lignes d’attache|Líneas auxiliares|尺寸界线
+Write in the shape|Écrire dans la forme|Escribir en la forma|在形状中书写
+Your own size|Votre taille|Tamaño propio|自定义尺寸
+Yours|Les vôtres|Suyos|您的
+Zoom|Zoom|Zoom|缩放
+Zoom In|Zoom avant|Acercar|放大
+Zoom Out|Zoom arrière|Alejar|缩小
+Zoom to Selection|Zoom sur la sélection|Ampliar la selección|缩放到所选
+Zoom to what is picked|Zoom sur la sélection|Ampliar lo elegido|缩放到所选内容
+a number with no element|un nombre sans élément|un número sin elemento|数字缺少对应元素
+can't read "{0}" as a formula|impossible de lire « {0} » comme formule|no se puede leer «{0}» como fórmula|无法将“{0}”识别为化学式
+kPaint could not draw the window|kPaint n’a pas pu dessiner la fenêtre|kPaint no pudo dibujar la ventana|kPaint 无法绘制窗口
+kPaint added|kPaint ajouté|kPaint añadido|已添加 kPaint
+kPaint could not open its local connection (another program may hold the port).|kPaint n’a pas pu ouvrir sa connexion locale (un autre programme occupe peut-être le port).|kPaint no pudo abrir su conexión local (quizá otro programa ocupa el puerto).|kPaint 无法打开本地连接（端口可能被其他程序占用）。
+kPaint removed|kPaint retiré|kPaint quitado|已移除 kPaint
+kPaint updated|kPaint mis à jour|kPaint actualizado|已更新 kPaint
+kPaint was already absent|kPaint était déjà absent|kPaint ya no estaba|kPaint 原本就不存在
+or Enter|ou Entrée|o Intro|或回车
+the picture could not be drawn|l’image n’a pas pu être dessinée|no se pudo dibujar la imagen|无法绘制图片
+the picture is too large to draw; try a lower resolution|l’image est trop grande ; essayez une résolution plus basse|la imagen es demasiado grande; pruebe una resolución menor|图片过大无法绘制；请尝试较低分辨率
+unknown element {0}|élément inconnu {0}|elemento desconocido {0}|未知元素 {0}
+{0} has no free bond here.|{0} n’a plus de liaison libre ici.|{0} no tiene enlaces libres aquí.|{0} 在此处没有空余的键。
+{0} is not a picture kPaint can read.|{0} n’est pas une image que kPaint sait lire.|{0} no es una imagen que kPaint pueda leer.|{0} 不是 kPaint 可读取的图片。
+{0} is now the fill colour|{0} est la couleur de remplissage|{0} es ahora el color de relleno|{0} 现为填充颜色
+{0} is now the line colour|{0} est la couleur du trait|{0} es ahora el color de línea|{0} 现为线条颜色
+{0} objects|{0} objets|{0} objetos|{0} 个对象
+{0} options|Options de {0}|Opciones de {0}|{0} 选项
+{0} takes {1} bonds at most.|{0} accepte au plus {1} liaisons.|{0} admite {1} enlaces como máximo.|{0} 最多可形成 {1} 个键。
+{0} takes {1} bonds at most; this atom has {2}.|{0} accepte au plus {1} liaisons ; cet atome en a {2}.|{0} admite {1} enlaces como máximo; este átomo tiene {2}.|{0} 最多可形成 {1} 个键；该原子已有 {2} 个。
+{0} v{1} is ready. Restart to use it.|{0} v{1} est prêt. Redémarrez pour l’utiliser.|{0} v{1} está listo. Reinicie para usarlo.|{0} v{1} 已就绪。重新启动即可使用。
+{0} v{1} is ready; you have {2}. What is new:|{0} v{1} est disponible ; vous avez {2}. Nouveautés :|{0} v{1} está disponible; usted tiene {2}. Novedades:|{0} v{1} 可用；您当前为 {2}。新内容：
+{0} {1} is starting|{0} {1} démarre|{0} {1} se está iniciando|{0} {1} 正在启动
+{0} {1} is the newest version.|{0} {1} est la version la plus récente.|{0} {1} es la versión más nueva.|{0} {1} 已是最新版本。
+{0} {1} is unchanged. {2}|{0} {1} n’a pas changé. {2}|{0} {1} no ha cambiado. {2}|{0} {1} 保持不变。{2}
+{0} {1} runs in the browser: reload the page for the newest version.|{0} {1} tourne dans le navigateur : rechargez la page pour la dernière version.|{0} {1} se ejecuta en el navegador: recargue la página para la última versión.|{0} {1} 在浏览器中运行：刷新页面即可获得最新版本。
+{0} — not found|{0} — introuvable|{0} — no encontrado|{0} — 未找到
+{0}: scientific drawing. Figures, apparatus, molecules, crystals and 3D objects, at the size your journal prints them.|{0} : dessin scientifique. Figures, appareils, molécules, cristaux et objets 3D, à la taille où votre revue les imprime.|{0}: dibujo científico. Figuras, aparatos, moléculas, cristales y objetos 3D, al tamaño en que los imprime su revista.|{0}：科学绘图。插图、仪器、分子、晶体与三维对象，均按期刊印刷尺寸绘制。
+— no assistant can reach this drawing.|— aucun assistant n’a accès à ce dessin.|— ningún asistente puede acceder a este dibujo.|——没有助手可以访问此图形。
+“{0}” is in My objects|« {0} » est dans Mes objets|«{0}» está en Mis objetos|“{0}”已在“我的对象”中
+“{0}” is not an element.|« {0} » n’est pas un élément.|«{0}» no es un elemento.|“{0}”不是元素。
+“{0}” is there already.|« {0} » existe déjà.|«{0}» ya existe.|“{0}”已存在。
+…and {0} more behind.|… et {0} de plus derrière.|… y {0} más detrás.|……后面还有 {0} 个。
+→ Reaction|→ Réaction|→ Reacción|→ 反应
+↔ Resonance|↔ Résonance|↔ Resonancia|↔ 共振
+↛ No reaction|↛ Pas de réaction|↛ Sin reacción|↛ 不反应
+⇄ Reversible|⇄ Réversible|⇄ Reversible|⇄ 可逆
+⇌ Equilibrium|⇌ Équilibre|⇌ Equilibrio|⇌ 平衡
+⇒ Retrosynthesis|⇒ Rétrosynthèse|⇒ Retrosíntesis|⇒ 逆合成
+Lithium|Lithium|Litio|锂
+Sodium|Sodium|Sodio|钠
+Applications|Applications|Aplicaciones|应用程序
+{0}, tilted|{0}, inclinée|{0}, inclinada|{0}，已倾斜
+Cell {0}, {1}, {2}|Maille {0}, {1}, {2}|Celda {0}, {1}, {2}|晶胞 {0}, {1}, {2}
+Next {0}|{0} suivants|{0} siguientes|接下来的 {0} 个
+on 127.0.0.1:|sur 127.0.0.1:|en 127.0.0.1:|位于 127.0.0.1:
+endpoint file:|fichier de connexion :|archivo de conexión:|连接文件：
+SVG drawing|Dessin SVG|Dibujo SVG|SVG 图形
+Then mention kPaint in your chat with {0} — say "in kPaint, draw a distillation set-up with labels" — and it will draw on the open page.|Parlez ensuite de kPaint à {0} — dites « dans kPaint, dessine un montage de distillation avec ses légendes » — et il dessinera sur la page ouverte.|Luego mencione kPaint en su chat con {0}: diga «en kPaint, dibuja un montaje de destilación con etiquetas» y dibujará en la página abierta.|然后在与 {0} 的对话中提到 kPaint——说“在 kPaint 中画一套带标注的蒸馏装置”——它就会在打开的页面上绘制。
+Show this page when {0} starts|Afficher cette page au démarrage de {0}|Mostrar esta página al iniciar {0}|{0} 启动时显示此页
+CH4 + 2 O2 -> CO2 + 2 H2O (or names: ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O (ou des noms : ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O (o nombres: ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O （或名称：ethanol + acetic acid <=> …）
+Type an equation: names or formulas, with + and ->, <=> or <->. Write conditions as ->[above][below].|Tapez une équation : noms (en anglais) ou formules, avec + et ->, <=> ou <->. Les conditions s’écrivent ->[dessus][dessous].|Escriba una ecuación: nombres (en inglés) o fórmulas, con + y ->, <=> o <->. Las condiciones se escriben ->[encima][debajo].|输入方程式：名称（英文）或化学式，用 + 与 ->、<=> 或 <-> 连接。条件写作 ->[上方][下方]。
+ChatGPT (desktop app) and Codex|ChatGPT (application) et Codex|ChatGPT (aplicación) y Codex|ChatGPT（桌面应用）与 Codex

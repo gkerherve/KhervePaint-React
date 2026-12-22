@@ -11,7 +11,7 @@ export const FILL_STYLES: [string, string][] = [['solid', 'Solid'], ['linear', '
 
 // Dropdown shape groups: [title, [tool, label][]].
 export const SHAPE_GROUPS: [string, [string, string][]][] = [
-  ['Polygons', [[TRIANGLE, 'Triangle'], [RIGHT_TRIANGLE, 'Right triangle'], [DIAMOND, 'Diamond'],
+  ['Polygons', [[TRIANGLE, 'Triangle'], [RIGHT_TRIANGLE, 'Right triangle'], [DIAMOND, 'Diamond shape'],
     [PARALLELOGRAM, 'Parallelogram'], [TRAPEZOID, 'Trapezoid'], [PENTAGON, 'Pentagon'], [HEXAGON, 'Hexagon'],
     [HEPTAGON, 'Heptagon'], [OCTAGON, 'Octagon']]],
   ['Stars & symbols', [[STAR, 'Star (5-point)'], [STAR6, 'Star (6-point)'], [PLUS, 'Cross / plus'],

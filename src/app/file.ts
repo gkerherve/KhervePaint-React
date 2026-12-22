@@ -4,6 +4,7 @@
 // New, Open, Save, the exports, and the recent drawings. Drawings are
 // KhervePaint's SVG: a standard file any program shows, opened again here
 // with every object editable. Old .kpaint files open too.
+import { t } from '../i18n/index.ts'
 import { contentRect, newScene, type Rect, type Scene } from '../core/paint/paintModel.ts'
 import { sceneToPdf } from '../core/paint/paintPdf.ts'
 import { sceneToSvg } from '../core/paint/paintRender.ts'
@@ -19,7 +20,7 @@ import { getState, setSettings, setState, subscribe, toast } from './store.ts'
 export const FIT_EVENT = 'kpaint-fit'
 const fitView = () => { requestAnimationFrame(() => window.dispatchEvent(new Event(FIT_EVENT))) }
 
-export const documentName = () => { const s = getState(); return s.path ? baseName(s.path) : s.name }
+export const documentName = () => { const s = getState(); return s.path ? baseName(s.path) : s.name === 'Untitled' ? t(s.name) : s.name }
 
 function show(scene: Scene, path: string | null, name: string, clean = true): void {
   setState({ scene, path, name, start: false, tool: 'pointer', placing: null })

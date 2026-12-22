@@ -13,7 +13,8 @@ import * as doc from './app/doc.ts'
 import { runAction } from './app/actions.tsx'
 import { isTauri, launchArgs, onOpenFiles, openedFiles, pageLog } from './platform/tauri.ts'
 import { startMcpIfEnabled } from './mcp/service.ts'
-import { scheduleUpdates } from './app/updates.ts'
+import { scheduleUpdates } from './app/updates.tsx'
+import { setLanguage, useLanguage } from './i18n/index.ts'
 import { Splash, SPLASH_HASH, splashStep } from './ui/Splash.tsx'
 
 // Errors go to the page log too: a desktop build has no console.
@@ -29,16 +30,18 @@ for (const level of ['error', 'warn'] as const) {
 if (location.protocol === 'file:' || import.meta.env.DEV) Object.assign(window, { __kpaint: { getState, setState, runAction, doc } })
 
 const splash = location.hash === SPLASH_HASH
+// Another language draws the window afresh; the drawing is in the store.
+function Window() { const lang = useLanguage(); return <ErrorBoundary key={lang}><App /></ErrorBoundary> }
 if (splash) {
   // The start-up splash window (tauri.conf.json): the card on a clear page.
   for (const el of [document.documentElement, document.body]) el.style.background = 'transparent'
   document.body.style.margin = '0'
   document.body.style.overflow = 'hidden'
-  createRoot(document.getElementById('root')!).render(<Splash />)
+  void setLanguage(getState().settings.language).catch(() => {}).then(() => createRoot(document.getElementById('root')!).render(<Splash />))
 } else {
   // The saved theme before the first paint, so nothing flashes light.
   document.documentElement.dataset.theme = getState().settings.theme
-  createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary><App /></ErrorBoundary></StrictMode>)
+  createRoot(document.getElementById('root')!).render(<StrictMode><Window /></StrictMode>)
   {
     const scene = blankScene()
     const pt = scene.dpi / 72
@@ -57,6 +60,8 @@ if (splash) {
 async function start() {
   // A drawing given to the app (a double-click in Finder / Explorer) opens;
   // else the start page, unless it was turned off: then a blank page.
+  // The words of the chosen language, before the window shows.
+  await setLanguage(getState().settings.language).catch(e => pageLog('language:', e))
   void splashStep('Opening the drawing')
   const drawing = (l: string[]) => l.find(a => /\.(svg|kpaint)$/i.test(a))
   const file = drawing([...await openedFiles(), ...await launchArgs()])

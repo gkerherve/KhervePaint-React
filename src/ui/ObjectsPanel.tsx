@@ -35,12 +35,12 @@ function Mine() {
   return <>
     <button type='button' className='ob-keep' onClick={() => void saveObject()}><Icon name='my_objects' size={18} /> Keep what is picked…</button>
     {!list.length && <p className='ob-note'>Nothing kept yet. Pick something on the page and keep it here, to use it in any drawing.</p>}
-    {folders.map(f => <section key={f}>{f && <h3>{f}</h3>}<div className='ob-grid'>
+    {folders.map(f => <section key={f}>{f && <h3 translate='no'>{f}</h3>}<div className='ob-grid'>
       {list.filter(o => o.folder === f).map(o => {
         const p: Placing = { kind: 'object', name: o.name, svg: o.svg }
         return <div key={o.path} className='ob-mine'><button type='button' className={'ob-tile' + (placing?.kind === 'object' && placing.name === o.name ? ' on' : '')} title={o.name} draggable
           onClick={() => take(p)} onDoubleClick={() => putInView(p)} onDragStart={e => e.dataTransfer.setData('application/x-kpaint', JSON.stringify(p))}>
-          <img src={svgThumb(o.path, o.svg)} width={56} height={56} alt='' draggable={false} /><span>{o.name}</span></button>
+          <img src={svgThumb(o.path, o.svg)} width={56} height={56} alt='' draggable={false} /><span translate='no'>{o.name}</span></button>
           <button type='button' className='ob-del' title={`Remove ${o.name}`} aria-label={`Remove ${o.name}`} onClick={() => void deleteObject(o)}>×</button></div>
       })}</div></section>)}
   </>

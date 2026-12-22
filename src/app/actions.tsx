@@ -3,6 +3,7 @@
 //
 // What every command does, by its id (ribbonModel.ts names them). Ids with
 // a colon carry a value: "align:left", "browse:labware", "place:optics:laser".
+import { setLanguage } from '../i18n/index.ts'
 import { showMcpDialog } from '../mcp/McpDialog.tsx'
 import type { GroupItem } from '../core/paint/paintModel.ts'
 import { MATERIALS, changeSolid, solidOf } from '../core/three/solids.ts'
@@ -52,7 +53,7 @@ const DO: Record<string, () => unknown> = {
   light: () => setSettings({ theme: 'light' }), dark: () => setSettings({ theme: 'dark' }),
   user_guide: dialog('guide'), shortcuts: dialog('guide', 'shortcuts'), about: about,
   connect_ai: () => showMcpDialog(),
-  check_updates: async () => (await import('./updates.ts')).checkUpdates(), auto_updates: () => setSettings({ updateCheck: !getState().settings.updateCheck }),
+  check_updates: async () => (await import('./updates.tsx')).checkUpdates(), auto_updates: () => setSettings({ updateCheck: !getState().settings.updateCheck }),
   build_molecule: () => {
     const it = one()
     const mine = it?.type === 'group' && it.model && !isCrystal(String(it.model)) && molOf(modelOf(it)!)
@@ -88,6 +89,7 @@ const WITH: Record<string, (v: string) => unknown> = {
   place: v => { const p = fromKey(v); if (p) { if (p.kind === 'molecule') placeMolecule(p.name); else take(p) } },
   example: async v => (await import('./examples.ts')).openExample(v),
   view3d: v => viewFrom(v),
+  language: v => { setSettings({ language: v }); return setLanguage(v) },
   repr: v => {
     const items = doc.selection().filter((it): it is GroupItem => it.type === 'group' && !!it.model)
     if (!items.length) { setSettings({ repr: v }); toast('New molecules are drawn this way.'); return }

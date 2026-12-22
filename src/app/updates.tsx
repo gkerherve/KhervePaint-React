@@ -5,7 +5,6 @@
 // few hours, and Help ▸ Check for Updates. Nothing is changed before a yes.
 // The git side is src-tauri/src/updater.rs; an installed copy looks at the
 // published releases.
-import { createElement } from 'react'
 import { isTauri, openExternal } from '../platform/tauri.ts'
 import { askChoice, showInfo } from '../ui/Dialogs.tsx'
 import { SHORT_NAME, VERSION } from '../version.ts'
@@ -64,8 +63,8 @@ export async function checkUpdates(asked = true): Promise<void> {
 
 async function offer(f: Found): Promise<void> {
   if (built === f.version) { await restart(f.version); return }
-  const list = createElement('div', { className: 'upd' }, createElement('p', null, `${SHORT_NAME} v${f.version} is ready; you have ${VERSION}. What is new:`),
-    createElement('ul', null, f.changes.map((c, i) => createElement('li', { key: i }, changeText(c)))))
+  const list = <div className='upd'><p>{`${SHORT_NAME} v${f.version} is ready; you have ${VERSION}. What is new:`}</p>
+    <ul>{f.changes.map((c, i) => <li key={i} translate='no'>{changeText(c)}</li>)}</ul></div>
   const k = await askChoice('A new version', list, [f.kind === 'source' ? 'Update' : 'Download', 'Skip this version', 'Later'])
   if (k === 1) setSettings({ updateSkip: f.version })
   if (k !== 0) return

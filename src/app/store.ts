@@ -39,10 +39,11 @@ export interface Settings {
   mcpAccess: string
   // Look for a new version now and then; the one the user said no to.
   updateCheck: boolean
+  language: string
   updateSkip: number
 }
 const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true,
-  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full', updateCheck: true, updateSkip: 0 }
+  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full', updateCheck: true, language: 'en', updateSkip: 0 }
 const KEY = 'kpaint.settings'
 
 export interface State {

@@ -41,7 +41,7 @@ export function RecentButton() {
               title={e.exists ? e.path : `${e.path} — not found`}
               onClick={() => { setOpen(false); void openFile(e.path) }}>
               <Icon name='paint_file' size={18} />
-              <span className='sb-recent-text'><b>{e.name}</b><small>{e.folder}</small></span>
+              <span className='sb-recent-text'><b translate='no'>{e.name}</b><small translate='no'>{e.folder}</small></span>
               <span className='sb-recent-date'>{e.exists ? whenText(e.modified) : 'not found'}</span>
             </button>
           ))}

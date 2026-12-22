@@ -101,7 +101,7 @@ function Properties() {
   const has = (f: (it: Item) => boolean) => sel.some(f)
   const plain = (it: Item) => it.type === 'group' && !it.model && !it.solid && !it.reaction && !it.symbol
   return <>
-    <div className='pp-name'>{one ? <><img src={pictureOf(one, scene.dpi)} width={42} height={42} alt='' /><b>{nameOf(one)}</b></> : <b>{sel.length} objects</b>}</div>
+    <div className='pp-name'>{one ? <><img src={pictureOf(one, scene.dpi)} width={42} height={42} alt='' /><b translate={one.type === 'text' ? 'no' : undefined}>{nameOf(one)}</b></> : <b>{sel.length} objects</b>}</div>
     <Place sel={sel} dpi={scene.dpi} />
     {one?.type === 'group' && one.solid ? <SolidBox it={one} /> : null}
     {one?.type === 'group' && one.model ? <ModelBox it={one} /> : null}
@@ -127,7 +127,7 @@ function Items() {
     {items.slice(0, 500).map((it, i) => { const r = inkRect(it); const mm = 25.4 / scene.dpi; return (
       <button type='button' role='option' aria-selected={sel.includes(it)} key={i} className={sel.includes(it) ? 'on' : ''} title='Click to pick, double-click to edit'
         onClick={e => { if (e.shiftKey || e.metaKey || e.ctrlKey) select(sel.includes(it) ? sel.filter(x => x !== it) : [...sel, it]); else { setState({ tool: 'pointer', placing: null }); select([it]) } }} onDoubleClick={() => editItem(it)}>
-        {items.length <= 150 && <img src={pictureOf(it, scene.dpi)} width={26} height={26} alt='' />}<span>{nameOf(it)}</span><small>{(r.x * mm).toFixed(0)}, {(r.y * mm).toFixed(0)}</small></button>) })}
+        {items.length <= 150 && <img src={pictureOf(it, scene.dpi)} width={26} height={26} alt='' />}<span translate={it.type === 'text' ? 'no' : undefined}>{nameOf(it)}</span><small>{(r.x * mm).toFixed(0)}, {(r.y * mm).toFixed(0)}</small></button>) })}
     {items.length > 500 && <p className='ob-note'>…and {items.length - 500} more behind.</p>}
   </div>
 }

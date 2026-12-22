@@ -1,7 +1,7 @@
 // KhervePaint-React — scientific drawing (Rust + React).
 // Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
 import { expect, it } from 'vitest'
-import { changeText, newest, type Release, versionOf } from '../src/app/updates.ts'
+import { changeText, newest, type Release, versionOf } from '../src/app/updates.tsx'
 
 const r = (tag_name: string, more: Partial<Release> = {}): Release => ({ tag_name, html_url: 'https://x/' + tag_name, body: '- v9: fix: one\n\n* two', draft: false, prerelease: false, ...more })
 it('finds the newest published release, by number', () => {
