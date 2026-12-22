@@ -66,9 +66,9 @@ function brush(tip, end, w) {
   return `<g transform="translate(${p2(tip)}) rotate(${r(deg)})">
   ${across('bh', [[0, '#5b6474'], [0.2, '#1b202b'], [0.52, '#3e4858'], [0.7, '#b8c2d2'], [0.82, '#4e596b'], [1, '#141822']])}
   ${across('bf', [[0, '#8d95a3'], [0.25, '#5a6270'], [0.55, '#c9cfd9'], [0.72, '#ffffff'], [0.86, '#a9b1be'], [1, '#565e6b']])}
-  ${across('bb', [[0, '#b57a08'], [0.35, '#d99a10'], [0.7, '#ffd75a'], [1, '#c98a08']])}
-  <path d="M0 0C${L(0.05)} ${-w * 0.5} ${L(0.1)} ${-w * 1.12} ${L(0.25)} ${-w * 0.82}L${L(0.25)} ${w * 0.82}C${L(0.1)} ${w * 1.12} ${L(0.05)} ${w * 0.5} 0 0Z" fill="url(#bb)" stroke="#7a5205" stroke-width="2.5"/>
-  <path d="M${L(0.07)} ${-w * 0.14}Q${L(0.15)} ${-w * 0.4} ${L(0.24)} ${-w * 0.34}M${L(0.07)} ${w * 0.16}Q${L(0.15)} ${w * 0.2} ${L(0.24)} ${w * 0.18}" fill="none" stroke="#8a5d06" stroke-width="2.2" opacity=".6"/>
+  ${across('bb', [[0, '#174a94'], [0.35, '#2767c0'], [0.7, '#7db4ff'], [1, '#1d57ab']])}
+  <path d="M0 0C${L(0.05)} ${-w * 0.5} ${L(0.1)} ${-w * 1.12} ${L(0.25)} ${-w * 0.82}L${L(0.25)} ${w * 0.82}C${L(0.1)} ${w * 1.12} ${L(0.05)} ${w * 0.5} 0 0Z" fill="url(#bb)" stroke="#0f3263" stroke-width="2.5"/>
+  <path d="M${L(0.07)} ${-w * 0.14}Q${L(0.15)} ${-w * 0.4} ${L(0.24)} ${-w * 0.34}M${L(0.07)} ${w * 0.16}Q${L(0.15)} ${w * 0.2} ${L(0.24)} ${w * 0.18}" fill="none" stroke="#0f3263" stroke-width="2.2" opacity=".6"/>
   <path d="M${L(0.24)} ${-w * 0.86}L${L(0.43)} ${-w * 0.62}V${w * 0.62}L${L(0.24)} ${w * 0.86}Z" fill="url(#bf)" stroke="#3d4450" stroke-width="2.5"/>
   <path d="M${L(0.29)} ${-w * 0.8}V${w * 0.8}M${L(0.38)} ${-w * 0.68}V${w * 0.68}" stroke="#3d4450" stroke-width="2.2" opacity=".55"/>
   <path d="M${L(0.43)} ${-w * 0.6}C${L(0.52)} ${-w * 0.92} ${L(0.6)} ${-w * 0.7} ${L(0.97)} ${-w * 0.28}Q${L(1)} 0 ${L(0.97)} ${w * 0.28}C${L(0.6)} ${w * 0.7} ${L(0.52)} ${w * 0.92} ${L(0.43)} ${w * 0.6}Z" fill="url(#bh)" stroke="#10131a" stroke-width="2.5"/></g>`
@@ -90,21 +90,21 @@ function palette() {
   <g clip-path="url(#hc)">${wall(hole, -13, 0, '#a2a8b4', '#5c626f', true)}</g>
   <path d="${top}" fill="url(#board)" fill-rule="evenodd" stroke="#3a4050" stroke-width="2.5"/>
   ${dome(-76, 8, 14, 0.62, '#e5484d')}${dome(-54, 37, 15, 0.62, '#f08a24')}${dome(-17, 51, 15, 0.62, '#3fae5a')}${dome(54, 37, 15, 0.62, '#3b7be0')}${dome(84, 11, 15, 0.62, '#8b57d6')}
-  <path d="${stroke}" fill="none" stroke="#8a5d06" stroke-width="35" stroke-linecap="round" opacity=".55" transform="translate(3 5)"/>
-  <path d="${stroke}" fill="none" stroke="#f0b51e" stroke-width="32" stroke-linecap="round"/>
-  <path d="${stroke}" fill="none" stroke="#ffe08a" stroke-width="8" stroke-linecap="round" opacity=".75" transform="translate(-3 -7)"/>
+  <path d="${stroke}" fill="none" stroke="#123d7a" stroke-width="35" stroke-linecap="round" opacity=".55" transform="translate(3 5)"/>
+  <path d="${stroke}" fill="none" stroke="#2f7de0" stroke-width="32" stroke-linecap="round"/>
+  <path d="${stroke}" fill="none" stroke="#a9d0ff" stroke-width="8" stroke-linecap="round" opacity=".75" transform="translate(-3 -7)"/>
   <g transform="translate(20 44)" opacity=".4" filter="url(#soft)"><path d="M${p2(tip)}L${p2(at(40, -34))}" stroke="#141824" stroke-width="22" stroke-linecap="round"/></g>
   ${brush(tip, [tip[0] + 300, tip[1] - 300], 30)}`
 }
 const DEFS = `<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="16"/></filter><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
   <linearGradient id="board" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset="1" stop-color="#bfc4cf"/></linearGradient>`
 export const iconSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>${DEFS}
-  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8798"/><stop offset=".5" stop-color="#555e6c"/><stop offset="1" stop-color="#303642"/></linearGradient>
-  <radialGradient id="glow" cx=".55" cy=".22" r=".62"><stop offset="0" stop-color="#a5b4c9" stop-opacity=".75"/><stop offset="1" stop-color="#a5b4c9" stop-opacity="0"/></radialGradient></defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb4d"/><stop offset=".5" stop-color="#f0b010"/><stop offset="1" stop-color="#b87400"/></linearGradient>
+  <radialGradient id="glow" cx=".55" cy=".22" r=".62"><stop offset="0" stop-color="#fff3b0" stop-opacity=".75"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs>
   <rect x="50" y="50" width="924" height="924" rx="196" fill="url(#tile)"/><rect x="50" y="50" width="924" height="924" rx="196" fill="url(#glow)"/>
-  <rect x="50" y="50" width="924" height="924" rx="196" fill="none" stroke="#1f242e" stroke-width="8"/>
+  <rect x="50" y="50" width="924" height="924" rx="196" fill="none" stroke="#6b4300" stroke-width="8"/>
   ${palette()}
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="216" text-anchor="middle"><text x="520" y="909" fill="#1d222c">kPaint</text><text x="512" y="901" fill="#fff">kPaint</text></g></svg>`
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="216" text-anchor="middle"><text x="520" y="909" fill="#6b4300">kPaint</text><text x="512" y="901" fill="#fff">kPaint</text></g></svg>`
 
 async function splashSvg() {
   const { newScene } = await import('../../src/core/paint/paintModel.ts')
