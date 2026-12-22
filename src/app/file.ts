@@ -91,7 +91,7 @@ export async function save(): Promise<boolean> {
   if (!path) return saveAs()
   return writeDrawing(path)
 }
-async function writeDrawing(path: string): Promise<boolean> {
+export async function writeDrawing(path: string): Promise<boolean> {
   try { await writeText(path, saveSvg(getState().scene)) } catch (e) { toast(`Could not save: ${e instanceof Error ? e.message : e}`, 8000); return false }
   setState({ path })
   remember(path)
@@ -122,6 +122,24 @@ export function exportRect(s: Scene, crop: boolean): Rect {
 async function pixels(s: Scene, r: Rect, k: number, transparent: boolean): Promise<HTMLCanvasElement | null> {
   const [w, h] = [Math.max(1, Math.round(r.w * k)), Math.max(1, Math.round(r.h * k))]
   return svgToCanvas(sceneToSvg(s, r, w, h, { background: transparent ? null : '#ffffff' }), w, h, !transparent)
+}
+// A part of the page as PNG in base64, at most `max` pixels long; `grid`
+// rules it every 10 mm (for an assistant to read positions from).
+export async function pagePicture(r: Rect, max: number, grid = false): Promise<string> {
+  const s = getState().scene
+  const k = Math.min(max / Math.max(r.w, r.h), 600 / s.dpi)
+  const c = await pixels(s, r, k, false)
+  if (!c) throw new Error('the picture could not be drawn')
+  if (grid) {
+    const g = c.getContext('2d')!
+    const mm = s.dpi / 25.4
+    const step = [10, 20, 50, 100].find(n => n * mm * k >= 24) ?? 200
+    g.strokeStyle = 'rgba(224,33,138,.35)'; g.fillStyle = 'rgb(190,20,110)'; g.lineWidth = 1; g.font = '11px Helvetica, Arial'
+    const lines = (from: number, len: number, draw: (at: number, n: number) => void) => { for (let n = Math.ceil(from / mm / step) * step; n * mm <= from + len; n += step) draw(Math.round((n * mm - from) * k) + 0.5, n) }
+    lines(r.x, r.w, (x, n) => { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, c.height); g.stroke(); g.fillText(String(n), x + 2, 10) })
+    lines(r.y, r.h, (y, n) => { g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke(); g.fillText(String(n), 2, y - 2) })
+  }
+  return c.toDataURL('image/png').split(',')[1]
 }
 // PNG's pHYs chunk: how many pixels a metre, so it prints at its real size.
 export function withDpi(png: Uint8Array, dpi: number): Uint8Array {

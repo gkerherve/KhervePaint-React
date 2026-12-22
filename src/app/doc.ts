@@ -35,7 +35,16 @@ let saved = ''
 const snapshot = () => JSON.stringify(sceneToDict(scene()))
 const flags = () => ({ canUndo: at > 0, canRedo: at < history.length - 1, dirty: history[at] !== saved })
 
+// The list itself is the stacking order, bottom to top: a new object pushed
+// on it is on top, whatever the drawing was opened from or put in order.
+function flattenStack(): void {
+  const s = scene()
+  s.items = vectorItems(s)
+  for (const it of s.items) it.z = 0
+}
+
 export function resetHistory(clean = true): void {
+  flattenStack()
   history = [snapshot()]
   at = 0
   saved = clean ? history[0] : ''
@@ -46,6 +55,7 @@ export function markSaved(): void { saved = history[at]; setState(flags()) }
 
 export function capture(moved = false): void {
   if (!moved) epoch++
+  flattenStack()
   const now = snapshot()
   if (now !== history[at]) {
     history.splice(at + 1)
@@ -69,6 +79,12 @@ function restore(i: number): void {
 }
 export const undo = () => restore(at - 1)
 export const redo = () => restore(at + 1)
+// Drop what was done since the last capture(); true when there was any.
+export function revert(): boolean {
+  if (snapshot() === history[at]) return false
+  restore(at)
+  return true
+}
 
 // ── selection ──
 export function select(sel: Item[]): void { setState({ sel, mode: null }) }

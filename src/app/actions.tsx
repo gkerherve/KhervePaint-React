@@ -3,6 +3,7 @@
 //
 // What every command does, by its id (ribbonModel.ts names them). Ids with
 // a colon carry a value: "align:left", "browse:labware", "place:optics:laser".
+import { showMcpDialog } from '../mcp/McpDialog.tsx'
 import type { GroupItem } from '../core/paint/paintModel.ts'
 import { MATERIALS, changeSolid, solidOf } from '../core/three/solids.ts'
 import { changeModel, modelOf } from '../core/three/models.ts'
@@ -50,6 +51,7 @@ const DO: Record<string, () => unknown> = {
   zoom_in: () => zoomTo('in'), zoom_out: () => zoomTo('out'), zoom_100: () => zoomTo(1), zoom_real: () => zoomTo(96 / doc.scene().dpi), zoom_fit: () => zoomTo('fit'), zoom_sel: () => zoomTo('selection'),
   light: () => setSettings({ theme: 'light' }), dark: () => setSettings({ theme: 'dark' }),
   user_guide: dialog('guide'), shortcuts: dialog('guide', 'shortcuts'), about: about,
+  connect_ai: () => showMcpDialog(),
 }
 function rotateBy(deg: number): void {
   const items = doc.selection()

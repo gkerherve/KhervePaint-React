@@ -137,6 +137,7 @@ const ICONS: Record<string, (p: IconProps) => ReactElement> = {
   bold: p => <Letter {...p} s='B' bold />,
   italic: p => <Letter {...p} s='I' italic family={SERIF} />,
   // kPaint's own
+  connect_ai: p => <Svg {...p}><path d='M4 4.5 h16 v11 h-9 l-4.5 4 v-4 h-2.5 Z' fill={PAPER} stroke={INK} strokeWidth={1.4} /><path d='M12 6.2 l1.1 2.7 2.7 1.1 -2.7 1.1 -1.1 2.7 -1.1 -2.7 -2.7 -1.1 2.7 -1.1 Z' fill={ORANGE} /></Svg>,
   paint_file: p => <Svg {...p}>{Page()}<path d='M7 18 C9 12 11 20 13.5 14 S16.5 12 17 11' stroke='#c58f12' strokeWidth={2} fill='none' /></Svg>,
   export: p => <Svg {...p}>{P([[3, 4], [14, 4], [14, 9], [14, 20], [3, 20]], { fill: PAPER })}{L(9, 12, 21, 12, BLUE, 2)}{P([[17, 8], [21.4, 12], [17, 16]], { closed: false, color: BLUE, lw: 2 })}</Svg>,
   copy_picture: p => <Svg {...p}>{R(3, 3, 13, 11, { fill: PAPER })}{R(8, 9, 13, 12, { fill: PAPER })}<path d='M9.5 19.5 L13 14.5 L15.5 17.5 L17 16 L19.5 19.5 Z' fill={BLUE} />{D(17.5, 12.5, 1.3, ORANGE)}</Svg>,

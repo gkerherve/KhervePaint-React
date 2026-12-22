@@ -11,3 +11,4 @@ The same pages are in the app: press F1.
 - [Arranging](07-arranging.md)
 - [Page, saving and export](08-page-export.md)
 - [Keyboard shortcuts](09-shortcuts.md)
+- [Working with Claude](10-claude.md)

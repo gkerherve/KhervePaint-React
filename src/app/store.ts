@@ -33,9 +33,13 @@ export interface Settings {
   repr: string
   solidColor: string
   solidMaterial: string
+  // The connection to Claude (src/mcp).
+  mcpEnabled: boolean
+  mcpPort: number
+  mcpAccess: string
 }
 const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true,
-  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic' }
+  preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full' }
 const KEY = 'kpaint.settings'
 
 export interface State {

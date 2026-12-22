@@ -28,7 +28,13 @@ React 19 + TypeScript, the successor of the Python KhervePaint
   the object catalog, examples (`figures`).
 - `src/canvas/` — the page: mouse, tools, handles, guides.
 - `src/ui/` — title bar, ribbon (`ribbonModel` lists it), panels, dialogs, guide.
-- `src-tauri/src/` — window and file access.
+- `src/mcp/` — the connection to Claude: `tools` (table + executor, mm and pt,
+  one capture() a call, `revert()` on error), `bridge` (access levels, log),
+  `service` (the app behind the tools), `hosts` (writes the assistants'
+  configs), `McpDialog`. A new tool: an entry in `TOOLS` and a `t_<name>`.
+- `src-tauri/src/` — window and file access; `mcp.rs` (loopback socket, token,
+  endpoint file `kpaint-bridge.json`), `mcp_server.rs` (`--mcp-server`, the
+  stdio process an assistant starts; `KHERVEPAINT_STATE_DIR` for tests).
 - `docs/user-guide/NN-*.md` — the guide, shown in the app as it is.
 
 ## Rules
@@ -47,5 +53,6 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 
 ## Not carried over from the Python app
 
-MCP server, AI chat, translations, in-app updates, tilting single crystal cells,
-building a molecule atom by atom in 3D (SMILES instead).
+AI chat (on purpose: Claude connects instead), translations, in-app updates,
+tilting single crystal cells, building a molecule atom by atom in 3D (SMILES
+instead).

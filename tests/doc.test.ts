@@ -106,3 +106,17 @@ it('another program\'s SVG opens as a plain page', () => {
   expect(loadSvg('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="50"><rect width="9" height="9"/></svg>'))
     .toMatchObject({ width: 80, height: 50, infinite: false, snap: false, showGrid: false })
 })
+
+describe('stacking', () => {
+  it('a new object goes on top of an opened drawing', async () => {
+    const { saveSvg } = await import('../src/core/paint/paintSvg.ts')
+    setState({ scene: loadSvg(saveSvg(doc.scene())) })
+    doc.resetHistory()
+    const it2 = put({ kind: 'symbol', lib: 'labware', name: 'beaker' }, { x: 150, y: 130 })
+    expect(items().at(-1)).toBe(it2)
+    // after a change of order too
+    doc.select([items()[0]]); doc.arrange('front')
+    const it3 = put({ kind: 'symbol', lib: 'labware', name: 'beaker' }, { x: 150, y: 130 })
+    expect(items().at(-1)).toBe(it3)
+  })
+})

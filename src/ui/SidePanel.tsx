@@ -5,36 +5,18 @@
 // page), and the list of everything on the page, front first.
 import { canLabel, hasLabel, isLine, vectorItems, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../core/paint/paintModel.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
-import { canStack, changeModel, crystalLabel, isCrystal, modelOf } from '../core/three/models.ts'
-import { MESHES } from '../core/three/mesh.ts'
+import { canStack, changeModel, isCrystal, modelOf } from '../core/three/models.ts'
 import { changeSolid, solidOf } from '../core/three/solids.ts'
 import { boundsOf, capture, edit, inkRect, moveTo, redraw, resizeTo, rotateTo, select, setPage, touch } from '../app/doc.ts'
-import { catalogItem } from '../app/catalog.ts'
 import { editItem } from '../app/context.ts'
 import { turn } from '../app/insert.ts'
 import { runAction } from '../app/actions.tsx'
 import { setSettings, setState, useStore } from '../app/store.ts'
-import { TYPE_NAMES } from '../canvas/editorTools.ts'
+import { nameOf } from '../app/names.ts'
 import { COMMANDS } from './ribbonModel.ts'
 import { DashDrop, FillTools, FontTools, HeadDrop, LineTools, Num, PageSize, SolidColor, WidthDrop } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
 import './panels.css'
-
-export function nameOf(it: Item): string {
-  if (it.symbol) { const c = catalogItem(it.symbol); if (c) return c.label }
-  const s = solidOf(it)
-  if (s) return MESHES[s.name]?.[0] ?? (s.name === 'revolve' ? 'Revolved shape' : 'Extruded shape')
-  if (it.type === 'group') {
-    if (it.model) return isCrystal(String(it.model)) ? crystalLabel(String(it.model)) : String(it.model)
-    if (it.reaction) return 'Reaction'
-    return `Group of ${it.children.length}`
-  }
-  if (it.type === 'text') return it.text.split('\n')[0].slice(0, 40) || 'Text'
-  const label = 'label' in it && typeof it.label === 'string' ? it.label.split('\n')[0] : ''
-  const kind = 'kind' in it && typeof it.kind === 'string' ? COMMANDS[`tool:${it.kind}`]?.text : undefined
-  const base = kind ?? (it.type === 'line' && it.bend ? 'Curved line' : TYPE_NAMES[it.type])
-  return label ? `${base}: ${label}` : base
-}
 
 const Field = ({ label, children }: { label: string, children: React.ReactNode }) => <div className='pp-field'><span>{label}</span><div>{children}</div></div>
 const Box = ({ title, children }: { title: string, children: React.ReactNode }) => <section className='pp-box'><h3>{title}</h3>{children}</section>

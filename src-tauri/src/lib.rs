@@ -1,10 +1,14 @@
 // KhervePaint-React — scientific drawing (Rust + React).
 // Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
 
-//! kPaint's desktop shell: the window, and file access for the page
-//! (src/platform/tauri.ts calls these commands).
+//! kPaint's desktop shell: the window, file access for the page
+//! (src/platform/tauri.ts calls these commands), and the connection to
+//! Claude and other assistants (mcp.rs).
 
 mod fsops;
+mod mcp;
+mod mcp_json;
+pub mod mcp_server;
 mod windowdrag;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -25,6 +29,15 @@ pub fn run() {
             }
             Ok(())
         })
+        .on_window_event(|window, event| {
+            // Closing the window closes the connection to Claude and takes
+            // its endpoint file away.
+            if let tauri::WindowEvent::Destroyed = event {
+                if window.label() == "main" {
+                    mcp::stop();
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             fsops::read_text,
             fsops::write_text,
@@ -40,6 +53,17 @@ pub fn run() {
             fsops::user_data_dir,
             fsops::list_dir,
             windowdrag::start_window_drag,
+            mcp::mcp_start,
+            mcp::mcp_stop,
+            mcp::mcp_status,
+            mcp::mcp_respond,
+            mcp::mcp_launch_command,
+            mcp::mcp_host_context,
+            mcp::mcp_write_atomic,
+            mcp::mcp_path_kind,
+            mcp::mcp_copy,
+            mcp::mcp_which,
+            mcp::mcp_run,
         ])
         .build(tauri::generate_context!())
         .expect("error while running kPaint")

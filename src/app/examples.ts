@@ -23,7 +23,7 @@ const TECHNIQUES: [string, string, string][] = [
   ['dsc', 'DSC — differential scanning calorimetry', 'Thermal & sorption'], ['bet', 'BET — gas sorption', 'Thermal & sorption'], ['hplc', 'HPLC — liquid chromatography', 'Chromatography']]
 export const EXAMPLES: Example[] = [...FIGURES.map(f => ({ id: f.id, name: f.name, category: 'Figures' })), ...TECHNIQUES.map(([id, name, category]) => ({ id, name, category }))]
 
-async function sceneOf(id: string): Promise<Scene> {
+export async function sceneOf(id: string): Promise<Scene> {
   const f = FIGURES.find(x => x.id === id)
   if (f) return f.build()
   const d = await (await fetch(`examples/${id}.json`)).json() as { width: number, height: number, dpi: number, specs: Parameters<typeof specToItem>[0][] }

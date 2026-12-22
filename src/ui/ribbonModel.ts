@@ -175,6 +175,7 @@ const cmds: Command[] = [
   { id: 'light', text: 'Light theme', ribbon: 'Light', icon: 'light', checkable: true }, { id: 'dark', text: 'Dark theme', ribbon: 'Dark', icon: 'dark', checkable: true },
   // Help
   { id: 'user_guide', text: 'User guide', ribbon: 'User Guide', icon: 'help', shortcut: 'F1' }, { id: 'shortcuts', text: 'Keyboard shortcuts', ribbon: 'Keyboard Shortcuts', icon: 'shortcuts' },
+  { id: 'connect_ai', text: 'Connect to Claude…', ribbon: 'Connect to Claude', icon: 'connect_ai', tooltip: 'Let Claude, ChatGPT or Gemini draw in kPaint' },
   { id: 'about', text: 'About kPaint', ribbon: 'About', icon: 'about' },
 ]
 
@@ -270,6 +271,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   ] },
   { name: 'Help', groups: [
     { label: 'Learn', large: ['user_guide', 'shortcuts', 'examples'] },
+    { label: 'Assistants', large: ['connect_ai'] },
     { label: 'kPaint', large: ['start_page', 'about'] },
   ] },
   // Shown while one such object is picked.

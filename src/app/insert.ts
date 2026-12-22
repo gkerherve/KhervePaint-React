@@ -130,32 +130,35 @@ export function placeMolecule(name: string, repr?: string): void {
 }
 
 // ── reactions ──
-export function placeReaction(rxn: Reaction, replace: GroupItem | null = null): void {
+export function placeReaction(rxn: Reaction, replace: GroupItem | null = null, where?: Pt, widest?: number): GroupItem {
   const s = scene()
   const unit = rxn.unit ?? Math.max(16, Math.min(s.width, s.height) / 16)
   const full = { ...rxn, unit }
   const { w } = reactionSpecs(full, unit)
   // A long scheme shrinks to the page.
-  const room = s.width * 0.94
+  const room = widest ?? s.width * 0.94
   const drawn = w > room && !rxn.unit ? { ...full, unit: unit * room / w } : full
   const items = reactionSpecs(drawn, drawn.unit).specs
+  let made = replace as GroupItem
   if (replace) {
     const m = itemToParent(replace)
     const c = mapPt(m, centreOf(replace))
     replace.children = groupFrom(items, 0, { x: 0, y: 0 }).children
     centerOrigin(replace)
     replace.reaction = drawn
-    centre(replace, c)
+    centre(replace, where ?? c)
     touch(replace)
     selectNew([replace])
   } else {
     const g = groupFrom(items, 0, { x: 0, y: 0 })
     g.reaction = drawn
-    centre(g, viewCentre())
+    centre(g, where ?? viewCentre())
     s.items.push(g)
     selectNew([g])
+    made = g
   }
   capture()
+  return made
 }
 const centreOf = (it: Item): Pt => { const r = boundingRect(it); return { x: r.x + r.w / 2, y: r.y + r.h / 2 } }
 
