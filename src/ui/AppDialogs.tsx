@@ -15,6 +15,7 @@ import { exportDrawing, exportRect, type ExportKind } from '../app/file.ts'
 import { build, placeReaction, take } from '../app/insert.ts'
 import { PRESETS, presetPx } from '../app/page.ts'
 import { getState, setSettings, setState, useStore } from '../app/store.ts'
+import { BuilderDialog } from './BuilderDialog.tsx'
 import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
 import { Num } from './StyleTools.tsx'
@@ -100,7 +101,7 @@ function MoleculeDialog({ smiles }: { smiles: boolean }) {
   const mol = made && 'mol' in made ? made.mol : null
   const url = useMemo(() => { if (!mol) return ''; try { const it = build({ kind: 'molecule', name: mol.label || mol.name, atoms: mol.atoms, bonds: mol.bonds, repr }, newScene(400, 400), { x: 200, y: 200 }); return it ? pictureOf(it, 96, 0.08) : '' } catch { return '' } }, [mol, repr])
   const go = () => { if (!mol) return; setSettings({ repr }); close(); take({ kind: 'molecule', name: mol.label || mol.name || q, atoms: mol.atoms, bonds: mol.bonds, repr }) }
-  return <Frame title='Molecule' wide onEnter={go} buttons={<><button type='button' className='primary' disabled={!mol} onClick={go}>Place on the page</button><button type='button' onClick={close}>Cancel</button></>}>
+  return <Frame title='Molecule' wide onEnter={go} buttons={<><button type='button' disabled={!mol} onClick={() => mol && setState({ dialog: { kind: 'builder', data: { atoms: mol.atoms, bonds: mol.bonds } } })}>Edit atoms…</button><span className='kdlg-fill' /><button type='button' className='primary' disabled={!mol} onClick={go}>Place on the page</button><button type='button' onClick={close}>Cancel</button></>}>
     <input type='search' autoFocus className='kdlg-big' placeholder='A name (caffeine), a formula (C2H6O) or SMILES (CC(=O)O)' aria-label='Name, formula or SMILES' value={q} spellCheck={false} autoCapitalize='off' autoComplete='off' onChange={e => { setQ(e.target.value); setPicked(null) }} />
     <div className='kdlg-cols mol'><div className='kdlg-list' role='listbox' aria-label='Compounds'>
       {names.map(c => <button type='button' role='option' key={c.key} aria-selected={picked === c.key} className={picked === c.key ? 'on' : ''} onClick={() => setPicked(c.key)} onDoubleClick={go}><span>{c.name}</span><small>{c.formula}</small></button>)}
@@ -161,6 +162,7 @@ export function AppDialogs() {
     case 'export': return <ExportDialog />
     case 'molecule': return <MoleculeDialog smiles={d.data === 'smiles'} />
     case 'reaction': return <ReactionDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'builder': return <BuilderDialog start={(d.data as GroupItem | undefined) ?? null} />
     case 'tilt': return <TiltDialog item={d.data as GroupItem} />
     case 'guide': return <Guide page={typeof d.data === 'string' ? d.data : undefined} onClose={close} />
   }

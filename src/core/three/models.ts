@@ -141,18 +141,24 @@ export function molOf(t: ModelTag): Mol3D | null {
 
 const STYLE: Record<string, MolStyle> = { '3d': 'ball_and_stick', space_filling: 'space_filling', sticks: 'sticks' }
 
+// The ball a model turns in: its middle and radius, so it has one scale
+// from every side. A tilted cell changes neither for the others.
+function ball(t: ModelTag, mol: Mol3D): { reach: number, c: V3 } {
+  const still = t.tilts && isCrystal(t.name) ? supercell(t.name, t.cells) : mol
+  const n = still.atoms.length
+  const c = [1, 2, 3].map(k => still.atoms.reduce((s, a) => s + Number(a[k]), 0) / n) as V3
+  const rad = (a: Atom3) => (t.repr === 'space_filling' ? vdwRadius(a[0]) * t.bond : elRadius(a[0]) * mol.rscale)
+  const reach = Math.max(...still.atoms.map(a => Math.hypot(Number(a[1]) - c[0], Number(a[2]) - c[1], Number(a[3]) - c[2]) * t.bond + rad(a)),
+    ...(still.edges ?? []).flatMap(e => [e[0], e[1]]).map(p => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) * t.bond))
+  return { reach, c }
+}
+const reachOf = (t: ModelTag): number => { const mol = molOf(t); return mol?.atoms.length ? ball(t, mol).reach : 1 }
+
 export function modelSpecs(t: ModelTag, mol = molOf(t)): SymbolSpec[] {
   if (!mol?.atoms.length) return []
   if (FLAT_MODES.includes(t.repr)) return reprSpecs(t.repr, mol.atoms, mol.bonds, t.box, t.box)
   const style = STYLE[t.repr] ?? 'ball_and_stick'
-  // One scale from every side: fitted to the ball the model turns in.
-  // A tilted cell changes neither the scale nor the place of the others.
-  const still = t.tilts && isCrystal(t.name) ? supercell(t.name, t.cells) : mol
-  const n = still.atoms.length
-  const c = [1, 2, 3].map(k => still.atoms.reduce((s, a) => s + Number(a[k]), 0) / n)
-  const rad = (a: Atom3) => (style === 'space_filling' ? vdwRadius(a[0]) * t.bond : elRadius(a[0]) * mol.rscale)
-  const reach = Math.max(...still.atoms.map(a => Math.hypot(Number(a[1]) - c[0], Number(a[2]) - c[1], Number(a[3]) - c[2]) * t.bond + rad(a)),
-    ...(still.edges ?? []).flatMap(e => [e[0], e[1]]).map(p => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) * t.bond))
+  const { reach, c } = ball(t, mol)
   const fit = molSpecs({ ...mol, az: t.az, el: t.el, bond: t.bond }, t.box, t.box, { style, scale: t.box / (2 * reach), about: project(c[0], c[1], c[2], t.az, t.el) })
   return fit.map(s => {
     if (s.shape !== 'circle') return s as unknown as SymbolSpec
@@ -171,7 +177,7 @@ export function placeModel(s: Scene, t: Partial<ModelTag> & { name: string }, wh
   if (!mol) return null
   // The atoms travel with the drawing, so any copy can still be turned.
   if (!crystal && !full.atoms) Object.assign(full, { atoms: mol.atoms, bonds: mol.bonds })
-  const specs = modelSpecs(full, mol)
+  const specs = modelSpecs(full)
   if (!specs.length) return null
   const g = groupFrom(specs, full.box, where)
   tag(g, full)
@@ -187,6 +193,7 @@ export function changeModel(g: GroupItem, change: Partial<ModelTag>): boolean {
   // More cells, a bigger drawing: the atoms keep their size.
   t.tilts = cleanTilts(t.tilts, t.cells)
   if (change.cells) t.box = old.box * Math.max(...change.cells) / Math.max(1, ...(old.cells ?? [1]))
+  if (change.atoms) t.box = old.box * reachOf(t) / reachOf(old)
   const [was, now] = [modelSpecs(old), modelSpecs(t)]
   if (!was.length || !now.length) return false
   redraw(g, was, old.box, now, t.box)

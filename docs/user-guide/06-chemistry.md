@@ -44,6 +44,24 @@ Write a state after a compound, such as `H2O(g)`.
 
 Double-click a reaction on the page to change it.
 
+## Building atom by atom
+
+![Molecule builder](images/builder.png)
+
+**Molecule Builder** makes a molecule in 3D. It opens on methane, or on the molecule
+picked on the page.
+
+- Click an atom, then an element: the new atom takes the place of a hydrogen.
+- **Change atom** turns the picked atom into another element instead.
+- Click a bond, then **Single**, **Double** or **Triple** to change it.
+- Hold **Shift** and click a second atom, then choose a bond, to close a ring.
+- Drag an atom to move it. Drag the empty space to turn the molecule; the wheel zooms.
+- **Tidy** gives natural bond lengths and angles.
+
+The keys **C**, **N**, **O**… add that element, **1**, **2**, **3** set the bond, and
+**Delete** removes what is picked. In the **Molecule** window, **Edit atoms** takes the
+compound shown there into the builder.
+
 ## Crystals
 
 ![Unit cells](images/crystals.png)

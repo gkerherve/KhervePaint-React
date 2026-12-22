@@ -40,7 +40,7 @@ export function contextEntries(under: Item | null): MenuEntry[] {
   }
   if (one?.type === 'group' && one.model) {
     const crystal = isCrystal(String(one.model))
-    if (!crystal) out.push({ text: 'Show As', icon: 'skeletal', items: REPR_MODES.map(([id, name]): MenuEntry => ({ text: name, command: `repr:${id}`, checked: (one.model_repr ?? '3d') === id })) })
+    if (!crystal) out.push(cmd('Edit Atoms…', 'build_molecule', 'builder'), { text: 'Show As', icon: 'skeletal', items: REPR_MODES.map(([id, name]): MenuEntry => ({ text: name, command: `repr:${id}`, checked: (one.model_repr ?? '3d') === id })) })
     if (crystal && canStack(String(one.model))) out.push({ text: 'Unit Cells', icon: 'crystal', items: [[1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 3, 1], [3, 3, 3]].map(c => cmd(c.join(' × '), `cells:${c.join('x')}`)) }, cmd('Tilt Cells…', 'tilt_cells', 'tilt'))
   }
   if (one?.type === 'group' && one.reaction) out.push(cmd('Edit Reaction…', 'edit_reaction', 'reaction'))

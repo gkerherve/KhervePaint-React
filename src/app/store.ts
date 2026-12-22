@@ -15,7 +15,7 @@ export type Placing =
   | { kind: 'symbol', lib: string, name: string }
   | { kind: 'solid', name: string }
   | { kind: 'crystal', name: string }
-  | { kind: 'molecule', name: string, atoms?: Atom3[], bonds?: Bond[], repr?: string }
+  | { kind: 'molecule', name: string, atoms?: Atom3[], bonds?: Bond[], repr?: string, az?: number, el?: number }
   | { kind: 'object', name: string, svg: string }
 
 export interface Settings {

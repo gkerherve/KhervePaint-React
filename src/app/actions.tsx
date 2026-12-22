@@ -6,7 +6,7 @@
 import { showMcpDialog } from '../mcp/McpDialog.tsx'
 import type { GroupItem } from '../core/paint/paintModel.ts'
 import { MATERIALS, changeSolid, solidOf } from '../core/three/solids.ts'
-import { canStack, changeModel, modelOf } from '../core/three/models.ts'
+import { canStack, changeModel, modelOf, isCrystal, molOf } from '../core/three/models.ts'
 import { zoomTo } from '../canvas/Canvas.tsx'
 import { APP_NAME, SHORT_NAME, VERSION } from '../version.ts'
 import { showInfo } from '../ui/Dialogs.tsx'
@@ -52,6 +52,11 @@ const DO: Record<string, () => unknown> = {
   light: () => setSettings({ theme: 'light' }), dark: () => setSettings({ theme: 'dark' }),
   user_guide: dialog('guide'), shortcuts: dialog('guide', 'shortcuts'), about: about,
   connect_ai: () => showMcpDialog(),
+  build_molecule: () => {
+    const it = one()
+    const mine = it?.type === 'group' && it.model && !isCrystal(String(it.model)) && molOf(modelOf(it)!)
+    setState({ dialog: { kind: 'builder', data: mine ? it : null } })
+  },
   tilt_cells: () => {
     const it = doc.selection()[0]
     if (it?.type === 'group' && it.model && canStack(String(it.model))) setState({ dialog: { kind: 'tilt', data: it } })

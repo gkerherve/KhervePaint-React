@@ -90,3 +90,14 @@
 .tilt-grid button:hover { background: var(--kp-hover); }
 .tilt-grid button.on { border-color: var(--kp-accent-hi); background: var(--kp-pick); }
 .kdlg-shot.tilt img { width: 94%; height: 94%; object-fit: contain; }
+.kdlg-shot.tilt img { min-height: 0; max-height: 310px; }
+.kdlg-kinds button:disabled { opacity: .45; cursor: default; }
+.kdlg-cols.mol > .mb-side { flex: 0 0 250px; display: flex; flex-direction: column; gap: 9px; }
+.kdlg-cols.mol > .mb-main { flex: 1; min-width: 0; }
+.mb-els { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.mb-els button { height: 38px; border: 1px solid rgba(0, 0, 0, .35); border-radius: 50%; width: 38px; justify-self: center; font: inherit; font-weight: 700; cursor: pointer; }
+.mb-els button:hover { box-shadow: 0 0 0 3px var(--kp-pick); }
+.mb-other { width: 70px; }
+.mb-view { width: 100%; height: 380px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: grab; touch-action: none; }
+.mb-view g, .mb-view line { cursor: pointer; }
+.kdlg-note.mb-why { color: var(--kp-accent-text); font-weight: 600; }

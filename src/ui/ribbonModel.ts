@@ -146,6 +146,7 @@ const cmds: Command[] = [
   { id: 'materials', text: 'Material', icon: 'material', iconArg: 'metal', popup: 'instant', menu: Object.entries(MATERIALS).map(([id, m]) => item(m.label, `material:${id}`, 'material', id)) },
   // Chemistry
   { id: 'molecule', text: 'Molecule…', ribbon: 'Molecule', icon: 'thumb', iconArg: 'molecule:caffeine', tooltip: 'By name, formula or SMILES, drawn in 3D or as a structural formula' },
+  { id: 'build_molecule', text: 'Molecule builder…', ribbon: 'Molecule Builder', icon: 'builder', tooltip: 'Make a molecule in 3D atom by atom, or change the picked one' },
   { id: 'smiles', text: 'Molecule from SMILES…', ribbon: 'From SMILES', icon: 'smiles' },
   { id: 'reaction', text: 'Reaction…', ribbon: 'Reaction', icon: 'reaction', tooltip: 'Type an equation; kPaint balances it and draws every compound' },
   { id: 'edit_reaction', text: 'Edit reaction…', ribbon: 'Edit Reaction', icon: 'reaction' },
@@ -243,7 +244,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Browse', large: ['browse:solids'] },
   ] },
   { name: 'Chemistry', groups: [
-    { label: 'Build', large: ['molecule', 'smiles', 'reaction'] },
+    { label: 'Build', large: ['molecule', 'build_molecule', 'smiles', 'reaction'] },
     { label: 'Show', large: ['repr_menu'] },
     { label: 'Bonds', rows: [t('chem_single', 'chem_double', 'chem_triple'), t('chem_wedge', 'chem_hash', 'chem_hbond'), t('chem_chain')] },
     { label: 'Rings', rows: [t('chem_benzene'), t('chem_cyclohexane'), t('chem_cyclopentane')], text: true },
@@ -277,7 +278,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   ] },
   // Shown while one such object is picked.
   { name: '3D Object', context: 'solid', groups: [TURN, { label: 'Look', large: ['materials', { widget: 'solidcolor' }] }, { label: 'Edit', large: ['explode', 'save_object', 'export'] }] },
-  { name: 'Molecule', context: 'molecule', groups: [{ label: 'Show', large: ['repr_menu'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
+  { name: 'Molecule', context: 'molecule', groups: [{ label: 'Show', large: ['repr_menu'] }, { label: 'Atoms', large: ['build_molecule'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Crystal', context: 'crystal', groups: [{ label: 'Lattice', large: ['cells_menu', 'tilt_cells'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Reaction', context: 'reaction', groups: [{ label: 'Reaction', large: ['edit_reaction'] }, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Picture', context: 'image', groups: [{ label: 'Picture', large: ['crop', 'remove_bg'] }, { label: 'Turn & Flip', large: ['rotate_l', 'rotate_r', 'flip_h', 'flip_v'] }] },

@@ -47,7 +47,7 @@ export function build(p: Placing, s: Scene, at: Pt, size?: number): Item | null 
   } else if (p.kind === 'crystal') {
     it = placeModel(tmp, { name: p.name, ...(size ? { box: size } : {}) }, { x: 0, y: 0 })
   } else if (p.kind === 'molecule') {
-    it = placeModel(tmp, { name: p.name, atoms: p.atoms ?? null, bonds: p.bonds ?? null, repr: p.repr ?? st.repr, ...(size ? { box: size } : {}) }, { x: 0, y: 0 })
+    it = placeModel(tmp, { name: p.name, atoms: p.atoms ?? null, bonds: p.bonds ?? null, repr: p.repr ?? st.repr, ...(p.az === undefined ? {} : { az: p.az, el: p.el }), ...(size ? { box: size } : {}) }, { x: 0, y: 0 })
   } else {
     it = objectItem(p.svg)
     if (it && size) { const r = boundingRect(it); fit(it, size / Math.max(r.w, r.h, 1)) }
