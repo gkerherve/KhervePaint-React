@@ -48,7 +48,10 @@ English. Compounds keep their English names, and so does this guide.
 
 The start page offers page sizes, finished examples and your recent drawings.
 **Examples** in the left bar shows all of them: six figures made of kPaint's
-objects, and 21 labelled schematics of laboratory techniques, from XPS to HPLC.
-An example opens as a new drawing, so change it as you like.
+objects, and 21 laboratory techniques, from XPS to HPLC, each with its
+instrument and the graph or picture it gives. An example opens as a new
+drawing, so change it as you like: double-click a graph to put your own data in.
+
+![One of the technique examples: XPS](images/figure-xps.png)
 
 To start with a blank page instead, untick *Show this page when kPaint starts*.

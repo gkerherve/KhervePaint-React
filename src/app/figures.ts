@@ -3,59 +3,8 @@
 //
 // Figures made of kPaint's own objects, as a paper would print them: the
 // first examples of the start page, and the pictures of the guide.
-import { centerOrigin, makeBox, makeLine, makeText, newScene, type Item, type Scene } from '../core/paint/paintModel.ts'
-import { reactionSpecs, parseEquation, type Reaction } from '../core/mol/reaction.ts'
-import { groupFrom, placeSolid } from '../core/three/solids.ts'
-import { inkRect } from './doc.ts'
-import { build as buildItem, centre, fromKey } from './insert.ts'
-
-const DPI = 300
-const mm = (v: number) => v / 25.4 * DPI
-const pt = (v: number) => v / 72 * DPI
-
-class Fig {
-  s: Scene
-  n = 0
-  constructor(w: number, h: number) { this.s = Object.assign(newScene(Math.round(mm(w)), Math.round(mm(h))), { dpi: DPI, gridMm: 5, showGrid: false, snap: false, infinite: false }) }
-  add<T extends Item>(it: T): T { it.z = this.n++ * 1e-3; this.s.items.push(it); return it }
-  // An object, its longer side `size` mm, in the middle of (x, y).
-  put(key: string, x: number, y: number, size: number, repr?: string): Item | null {
-    const p = fromKey(key)
-    const it = p && buildItem(p.kind === 'molecule' ? { ...p, repr: repr ?? '3d' } : p, this.s, { x: mm(x), y: mm(y) }, mm(size))
-    return it && this.add(it)
-  }
-  text(t: string, x: number, y: number, o: { size?: number, bold?: boolean, italic?: boolean, color?: string, left?: boolean } = {}): void {
-    const it = makeText(t, { family: 'Helvetica', size: pt(o.size ?? 8), bold: !!o.bold, italic: !!o.italic, color: o.color ?? '#ff1a1a1a' })
-    centerOrigin(it)
-    centre(it, { x: mm(x), y: mm(y) })
-    if (o.left) it.pos.x += mm(x) - inkRect(it).x
-    this.add(it)
-  }
-  arrow(x1: number, y1: number, x2: number, y2: number, o: { color?: string, w?: number, bend?: [number, number], dash?: 'dash' } = {}): void {
-    const it = makeLine('arrow', mm(x1), mm(y1), mm(x2), mm(y2), { color: o.color ?? '#ff404040', width: pt(o.w ?? 1.25), ...(o.dash ? { dash: o.dash } : {}) })
-    if (o.bend) it.bend = [mm(o.bend[0]), mm(o.bend[1])]
-    centerOrigin(it)
-    this.add(it)
-  }
-  line(x1: number, y1: number, x2: number, y2: number, color = '#ff404040', w = 0.75): void { const it = makeLine('line', mm(x1), mm(y1), mm(x2), mm(y2), { color, width: pt(w) }); centerOrigin(it); this.add(it) }
-  panel(x: number, y: number, w: number, h: number, fill: string, r = 3): void {
-    const it = makeBox('roundrect', { x: mm(x), y: mm(y), w: mm(w), h: mm(h) }, { color: '#ff000000', width: 1, none: true }, { color: fill })
-    it.radius = mm(r)
-    centerOrigin(it)
-    this.add(it)
-  }
-  solid(name: string, x: number, y: number, box: number, color: string, material = 'plastic'): void {
-    const g = placeSolid(this.s, { name, color, material, shadow: false, box: mm(box) }, { x: mm(x), y: mm(y) })
-    if (g) { g.z = this.n++ * 1e-3; centre(g, { x: mm(x), y: mm(y) }) }
-  }
-  scheme(eq: string, x: number, y: number, unit: number, o: Partial<Reaction> = {}): void {
-    const r = { ...parseEquation(eq), style: 'skeletal', states: true, labels: false, unit: mm(unit), ...o }
-    const g = groupFrom(reactionSpecs(r, r.unit).specs, 0, { x: 0, y: 0 })
-    g.reaction = r
-    centre(g, { x: mm(x), y: mm(y) })
-    this.add(g)
-  }
-}
+import type { Item, Scene } from '../core/paint/paintModel.ts'
+import { Fig } from './figureKit.ts'
 
 function abstract(): Scene {
   const f = new Fig(112, 60)
@@ -78,19 +27,19 @@ function bench(): Scene {
   const f = new Fig(178, 92)
   f.text('Confocal Raman microscope', 89, 6, { size: 10, bold: true })
   const RED = '#ffe04030', GREEN = '#ff1fa34a'
-    f.line(120, 28, 120, 66, GREEN, 2)
+  f.line(120, 28, 120, 66, GREEN, 2)
   f.line(88, 28, 88, 66, RED, 2); f.line(88, 66, 36, 66, RED, 2)
-  f.put('optics:laser', 24, 28, 30); f.text('Laser, 532 nm', 24, 40)
+  f.laser(24, 28, 30, '#1fa34a'); f.text('Laser, 532 nm', 24, 40)
   f.line(33.5, 28, 120, 28, GREEN, 2)
   f.put('optics:filter', 50, 28, 14); f.text('Line filter', 50, 40)
   f.put('optics:convex_lens', 68, 28, 16); f.text('Lens', 68, 40)
-  f.put('optics:beam_splitter', 88, 28, 13); f.text('Dichroic', 99, 38)
-  f.put('optics:mirror_mount', 122, 26, 15); f.text('Mirror', 138, 26)
+  f.plate(88, 28, 45, '#7cc79a'); f.text('Dichroic', 100, 36)
+  f.plate(120, 28, 45, '#8d99a8'); f.text('Mirror', 134, 27)
   f.put('optics:objective', 120, 48, 16); f.text('Objective, 50×', 138, 48)
   f.put('optics:sample', 120, 68, 18); f.text('Sample', 120, 78)
   f.put('optics:iris', 66, 66, 14); f.text('Pinhole', 66, 77)
-  f.put('optics:mirror_mount', 88, 68, 14)
-  f.put('optics:spectrometer', 26, 66, 30); f.text('Spectrometer', 26, 80)
+  f.plate(88, 66, -45, '#8d99a8')
+  f.bare('optics:spectrometer', 26, 66, 30); f.text('Spectrometer', 26, 80)
   f.put('maths:gaussian', 160, 70, 26); f.text('Raman shift / cm⁻¹', 160, 86, { size: 7 })
   return f.s
 }
@@ -103,7 +52,7 @@ function synthesis(): Scene {
     f.panel(x - 15.5, 6, 31, 66, i === 4 ? '#fffbe9b8' : '#fff1f3f6')
     f.put('arrows:number_badge', x - 10.5, 11.5, 6.5)
     f.text(name, x + 2, 11.5, { size: 9, bold: true })
-    f.put(key, x, 35, size)
+    f.rename(f.put(key, x, 35, size), i === 2 ? '6000' : i === 3 ? '150°C' : '', '4000', '900°C')
     f.text(note, x, 62, { size: 7, color: '#ff404040' })
     if (i < 4) f.arrow(x + 15.9, 36, x + 19.4, 36, { w: 1.5, color: '#ff876410' })
   })
@@ -117,12 +66,12 @@ function uhv(): Scene {
   const f = new Fig(178, 105)
   f.text('Ultra-high-vacuum preparation and analysis system', 89, 6, { size: 10, bold: true })
   const PIPE = '#ff7a8694'
-  f.line(40, 48, 138, 48, PIPE, 5); f.line(89, 48, 89, 90, PIPE, 4); f.line(89, 86, 126, 86, PIPE, 2.5); f.line(30, 48, 30, 86, PIPE, 3); f.line(96, 36, 119, 36, PIPE, 4); f.line(117.5, 36, 117.5, 30, PIPE, 4)
+  f.line(40, 47, 89, 47, PIPE, 5); f.line(89, 48, 89, 90, PIPE, 4); f.line(89, 86, 126, 86, PIPE, 2.5); f.line(30, 47, 30, 86, PIPE, 3); f.line(96, 36, 119, 36, PIPE, 4); f.line(117.5, 36, 117.5, 30, PIPE, 4)
   f.put('vacuum:load_lock', 28, 46, 28); f.text('Load lock', 28, 30)
   f.put('vacuum:gate_valve', 56, 47, 12); f.text('Gate valve', 56, 37)
   f.put('vacuum:chamber', 89, 44, 38); f.text('Analysis chamber\n< 5 × 10⁻¹⁰ mbar', 62, 18, { size: 7.5 })
   f.put('vacuum:analyser', 122, 24, 26); f.text('Electron analyser', 150, 20)
-  f.put('vacuum:xray_source', 138, 48, 24); f.text('X-ray source', 160, 48)
+  f.turned('vacuum:xray_source', 117, 46, 24, 180); f.text('X-ray source', 141, 46)
   f.put('vacuum:ion_gauge', 30, 72, 13)
   f.text('Ion gauge', 46, 72)
   f.put('vacuum:turbo_pump', 89, 74, 20); f.text('Turbo pump\n300 l/s', 68, 78, { size: 7.5 })

@@ -13,7 +13,7 @@ import { COMMANDS, RIBBON_TABS } from '../../src/ui/ribbonModel.ts'
 import { keyOf, has, setWords } from '../../src/i18n/index.ts'
 
 const ROOT = fileURLToPath(new URL('../../src/', import.meta.url))
-const files = ['ui', 'app', 'canvas'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => /\.tsx?$/.test(f) && !/icons|ribbonModel|figures|examples/i.test(f)).map(f => join(ROOT, d, f)))
+const files = ['ui', 'app', 'canvas'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => /\.tsx?$/.test(f) && !/icons|ribbonModel|figures|figureKit|technique|examples/i.test(f)).map(f => join(ROOT, d, f)))
 files.push(join(ROOT, 'core/mol/files.ts'), join(ROOT, 'math/EquationEditor.tsx'), join(ROOT, 'math/MathEditWidget.tsx'), join(ROOT, 'math/equations.ts'), join(ROOT, 'math/editorData.ts'), join(ROOT, 'math/symbols.ts'), join(ROOT, 'mcp/McpDialog.tsx'), join(ROOT, 'core/mol/repr.ts'), join(ROOT, 'core/mol/reaction.ts'), join(ROOT, 'core/mol/build.ts'), join(ROOT, 'core/mol/model.ts'))
 const out = new Set()
 const words = s => /[A-Za-z]{2}/.test(s.replace(/\{\d\}/g, '')) && (/^[“"(]?[A-Z]/.test(s) || /\s/.test(s.trim()) || /^\{0\}/.test(s))

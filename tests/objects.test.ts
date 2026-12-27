@@ -8,8 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { build, fromKey } from '../src/app/insert.ts'
 import { inkRect } from '../src/app/doc.ts'
 import { CATALOG, searchCatalog } from '../src/app/catalog.ts'
-import { FIGURES } from '../src/app/figures.ts'
-import { EXAMPLES } from '../src/app/examples.ts'
+import { EXAMPLES, sceneOf } from '../src/app/examples.ts'
 import { LIBRARIES } from '../src/core/symbols/index.ts'
 import { centerOrigin, makeBox, makeText, newScene, pen, sceneBoundingRect, vectorItems, type Item } from '../src/core/paint/paintModel.ts'
 import { itemFromDict, itemToDict, loadSvg, saveSvg } from '../src/core/paint/paintSvg.ts'
@@ -126,8 +125,8 @@ describe('chemistry', () => {
 })
 
 describe('the example figures', () => {
-  it.each(FIGURES.map(f => f.id))('%s: every object is on the page and survives the file', id => {
-    const s = FIGURES.find(f => f.id === id)!.build()
+  it.each(EXAMPLES.map(e => e.id))('%s: every object is on the page and survives the file', id => {
+    const s = sceneOf(id)
     for (const it of s.items) {
       const r = inkRect(it)
       expect(r.x > -2 && r.y > -2 && r.x + r.w < s.width + 2 && r.y + r.h < s.height + 2, `${it.symbol ?? it.type} ${JSON.stringify(r)}`).toBe(true)
@@ -136,6 +135,8 @@ describe('the example figures', () => {
     const back = loadSvg(once)
     expect(vectorItems(back).length).toBe(s.items.length)
     expect(back.items.filter(i => i.symbol).length).toBe(s.items.filter(i => i.symbol).length)
+    // The graphs are still graphs.
+    expect(back.items.filter(i => i.type === 'group' && i.plot).length).toBe(s.items.filter(i => i.type === 'group' && i.plot).length)
   })
   it('each example has its own id', () => expect(new Set(EXAMPLES.map(e => e.id)).size).toBe(EXAMPLES.length))
 })

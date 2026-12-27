@@ -14,6 +14,8 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 - `node scripts/icon/make.mjs [icon|splash]`, then `npx tauri icon public/icon.png`.
 - `node scripts/library/sheet.mjs <library> [material] out.png` draws a contact
   sheet of a library. Look at it after changing objects.
+- `node scripts/library/examples.mjs <folder> [ids]` draws the examples in a
+  real browser (`SHEET=1` … `out.png`: all on one). Look at them after a change.
 
 - A release: `gh workflow run windows.yml --ref dev`, wait for it, then
   `scripts/release.sh NOTES.md` (builds the Mac DMG, publishes both as `v<N>`).
@@ -29,7 +31,8 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 - `src/core/three/` — meshes, solids, materials, turning.
 - `src/core/mol/` — compounds, SMILES, 2D and 3D drawing, crystals, reactions.
 - `src/app/` — state (`store`), undo (`doc`), commands (`actions`), files,
-  the object catalog, examples (`figures`).
+  the object catalog, examples (`figures`, `technique*`, drawn with `figureKit`;
+  their graphs are real ones with calculated curves).
 - `src/canvas/` — the page: mouse, tools, handles, guides.
 - `src/ui/` — title bar, ribbon (`ribbonModel` lists it), panels, dialogs, guide.
 - `src/mcp/` — the connection to Claude: `tools` (table + executor, mm and pt,
