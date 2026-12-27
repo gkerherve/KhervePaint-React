@@ -9,7 +9,9 @@ import * as layers from '../src/app/layers.ts'
 import { getState, setState } from '../src/app/store.ts'
 import { holdAt, hold } from '../src/core/paint/links.ts'
 import { boundingRect, centerOrigin, contentRect, itemToParent, makeBox, makeLine, mapPt, newScene, pen, vectorItems, type BoxItem, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../src/core/paint/paintModel.ts'
-import { letterPanels, measureArea, newBar, placeBar, setScale } from '../src/app/figureTools.ts'
+import { cleanTex, unknownTex, type EquationTag } from '../src/core/figure/equation.ts'
+import { isTable, newPlot, plotSpecs, pretty, rangeOf, readTable, ticksOf, type Plot } from '../src/core/figure/plot.ts'
+import { letterPanels, measureArea, newBar, placeBar, placeEquation, placePlot, setScale } from '../src/app/figureTools.ts'
 import { niceLength, panelText, stamp, tidy } from '../src/core/figure/measure.ts'
 import { dimensionLabel, scenePrims } from '../src/core/paint/paintRender.ts'
 import { loadSvg, saveSvg, sceneToDict } from '../src/core/paint/paintSvg.ts'
@@ -226,4 +228,80 @@ describe('panel letters', () => {
     expect(loadSvg(saveSvg(doc.scene())).items.filter(i => i.panel).length).toBe(3)
   })
   it('styles', () => { expect([panelText(1, 'a)'), panelText(26, 'A'), panelText(3, 'i')]).toEqual(['b)', 'AA', 'iv']) })
+})
+
+describe('graphs', () => {
+  const o = { w: 400, h: 300, size: 20, line: 2, family: 'Helvetica' }
+  it('reads tables as they come', () => {
+    expect(readTable('a\tb\n1\t2\n3\t4')).toEqual([{ name: 'a', v: [1, 3] }, { name: 'b', v: [2, 4] }])
+    expect(readTable('x;y\n1,5;2,5\n2;3,25').map(c => c.v)).toEqual([[1.5, 2], [2.5, 3.25]])
+    expect(readTable('# made by an instrument\nSample: gold\nDate: 1\n\nE  I\n1.0  20\n1.5  30\n2.0  25').map(c => [c.name, ...c.v])).toEqual([['E', 1, 1.5, 2], ['I', 20, 30, 25]])
+    expect(readTable('name,yield\n"a, b",3\nc,4')[0].v).toEqual(['a, b', 'c'])
+    expect(readTable('1e-3,,2\n2e-3,NaN,3').map(c => c.v)).toEqual([[0.001, 0.002], [2, 3]])
+    expect([isTable('hello, world'), isTable('one\ntwo'), isTable('1\t2\n3\t4'), isTable('')]).toEqual([false, false, true, false])
+  })
+  it('chooses a sensible first graph', () => {
+    const p = newPlot(readTable('Binding energy (eV)\tCounts\n285\t10\n284\t50\n283\t12'), o)
+    expect(p).toMatchObject({ xCol: 0, x: { flip: true }, y: { label: 'Counts' }, legend: 'none' })
+    const q = newPlot(readTable('S,Yield,SD\na,1,0.1\nb,2,0.1'), o)
+    expect(q.curves).toEqual([{ col: 1, err: 2, kind: 'bars', color: '#0072b2' }])
+    expect(rangeOf(q, 'y')[0]).toBe(0)
+  })
+  it('writes round numbers', () => {
+    const t = (a: number, b: number, log = false) => { const k = ticksOf(a, b, log, 5); return [...k.major.map(k.text), k.times] }
+    expect(t(0, 10)).toEqual(['0', '2', '4', '6', '8', '10', ''])
+    expect(t(-0.5, 0.5)).toEqual(['−0.4', '−0.2', '0.0', '0.2', '0.4', ''])
+    expect(t(0, 400000)).toEqual(['0', '1', '2', '3', '4', '×10⁵'])
+    expect(t(1, 1000, true)).toEqual(['10⁰', '10¹', '10²', '10³', ''])
+    expect(pretty('q (cm^-1) of H_2')).toBe('q (cm⁻¹) of H₂')
+  })
+  it('draws nothing outside its frame and nothing without a number', () => {
+    const p = newPlot(readTable('x\ty\n0\t0\n1\t100\n2\t\n3\t-100\n4\t5'), o)
+    p.y = { label: '', min: -10, max: 10 }
+    const text = JSON.stringify(plotSpecs(p))
+    expect(text).not.toMatch(/null|NaN/)
+    for (const s of plotSpecs(p)) if (s.stroke === '#0072b2') for (const [, x, y] of s.cmds as number[][]) { expect(x).toBeGreaterThanOrEqual(0); expect(y).toBeGreaterThanOrEqual(-0.01); expect(y).toBeLessThanOrEqual(300.01) }
+    for (const bad of ['x\ty\n0\t0\n0\t0', 'x\n1', 'x\ty\n-1\t-1\n-2\t-5']) { const b = newPlot(readTable(bad), o); b.x.log = b.y.log = true; expect(JSON.stringify(plotSpecs(b))).not.toMatch(/null|NaN|Infinity/) }
+  })
+  it('is one step, is resized by its frame and kept in the file', () => {
+    const g = placePlot(newPlot(readTable('x\ty\n0\t1\n1\t2\n2\t4'), o), null)!
+    const size = () => (((items().at(-1)! as GroupItem).children.find(c => c.type === 'text')) as TextItem).size
+    const was = size()
+    const r = doc.inkRect(g)
+    doc.resizeTo(g, r.w * 1.5, r.h)
+    const p = (items().at(-1)! as GroupItem).plot as Plot
+    expect(p.w).toBeGreaterThan(560); expect(p.h).toBeCloseTo(300, 0)
+    expect(size()).toBe(was)
+    expect((items().at(-1)! as GroupItem).matrix).toBeUndefined()
+    const back = loadSvg(saveSvg(doc.scene())).items.at(-1) as GroupItem
+    expect(back.plot).toEqual(p)
+    doc.undo(); expect((items().at(-1)! as GroupItem).plot).toMatchObject({ w: 400 })
+    doc.undo(); expect(items().some(x => x.type === 'group' && x.plot)).toBe(false)
+  })
+  it('thousands of points stay a small file', () => {
+    const rows = Array.from({ length: 50000 }, (_, i) => `${i}\t${Math.sin(i / 100) * 100 + (i === 7777 ? 900 : 0)}`).join('\n')
+    const p = newPlot(readTable(rows), o)
+    const s = plotSpecs(p).find(q => q.stroke === '#0072b2')!
+    expect((s.cmds as unknown[]).length).toBeLessThan(5000)
+    // The one spike is still there.
+    expect(Math.min(...(s.cmds as number[][]).map(c => c[2]))).toBeLessThan(30)
+  })
+})
+describe('equations', () => {
+  it('are paths, change in place and stay editable in the file', async () => {
+    const g = (await placeEquation('E = mc^2', 40, null))!
+    expect(g.children.every(c => c.type === 'path')).toBe(true)
+    expect(g.children.length).toBeGreaterThanOrEqual(5)
+    const left = doc.inkRect(g).x
+    doc.setFill({ brush: '#ffd55e00' } as never)
+    await placeEquation(String.raw`E = \sqrt{\frac{a}{b}} mc^2`, 40, g)
+    expect(doc.inkRect(items().at(-1)!).x).toBeCloseTo(left, 0)
+    const back = loadSvg(saveSvg(doc.scene())).items.at(-1) as GroupItem
+    expect((back.equation as EquationTag).tex).toContain('sqrt')
+  })
+  it('knows \\ce and says what it does not know', () => {
+    expect(cleanTex(String.raw`$\ce{2H2O}$`)).toContain('_{2}')
+    expect(unknownTex(String.raw`\foo + x`).length).toBe(1)
+    expect(unknownTex(String.raw`\int_0^1 \alpha`)).toEqual([])
+  })
 })

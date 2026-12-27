@@ -29,6 +29,7 @@ export interface Settings {
   // Lines and arrows hold on to the objects they are drawn to.
   attach: boolean
   // Panel letters as they were put last.
+  eqSize?: number
   panels: { style: string, size: number, bold: boolean, inside: boolean, color: string }
   preset: string
   colors: string[]

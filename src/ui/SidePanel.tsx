@@ -119,6 +119,8 @@ function Properties() {
     {one?.type === 'dimension' && <DimensionBox it={one} />}
     {one?.type === 'image' && <Box title='Picture'><p className='ob-note'>{(one as ImageItem)._w} × {(one as ImageItem)._h} px</p><button type='button' className='pp-btn' onClick={() => void runAction('crop')}>Crop</button> <button type='button' className='pp-btn' onClick={() => void runAction('remove_bg')}>Remove background</button></Box>}
     {one?.type === 'image' && <Box title='Scale'>{one.calib && <p className='ob-note' translate='no'>{fmt((one._w ?? 0) * one.calib.per)} × {fmt((one._h ?? 0) * one.calib.per)} {one.calib.unit}</p>}<button type='button' className='pp-btn' onClick={() => void runAction('set_scale')}>{one.calib ? 'Change the scale…' : 'Set the scale…'}</button> <button type='button' className='pp-btn' onClick={() => void runAction('scalebar')}>Scale bar…</button></Box>}
+    {one?.type === 'group' && one.equation ? <Box title='Equation'><p className='ob-note' translate='no'>{(one.equation as { tex: string }).tex}</p><button type='button' className='pp-btn' onClick={() => editItem(one)}>Edit equation…</button></Box> : null}
+    {one?.type === 'group' && one.plot ? <Box title='Graph'><button type='button' className='pp-btn' onClick={() => editItem(one)}>Edit graph…</button></Box> : null}
     {one?.type === 'group' && one.scalebar ? <Box title='Scale bar'><button type='button' className='pp-btn' onClick={() => editItem(one)}>Edit scale bar…</button></Box> : null}
   </>
 }

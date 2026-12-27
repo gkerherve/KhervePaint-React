@@ -170,6 +170,8 @@ const cmds: Command[] = [
   { id: 'edit_label', text: 'Edit text', ribbon: 'Edit Text', icon: 'text', shortcut: 'F2', tooltip: 'Type in the shape' },
   // Figures
   { id: 'set_scale', text: 'Set the scale of a picture…', ribbon: 'Set Scale', icon: 'set_scale', tooltip: 'Say what a length on the picture is; dimensions, areas and scale bars then show real sizes' },
+  { id: 'equation', text: 'Equation…', icon: 'equation', tooltip: 'Type a formula; double-click it to change it' },
+  { id: 'plot', text: 'Graph from data…', ribbon: 'Graph', icon: 'plot', tooltip: 'Paste columns or open a CSV file; double-click the graph to change it' },
   { id: 'scalebar', text: 'Scale bar…', ribbon: 'Scale Bar', icon: 'scalebar', tooltip: 'A true bar from the scale of the picture. It stays right when the picture is resized' },
   { id: 'panels', text: 'Panel letters…', ribbon: 'Panel Letters', icon: 'panels', tooltip: 'Put a, b, c on the pictures and graphs of the figure, or on what is picked' },
   { id: 'measure_area', text: 'Show the area of a shape', ribbon: 'Area of Shape', icon: 'area' },
@@ -233,7 +235,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Fill', large: [{ widget: 'fill' }], keep: true },
     { label: 'Text', large: [{ widget: 'font' }] },
     { label: 'Arrange', large: ['order_menu', 'align_menu'], rows: [['group'], ['ungroup'], ['delete']], text: true },
-    { label: 'Insert', large: ['objects_menu', 'image'] },
+    { label: 'Insert', large: ['objects_menu', 'image', 'plot'] },
   ] },
   { name: 'Draw', groups: [
     { label: 'Select', large: t('pointer', 'hand') },
@@ -243,7 +245,7 @@ export const RIBBON_TABS: RibbonTab[] = [
       t('diamond', 'parallelogram', 'trapezoid', 'pentagon', 'hexagon', 'heptagon', 'octagon', 'plus'), t('star', 'star6', 'chevron', 'arrow_right', 'lightning', 'house')] },
     { label: 'Measure', large: t('dimension', 'protractor', 'area') },
     { label: 'Colour', large: t('bucket', 'picker') },
-    { label: 'Text & Pictures', large: ['tool:text', 'image'] },
+    { label: 'Text & Pictures', large: ['tool:text', 'equation', 'image'] },
   ] },
   { name: 'Objects', groups: [
     { label: 'Science', large: ['labware', 'vacuum', 'optics', 'materials', 'biology'].map(i => `browse:${i}`) },
@@ -253,6 +255,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Yours', large: ['browse:mine', 'save_object'] },
   ] },
   { name: 'Figure', groups: [
+    { label: 'Insert', large: ['plot', 'equation', 'image'] },
     { label: 'Panels', large: ['panels', 'scalebar'] },
     { label: 'Measure on Pictures', large: ['set_scale', ...t('dimension', 'protractor', 'area'), 'measure_area'] },
     { label: 'Arrows', large: ['connect', 'attach'] },

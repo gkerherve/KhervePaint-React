@@ -20,6 +20,8 @@ import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
 import { Frame } from './Frame.tsx'
 import { PanelsDialog, ScaleBarDialog, ScaleDialog } from './FigureDialogs.tsx'
+import { PlotDialog } from './PlotDialog.tsx'
+import { EquationDialog } from '../math/EquationEditor.tsx'
 import { Num } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
 import './dialogs.css'
@@ -152,6 +154,8 @@ export function AppDialogs() {
     case 'reaction': return <ReactionDialog item={(d.data as GroupItem | undefined) ?? null} />
     case 'scale': return <ScaleDialog {...(d.data as { pic: ImageItem, px?: number })} />
     case 'scalebar': return <ScaleBarDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'equation': return <EquationDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'plot': return typeof d.data === 'string' ? <PlotDialog item={null} data={d.data} /> : <PlotDialog item={(d.data as GroupItem | undefined) ?? null} />
     case 'panels': return <PanelsDialog />
     case 'builder': return <BuilderDialog start={(d.data as GroupItem | undefined) ?? null} />
     case 'tilt': return <TiltDialog item={d.data as GroupItem} />

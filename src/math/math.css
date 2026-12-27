@@ -1,0 +1,58 @@
+/* The equation editor (kTeX's math.css, in the colours of kPaint). */
+.mathedit { position: relative; cursor: text; outline: none; width: 100%; height: 100%; box-sizing: border-box; }
+.mathedit-svg { position: absolute; inset: 0; pointer-events: none; }
+.mathedit-input {
+  position: absolute; width: 1px; height: 1px; padding: 0; border: 0;
+  opacity: 0; resize: none; overflow: hidden; pointer-events: none;
+}
+.mathedit-completer {
+  position: absolute; z-index: 5; width: 240px; box-sizing: border-box;
+  margin: 0; padding: 3px; list-style: none; overflow-y: auto;
+  background: #fff; color: #16181d; border: 1px solid #c8d0db; border-radius: 6px;
+  font-size: 13px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.mathedit-completer li {
+  padding: 3px 8px; border-radius: 4px; height: 20px; line-height: 20px;
+  font: 15px Georgia, "Times New Roman", serif; white-space: pre; cursor: default;
+}
+.mathedit-completer li.sel { background: var(--kp-accent); color: #fff; }
+.mathedit-glyph { display: inline-block; min-width: 3ch; margin-right: 2ch; }
+
+/* ------------------------------------------------ the source field */
+  position: absolute; inset: 0; box-sizing: border-box; margin: 0;
+  padding: 4px; font: inherit; line-height: 1.35; letter-spacing: normal;
+  white-space: pre-wrap; overflow-wrap: break-word; overflow: auto;
+}
+  color: transparent; caret-color: #000; background: transparent; resize: none;
+  border: 1px solid #a0a0a0; outline: none;
+}
+
+.kdlg.eqed { width: min(880px, 96vw); height: min(640px, 94vh); display: flex; flex-direction: column; }
+.eqed-ribbon { border-bottom: 1px solid var(--hairline); padding: 4px 10px 8px; }
+.eqed-tabs { display: flex; gap: 2px; }
+.eqed .eqed-tab { padding: 6px 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--text-muted); font-weight: 600; }
+.eqed .eqed-tab.sel { color: var(--text); border-bottom-color: var(--kp-accent-hi); }
+.eqed-page { padding-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+.eqed-strip { display: flex; flex-wrap: wrap; gap: 2px; }
+.eqed .eqed-cat { min-width: 68px; height: 54px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 1px solid transparent; border-radius: 6px; padding: 3px 4px; background: none; color: var(--text); font-size: 11px; }
+.eqed .eqed-cat:hover { background: var(--kp-hover); }
+.eqed .eqed-cat.sel { background: var(--kp-pick); }
+.eqed .eqed-symtab { height: 28px; min-width: 0; flex-direction: row; padding: 3px 8px; white-space: pre; }
+.eqed-icon { display: inline-flex; line-height: 0; }
+:root[data-theme='dark'] .eqed-cat .eqed-icon { filter: invert(.85); }
+.eqed-stack-tpl { height: 104px; overflow: auto hidden; }
+.eqed-stack-sym { height: 130px; overflow: auto; }
+.eqed-flow { display: flex; align-items: center; gap: 6px; padding: 2px; height: 100%; box-sizing: border-box; }
+.eqed .eqed-tpl, .eqed .eqed-sym { flex: none; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 0; min-width: 0; }
+.eqed .eqed-tpl:hover, .eqed .eqed-sym:hover { background: #fbf3dc; border-color: var(--kp-accent-hi); }
+.eqed-symgrid { display: grid; grid-template-columns: repeat(auto-fill, 38px); gap: 3px; }
+.eqed .eqed-sym { width: 38px; height: 34px; }
+.eqed-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.eqed-canvas { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding-bottom: 6px; }
+.eqed-scroll { flex: 1; min-height: 0; overflow: auto; display: flex; }
+.eqed-scroll > .mathedit { flex: 1 0 auto; width: auto; height: auto; }
+.eqed-hint { color: #757c86; font-size: 11px; text-align: center; padding: 0 10px; }
+.eqed-latex { height: 70px; font: 13px var(--mono); padding: 6px 8px; resize: none; background: var(--base); color: var(--text); border: 1px solid var(--border); border-radius: 6px; user-select: text; }
+.eqed-size { display: inline-flex; align-items: center; gap: 6px; }
+.eqed-slothint { color: var(--kp-accent-text); font-size: 12px; }
+.eqed .dlg-buttons button.sel { background: var(--kp-pick); }

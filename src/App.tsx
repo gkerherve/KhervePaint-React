@@ -4,13 +4,14 @@
 // The window: title bar, ribbon, the page between its two panels, status
 // bar. The keyboard and the clipboard are listened to here.
 import { useEffect } from 'react'
+import { isTable } from './core/figure/plot.ts'
 import { isLine } from './core/paint/paintModel.ts'
 import { isCrystal } from './core/three/models.ts'
 import { runAction } from './app/actions.tsx'
 import { copy, cut, nudge, remove, scene } from './app/doc.ts'
 import { putPicture } from './app/insert.ts'
 import { commandForKey, editorOwns } from './app/shortcuts.ts'
-import { getState, useStore } from './app/store.ts'
+import { getState, setState, useStore } from './app/store.ts'
 import { Canvas } from './canvas/Canvas.tsx'
 import { AppDialogs } from './ui/AppDialogs.tsx'
 import { DialogHost } from './ui/Dialogs.tsx'
@@ -56,9 +57,11 @@ function onCopy(e: ClipboardEvent): void {
 function onPaste(e: ClipboardEvent): void {
   if (inField(e.target) || busy()) return
   e.preventDefault()
+  const text = e.clipboardData?.getData('text/plain') ?? ''
+  // Spreadsheets add a picture of the cells.
+  if (isTable(text)) { setState({ dialog: { kind: 'plot', data: text } }); return }
   const file = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'))
   if (file) { void putPicture('Pasted picture', file); return }
-  const text = e.clipboardData?.getData('text/plain') ?? ''
   if (/^\s*(<\?xml|<svg)/.test(text)) { void putPicture('pasted.svg', new TextEncoder().encode(text)); return }
   void runAction('paste')
 }

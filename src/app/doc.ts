@@ -13,6 +13,8 @@ import {
 } from '../core/paint/paintOps.ts'
 import { dictToScene, sceneToDict } from '../core/paint/paintSvg.ts'
 import { letGo } from '../core/paint/links.ts'
+import type { EquationTag } from '../core/figure/equation.ts'
+import type { Plot } from '../core/figure/plot.ts'
 import { syncFigures } from '../core/figure/sync.ts'
 import { isHidden, isLocked, sortLayers } from '../core/paint/paintTags.ts'
 import type { ScaleBar } from '../core/figure/measure.ts'
@@ -49,7 +51,8 @@ function flattenStack(): void {
   for (const it of s.items) it.z = 0
 }
 // Attached arrows, scale bars, letters… go to where their objects are.
-export function followLinks(): void { for (const it of syncFigures(scene())) touch(it) }
+// `live`: while the pointer drags, pulled bars and graphs wait for its end.
+export function followLinks(live = false): void { for (const it of syncFigures(scene(), live)) touch(it) }
 // What can be picked and changed on the page.
 export const liveItems = (s = scene()): Item[] => vectorItems(s).filter(it => !isHidden(s, it) && !isLocked(s, it))
 
@@ -373,6 +376,8 @@ function scaleWhole(it: Item, k: number): void {
     if (it.matrix) it.matrix = [it.matrix[0], it.matrix[1], it.matrix[2], it.matrix[3], it.matrix[4] * k, it.matrix[5] * k]
     for (const key of ['model_box']) if (typeof it[key as keyof GroupItem] === 'number') (it as unknown as Record<string, number>)[key] *= k
     if (it.solid) it.solid = { ...(it.solid as object), box: Number((it.solid as { box: number }).box) * k }
+    if (it.equation) { const e = it.equation as EquationTag; it.equation = { ...e, size: e.size * k } }
+    if (it.plot) { const p = it.plot as Plot; it.plot = { ...p, w: p.w * k, h: p.h * k, size: p.size * k, line: p.line * k } }
     if (it.scalebar) { const b = it.scalebar as ScaleBar; it.scalebar = { ...b, per: b.per / k, size: b.size * k, thick: b.thick * k, ...(b.m ? { m: b.m.map(v => v * k) } : {}) } }
     if (it.reaction) it.reaction = { ...(it.reaction as object), unit: Number((it.reaction as { unit?: number }).unit ?? 40) * k }
   }

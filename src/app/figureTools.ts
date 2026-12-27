@@ -2,15 +2,18 @@
 // Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
 //
 // Putting a figure together: the scale of a picture, scale bars, measured
-// areas, panel letters.
+// areas, panel letters, equations, graphs.
 import { barLength, barSpecs, canMeasure, imageId, panelText, pictures, readingOrder, restamp, stamp, unitOf, type ScaleBar } from '../core/figure/measure.ts'
+import { equationSpecs, type EquationTag } from '../core/figure/equation.ts'
+import { newPlot, plotSpecs, type Column, type Plot } from '../core/figure/plot.ts'
+import { loadGlyphs } from '../math/outlines.ts'
 import { refill } from '../core/figure/sync.ts'
-import { boundingRect, centerOrigin, makeText, sceneBoundingRect, textBounds, vectorItems, type GroupItem, type ImageItem, type Item, type Pt, type TextItem } from '../core/paint/paintModel.ts'
+import { boundingRect, centerOrigin, itemToParent, makeText, mapPt, sceneBoundingRect, textBounds, vectorItems, type GroupItem, type ImageItem, type Item, type PathItem, type Pt, type TextItem } from '../core/paint/paintModel.ts'
 import { removeItems } from '../core/paint/paintOps.ts'
 import { groupFrom } from '../core/three/solids.ts'
 import type { SymbolSpec } from '../core/paint/paintSymbols.ts'
 import { capture, scene, selection, selectNew, touch } from './doc.ts'
-import { centre } from './insert.ts'
+import { centre, centreOfView } from './insert.ts'
 import { getState, setState, toast } from './store.ts'
 
 const pt = (n: number) => n * scene().dpi / 72
@@ -110,4 +113,44 @@ export function letterPanels(o: PanelStyle): boolean {
   selectNew(made)
   capture()
   return true
+}
+
+// ── equations and graphs ──
+const rgb = (c: string) => (/^#[0-9a-f]{8}$/i.test(c) ? '#' + c.slice(3) : c)
+export async function placeEquation(tex: string, size: number, replace: GroupItem | null, at?: Pt): Promise<GroupItem | null> {
+  await loadGlyphs()
+  const first = replace?.children.find((c): c is PathItem => c.type === 'path')
+  const ink = typeof first?.brush === 'string' ? first.brush : replace ? (replace.equation as EquationTag).color : getState().style.pen.color
+  const tag: EquationTag = { tex, size, color: rgb(ink) }
+  return placeTagged('equation', tag, equationSpecs(tag), replace, at)
+}
+export function placePlot(p: Plot, replace: GroupItem | null, at?: Pt): GroupItem | null {
+  return placeTagged('plot', p, plotSpecs(p), replace, at)
+}
+function placeTagged(key: 'equation' | 'plot', tag: object, specs: Record<string, unknown>[], replace: GroupItem | null, at?: Pt): GroupItem | null {
+  if (!specs.length) return null
+  if (replace) {
+    // It grows to the right, like a line of text.
+    const was = boundingRect(replace)
+    const left = mapPt(itemToParent(replace), { x: was.x, y: was.y + was.h / 2 })
+    replace[key] = tag
+    refill(replace, specs)
+    const r = boundingRect(replace)
+    const now = mapPt(itemToParent(replace), { x: r.x, y: r.y + r.h / 2 })
+    replace.pos = { x: replace.pos.x + left.x - now.x, y: replace.pos.y + left.y - now.y }
+    touch(replace); selectNew([replace]); capture()
+    return replace
+  }
+  const g = groupFrom(specs as unknown as SymbolSpec[], 0, { x: 0, y: 0 })
+  g[key] = tag
+  centre(g, at ?? centreOfView())
+  scene().items.push(g)
+  selectNew([g])
+  capture()
+  return g
+}
+export function firstPlot(cols: Column[]): Plot {
+  const s = scene()
+  const w = Math.min(s.width * 0.62, pt(230))
+  return newPlot(cols, { w, h: Math.min(w * 0.72, s.height * 0.7), size: pt(8), line: pt(0.8), family: getState().style.family })
 }

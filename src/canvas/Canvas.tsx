@@ -23,7 +23,8 @@ import { canDraw } from '../app/layers.ts'
 import { areaStyle } from '../app/figureTools.ts'
 import { areaLabel, pictureAt, stamp } from '../core/figure/measure.ts'
 import { FIT_EVENT } from '../app/file.ts'
-import { build, canTurn, fromKey, put, putPicture, setViewCentre, turn } from '../app/insert.ts'
+import { dropFile } from '../app/incoming.ts'
+import { build, canTurn, fromKey, put, setViewCentre, turn } from '../app/insert.ts'
 import { boundsOf, capture, followLinks, inkRect, liveItems, recenter, redraw, select, selectNew, setFill, setPen, touch, versionOf } from '../app/doc.ts'
 import { getState, setSettings, setState, toast, useStore, type Placing } from '../app/store.ts'
 import { Popup } from '../ui/Menu.tsx'
@@ -435,7 +436,7 @@ export function Canvas() {
       } else if (scene.snap) { const q = snap(scene, { x: g.box.x + dx, y: g.box.y + dy }); dx = q.x - g.box.x; dy = q.y - g.box.y }
       setGuides(lines)
       for (const [it, o] of g.orig) it.pos = { x: o.x + dx, y: o.y + dy }
-      followLinks()
+      followLinks(true)
       redraw()
       return
     }
@@ -473,7 +474,7 @@ export function Canvas() {
         delete line[g.end]
       } else if (g.d.role !== 'mid') letGo(g.d.items)
       const text = drag(g.d, p, raw, e.shiftKey, scene.snap)
-      followLinks()
+      followLinks(true)
       const r = g.d.items.length === 1 && !isLine(g.d.items[0]) ? inkRect(g.d.items[0]) : null
       setNote({ p: raw, text: text || (isLine(g.d.items[0]) ? sizeText(scene, Math.hypot(g.d.items[0].x2 - g.d.items[0].x1, g.d.items[0].y2 - g.d.items[0].y1)) : r ? `${sizeText(scene, r.w)} × ${sizeText(scene, r.h)}` : '') })
       setGuides(lines)
@@ -623,7 +624,7 @@ export function Canvas() {
     const at = toScene(e)
     const key = e.dataTransfer.getData('application/x-kpaint')
     if (key) { const p = key.startsWith('{') ? JSON.parse(key) as Placing : fromKey(key); if (p) put(p, at); return }
-    for (const f of [...e.dataTransfer.files]) void putPicture(f.name, f, at)
+    for (const f of [...e.dataTransfer.files]) void dropFile(f, at)
   }
 
   const items = vectorItems(scene).filter(it => !isHidden(scene, it))

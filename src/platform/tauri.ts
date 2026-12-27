@@ -12,6 +12,7 @@ async function invoke<T>(cmd: string, args?: Record<string, unknown> | Uint8Arra
 
 export interface Filter { name: string, extensions: string[] }
 export const DRAWINGS: Filter[] = [{ name: 'Drawing', extensions: ['svg', 'kpaint'] }]
+export const TABLES: Filter[] = [{ name: 'Data', extensions: ['csv', 'tsv', 'txt', 'dat', 'xy', 'asc'] }]
 export const PICTURES: Filter[] = [{ name: 'Picture', extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg'] }]
 
 export interface PickedFile { path: string | null, name: string, bytes: Uint8Array }

@@ -105,3 +105,18 @@
 .upd ul { max-height: 260px; margin: 0; padding: 8px 10px 8px 26px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--base); }
 .upd li { margin: 3px 0; }
 .sb-update { color: var(--kp-accent-hi); font-weight: 600; }
+/* ── a graph ── */
+.kdlg.wide:has(.plot-dlg) { width: min(960px, 96vw); }
+.plot-dlg { display: flex; gap: 16px; height: min(460px, 66vh); }
+.plot-side { flex: none; width: 400px; display: flex; flex-direction: column; gap: 6px; overflow: hidden auto; padding: 2px; }
+.plot-side h4 { margin: 6px 0 0; }
+.plot-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--hairline); margin-bottom: 4px; }
+.kdlg .plot-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 5px 12px; min-width: 0; color: var(--text-muted); }
+.kdlg .plot-tabs button.on { color: var(--text); font-weight: 600; border-bottom-color: var(--kp-accent-hi); }
+.plot-data { flex: 1; min-height: 120px; resize: none; font: 12px/1.5 var(--mono); tab-size: 12; background: var(--base); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; user-select: text; }
+.plot-curve { padding: 4px 0 8px; border-bottom: 1px solid var(--hairline); }
+.plot-curve.off { opacity: .6; }
+.plot-curve > div { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding-left: 22px; }
+.plot-checks { display: flex; gap: 14px; padding-left: 84px; }
+.kdlg-shot.plot { position: relative; flex: 1; min-width: 0; height: auto; background: #fff; }
+.kdlg-shot.plot img { position: absolute; inset: 2%; width: 96%; height: 96%; max-width: none; max-height: none; object-fit: contain; }

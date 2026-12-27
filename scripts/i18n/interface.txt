@@ -928,3 +928,175 @@ White|Blanc|Blanco|白色
 Width of the picture|Largeur de l’image|Ancho de la imagen|图片宽度
 Yellow|Jaune|Amarillo|黄色
 {0} panels, lettered row by row from the top left. The letters move with their panels.|{0} panneaux, lettrés rangée par rangée depuis le coin supérieur gauche. Les lettres suivent leurs panneaux.|{0} paneles, con letras fila por fila desde arriba a la izquierda. Las letras se mueven con sus paneles.|{0} 个分图，从左上角起逐行编号。字母随分图移动。
+2×2 determinant|Déterminant 2×2|Determinante 2×2|2×2 行列式
+2×2 matrix (brackets)|Matrice 2×2 (crochets)|Matriz 2×2 (corchetes)|2×2 矩阵（方括号）
+2×2 matrix (parentheses)|Matrice 2×2 (parenthèses)|Matriz 2×2 (paréntesis)|2×2 矩阵（圆括号）
+Absolute value|Valeur absolue|Valor absoluto|绝对值
+Accents|Accents|Acentos|重音符号
+Accents (over a letter)|Accents (sur une lettre)|Acentos (sobre una letra)|重音符号（字母上方）
+Aligned equations|Équations alignées|Ecuaciones alineadas|对齐的公式
+Angle brackets|Chevrons|Corchetes angulares|尖括号
+Approximately|Environ|Aproximadamente|约
+Approximately equal|Approximativement égal|Aproximadamente igual|约等于
+Axes|Axes|Ejes|坐标轴
+Bar|Barre|Barra|条形
+Bars|Barres|Barras|条形
+Binomial coefficient|Coefficient binomial|Coeficiente binomial|二项式系数
+Bracket|Crochet|Corchete|括号
+Brackets|Crochets|Corchetes|括号
+Calculus|Analyse|Cálculo|微积分
+Capitals|Majuscules|Mayúsculas|大写字母
+Cases (piecewise)|Cas (fonction par morceaux)|Casos (definida a trozos)|分段函数（cases）
+Ceiling|Partie entière supérieure|Techo|天花板
+Centre dot|Point médian|Punto centrado|中点
+Column {0}|Colonne {0}|Columna {0}|第 {0} 列
+Congruent|Congru|Congruente|全等
+Contour integral|Intégrale de contour|Integral de contorno|围道积分
+Cosine|Cosinus|Coseno|余弦
+Cross product|Produit vectoriel|Producto vectorial|叉积
+Curly braces|Accolades|Llaves|花括号
+Data|Données|Datos|数据
+Definite integral|Intégrale définie|Integral definida|定积分
+Degree|Degré|Grado|度
+Derivative|Dérivée|Derivada|导数
+Derivatives|Dérivées|Derivadas|导数
+Display environments|Environnements centrés|Entornos destacados|行间公式环境
+Display fraction|Fraction en mode display|Fracción destacada|行间分式
+Divide|Diviser|Dividir|除
+Dot product|Produit scalaire|Producto escalar|点积
+Double integral|Intégrale double|Integral doble|二重积分
+Edit Equation|Modifier l'équation|Editar ecuación|编辑公式
+Element of|Appartient à|Pertenece a|属于
+Empty set|Ensemble vide|Conjunto vacío|空集
+Equals|Égal|Igual|等于
+Exponential|Exponentielle|Exponencial|指数
+Exponential function|Fonction exponentielle|Función exponencial|指数函数
+Floor|Partie entière inférieure|Suelo|地板
+For all|Pour tout|Para todo|任意
+Fraction|Fraction|Fracción|分式
+Frame|Cadre|Marco|边框
+Function|Fonction|Función|函数
+Functions|Fonctions|Funciones|函数
+Gradient|Dégradé|Degradado|渐变
+Graph|Graphe|Gráfica|图
+Greater or equal|Supérieur ou égal|Mayor o igual|大于或等于
+Greater than or equal|Supérieur ou égal à|Mayor o igual que|大于或等于
+Greek|Grec|Griego|希腊字母
+Greek (lowercase)|Grec (minuscules)|Griego (minúsculas)|希腊字母（小写）
+Greek (uppercase)|Grec (majuscules)|Griego (mayúsculas)|希腊字母（大写）
+Greek inline|Grec dans le texte|Griego en línea|行内希腊字母
+Grid lines|Quadrillage|Líneas de cuadrícula|网格线
+Hat|Chapeau|Circunflejo|尖帽
+Identical to|Identique à|Idéntico a|恒等于
+If and only if|Si et seulement si|Si y solo si|当且仅当
+Implies|Implique|Implica|推出
+Indefinite integral|Intégrale indéfinie|Integral indefinida|不定积分
+Integral over ℝ|Intégrale sur ℝ|Integral sobre ℝ|ℝ 上的积分
+Integrals|Intégrales|Integrales|积分
+Intersection|Intersection|Intersección|交集
+Inverse|Inverse|Inversa|逆
+Inverse tangent|Arc tangente|Arcotangente|反正切
+Key|Clé|Clave|键
+LaTeX|LaTeX|LaTeX|LaTeX
+Laplacian|Laplacien|Laplaciano|拉普拉斯算子
+Large op|Grand opérateur|Operador grande|大型运算符
+Less or equal|Inférieur ou égal|Menor o igual|小于或等于
+Less than or equal|Inférieur ou égal à|Menor o igual que|小于或等于
+Limit|Limite|Límite|极限
+Limit inferior|Limite inférieure|Límite inferior|下极限
+Limit superior|Limite supérieure|Límite superior|上极限
+Logarithm with base|Logarithme de base|Logaritmo con base|带底数的对数
+Minus-plus|Moins-plus|Menos-más|减加号
+Misc|Divers|Varios|其他
+Much greater than|Très supérieur à|Mucho mayor que|远大于
+Much less than|Très inférieur à|Mucho menor que|远小于
+Multi-line|Multiligne|Varias líneas|多行
+Natural logarithm|Logarithme népérien|Logaritmo natural|自然对数
+Norm|Norme|Norma|范数
+Not an element of|N'appartient pas à|No pertenece a|不属于
+Not equal|Différent de|Distinto|不等于
+Numbers|Nombres|Números|数字
+Operators|Opérateurs|Operadores|运算符
+Parallel|Parallèle|Paralelo|并联
+Parentheses|Parenthèses|Paréntesis|圆括号
+Partial derivative|Dérivée partielle|Derivada parcial|偏导数
+Perpendicular|Perpendiculaire|Perpendicular|垂直于
+Plus-minus|Plus-moins|Más-menos|正负号
+Power of ten|Puissance de dix|Potencia de diez|10 的幂
+Product|Produit|Producto|产品
+Proportional to|Proportionnel à|Proporcional a|正比于
+Relation|Relation|Relación|关系
+Relations|Relations|Relaciones|关系
+Ring|Anneau|Anillo|圆环
+Script|Script|Caligráfica|花体
+Second derivative|Dérivée seconde|Segunda derivada|二阶导数
+Second partial derivative|Dérivée partielle seconde|Segunda derivada parcial|二阶偏导数
+Similar to|Semblable à|Similar a|相似于
+Sine|Sinusoïdale|Sinusoidal|正弦波
+Single equation|Équation unique|Ecuación única|单个公式
+Small fraction|Petite fraction|Fracción pequeña|小号分式
+Square|Carré|Cuadrado|方形
+Square brackets|Crochets|Corchetes|方括号
+Square root|Racine carrée|Raíz cuadrada|平方根
+Structures|Structures|Estructuras|结构
+Subscript|Indice|Subíndice|下标
+Subscript and superscript|Indice et exposant|Subíndice y superíndice|下标和上标
+Subset|Sous-ensemble|Subconjunto|子集
+Subset or equal|Sous-ensemble ou égal|Subconjunto o igual|子集或等于
+Sum from i = 1 to n|Somme de i = 1 à n|Suma de i = 1 a n|从 i = 1 到 n 求和
+Summation|Sommation|Sumatorio|求和
+Sums, products, limits|Sommes, produits, limites|Sumas, productos, límites|求和、求积、极限
+Superscript|Exposant|Superíndice|上标
+Tangent|Tangente|Tangente|正切
+Tends to|Tend vers|Tiende a|趋于
+There exists|Il existe|Existe|存在
+Times|Horaires|Horarios|时间
+Title|Titre|Título|标题
+Triple integral|Intégrale triple|Integral triple|三重积分
+Type an equation here|Tapez une équation ici|Escribe una ecuación aquí|在此处键入公式
+Union|Union|Unión|并集
+Vector arrow|Flèche de vecteur|Flecha de vector|向量箭头
+All around|Tout autour|Todo alrededor|四周
+Bottom left|En bas à gauche|Abajo a la izquierda|左下
+Bottom right|En bas à droite|Abajo a la derecha|右下
+Curves|Courbes|Curvas|曲线
+Edit Graph|Modifier le graphique|Editar el gráfico|编辑图表
+Empty places are left: Tab goes to the next one|Il reste des cases vides : Tab passe à la suivante|Quedan huecos vacíos: Tab pasa al siguiente|还有空位：按 Tab 跳到下一个
+Error bars|Barres d’erreur|Barras de error|误差棒
+Fractions & roots|Fractions et racines|Fracciones y raíces|分数与根号
+From, to|De, à|De, a|从、到
+Graph from data|Graphique à partir de données|Gráfico a partir de datos|由数据生成图表
+High to low|Du plus grand au plus petit|De mayor a menor|由高到低
+Highest|Maximum|Máximo|最大值
+Horizontal|Horizontal|Horizontal|水平
+Horizontal axis|Axe horizontal|Eje horizontal|横轴
+Inwards|Vers l’intérieur|Hacia dentro|朝内
+Left and below|À gauche et en bas|Izquierda y abajo|左侧和下方
+Line and points|Ligne et points|Línea y puntos|线和点
+Line width, points|Épaisseur des lignes, en points|Grosor de las líneas, en puntos|线宽（磅）
+Logic & sets|Logique et ensembles|Lógica y conjuntos|逻辑与集合
+Lowest|Minimum|Mínimo|最小值
+Misc & punctuation|Divers et ponctuation|Varios y puntuación|其他与标点
+No columns of numbers were found in {0}.|Aucune colonne de nombres trouvée dans {0}.|No se han encontrado columnas de números en {0}.|在 {0} 中未找到数字列。
+No error bars|Sans barres d’erreur|Sin barras de error|无误差棒
+Not known here, shown as typed: {0}|Inconnu ici, affiché tel quel : {0}|Desconocido aquí, se muestra tal cual: {0}|无法识别，按原样显示：{0}
+Open a file|Ouvrir un fichier|Abrir un archivo|打开文件
+Outwards|Vers l’extérieur|Hacia fuera|朝外
+Paste columns from a spreadsheet, or open a CSV or text file. Names go in the first row; a column called error or SD makes error bars.|Collez des colonnes d’un tableur, ou ouvrez un fichier CSV ou texte. Les noms vont sur la première ligne ; une colonne nommée error ou SD donne des barres d’erreur.|Pegue columnas de una hoja de cálculo, o abra un archivo CSV o de texto. Los nombres van en la primera fila; una columna llamada error o SD crea barras de error.|从电子表格粘贴数据列，或打开 CSV、文本文件。第一行为名称；名为 error 或 SD 的列生成误差棒。
+Paste columns or open a CSV file; double-click the graph to change it|Collez des colonnes ou ouvrez un fichier CSV ; double-cliquez sur le graphique pour le modifier|Pegue columnas o abra un archivo CSV; haga doble clic en el gráfico para cambiarlo|粘贴数据列或打开 CSV 文件；双击图表可修改
+Paste the data first.|Collez d’abord les données.|Pegue antes los datos.|请先粘贴数据。
+Points|Points|Puntos|点
+Powers of ten|Puissances de dix|Potencias de diez|10 的幂
+Relations & operators|Relations et opérateurs|Relaciones y operadores|关系与运算符
+Sets & logic|Ensembles et logique|Conjuntos y lógica|集合与逻辑
+Size of the letters, points|Taille des lettres, en points|Tamaño de las letras, en puntos|字号（磅）
+Subscripts & superscripts|Indices et exposants|Subíndices y superíndices|下标与上标
+The graph|Le graphique|El gráfico|图表
+The graph shows here.|Le graphique s’affiche ici.|El gráfico se muestra aquí.|图表显示在此处。
+Top left|En haut à gauche|Arriba a la izquierda|左上
+Top right|En haut à droite|Arriba a la derecha|右上
+Type a formula; double-click it to change it|Tapez une formule ; double-cliquez dessus pour la modifier|Escriba una fórmula; haga doble clic en ella para cambiarla|输入公式；双击可修改
+Type to build the equation · / fraction · ^ superscript · _ subscript · \ commands (e.g. \alpha) · Tab next slot · Ctrl + / − zoom|Tapez l’équation · / fraction · ^ exposant · _ indice · \ commandes (ex. \alpha) · Tab case suivante · Ctrl + / − zoom|Escriba la ecuación · / fracción · ^ superíndice · _ subíndice · \ comandos (p. ej. \alpha) · Tab siguiente hueco · Ctrl + / − zoom|直接输入公式 · / 分数 · ^ 上标 · _ 下标 · \ 命令（如 \alpha）· Tab 下一空位 · Ctrl + / − 缩放
+Vectors & matrices|Vecteurs et matrices|Vectores y matrices|向量与矩阵
+Vertical axis|Axe vertical|Eje vertical|纵轴
+{0} columns, {1} rows|{0} colonnes, {1} lignes|{0} columnas, {1} filas|{0} 列，{1} 行

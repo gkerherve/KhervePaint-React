@@ -13,6 +13,8 @@ import { getState, setState } from './store.ts'
 export function editItem(it: Item): void {
   setState({ sel: [it] })
   if (it.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } })
+  else if (it.type === 'group' && it.equation) setState({ dialog: { kind: 'equation', data: it } })
+  else if (it.type === 'group' && it.plot) setState({ dialog: { kind: 'plot', data: it } })
   else if (it.type === 'group' && it.scalebar) setState({ dialog: { kind: 'scalebar', data: it } })
   else if (canTurn(it)) setState({ mode: 'orbit' })
   else if (it.type === 'text' || canLabel(it)) {
@@ -47,6 +49,8 @@ export function contextEntries(under: Item | null): MenuEntry[] {
   }
   if (one?.type === 'group' && one.reaction) out.push(cmd('Edit Reaction…', 'edit_reaction', 'reaction'))
   if (one?.type === 'image') out.push(cmd('Crop', 'crop', 'crop'), cmd('Remove Background', 'remove_bg', 'remove_bg'), cmd('Set the Scale…', 'set_scale', 'set_scale'), cmd('Add a Scale Bar…', 'scalebar', 'scalebar'))
+  if (one?.type === 'group' && one.equation) out.push(cmd('Edit Equation…', 'equation', 'equation'))
+  if (one?.type === 'group' && one.plot) out.push(cmd('Edit Graph…', 'plot', 'plot'))
   if (one?.type === 'group' && one.scalebar) out.push(cmd('Edit Scale Bar…', 'scalebar', 'scalebar'))
   if (one && canMeasure(one)) out.push(cmd(one.measure ? 'Hide Its Area' : 'Show Its Area', 'measure_area', 'area'))
   if (one?.type === 'path' || one?.type === 'polygon') out.push(cmd('Edit Points', 'points', 'points'))

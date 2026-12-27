@@ -21,6 +21,8 @@ import { measureArea, startScale } from './figureTools.ts'
 import { saveObject } from './objects.ts'
 import { getState, setSettings, setState, toast } from './store.ts'
 
+// The dialog of an object that keeps what it was made from: the picked one, or a new one.
+const tagged = (kind: 'equation' | 'plot' | 'scalebar') => () => { const it = one(); setState({ dialog: { kind, data: it?.type === 'group' && it[kind] ? it : null } }) }
 const dialog = (kind: string, data?: unknown) => () => setState({ dialog: { kind, data } })
 const flip = (key: 'objectsPanel' | 'propsPanel' | 'rulers' | 'guides' | 'attach') => () => setSettings({ [key]: !getState().settings[key] })
 const one = () => { const { sel } = getState(); return sel.length === 1 ? sel[0] : null }
@@ -48,7 +50,8 @@ const DO: Record<string, () => unknown> = {
   edit_reaction: () => { const it = one(); if (it?.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } }) },
   save_object: saveObject, page_size: dialog('page'), fit_page: doc.fitPage,
   grid: () => doc.setPage({ showGrid: !doc.scene().showGrid }), snap: () => doc.setPage({ snap: !doc.scene().snap }), infinite: () => doc.setPage({ infinite: !doc.scene().infinite }),
-  set_scale: startScale, scalebar: () => { const it = one(); setState({ dialog: { kind: 'scalebar', data: it?.type === 'group' && it.scalebar ? it : null } }) }, panels: dialog('panels'), measure_area: () => measureArea(),
+  equation: tagged('equation'), plot: tagged('plot'),
+  set_scale: startScale, scalebar: tagged('scalebar'), panels: dialog('panels'), measure_area: () => measureArea(),
   connect, detach, attach: flip('attach'), lock: lockPicked, hide: hidePicked, free_all: freeAll, new_layer: () => { addLayer(); setSettings({ propsPanel: true }); setState({ sideTab: 'items' }) },
   guides: flip('guides'), rulers: flip('rulers'), objects_panel: flip('objectsPanel'), props_panel: flip('propsPanel'),
   show_props: () => { setSettings({ propsPanel: true }); setState({ sideTab: 'properties' }) },

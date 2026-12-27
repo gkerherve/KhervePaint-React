@@ -11,6 +11,7 @@ import {
 import { follow } from '../paint/links.ts'
 import { groupFrom } from '../three/solids.ts'
 import type { SymbolSpec } from '../paint/paintSymbols.ts'
+import { plotSpecs, type Plot } from './plot.ts'
 import { areaLabel, barLength, barSpecs, barWidth, pictures, type ScaleBar } from './measure.ts'
 
 // A group drawn again from specs, its middle staying where it is.
@@ -28,7 +29,26 @@ export function moveMiddle(g: Item, at: { x: number; y: number }): void {
 }
 export const middle = (it: Item) => { const r = boundingRect(it); return mapPt(itemToParent(it), { x: r.x + r.w / 2, y: r.y + r.h / 2 }) }
 
-function syncBars(s: Scene, changed: Item[]): void {
+// A graph pulled wider or taller is drawn again in its new size, its
+// letters staying as they are.
+function syncPlots(s: Scene, changed: Item[]): void {
+  for (const g of s.items) {
+    if (g.type !== 'group' || !g.plot || !g.matrix) continue
+    const x = g.matrix
+    const [sx, sy] = [Math.hypot(x[0], x[1]), Math.hypot(x[2], x[3])]
+    if (Math.abs(sx - 1) < 1e-6 && Math.abs(sy - 1) < 1e-6) continue
+    const p = g.plot as Plot
+    const r = boundingRect(g)
+    const at = middle(g)
+    const [least, tall] = [p.size * 4, p.size * 3]
+    g.plot = { ...p, w: Math.max(least, p.w + (sx - 1) * r.w), h: Math.max(tall, p.h + (sy - 1) * r.h) }
+    delete g.matrix
+    refill(g, plotSpecs(g.plot as Plot))
+    moveMiddle(g, at)
+    changed.push(g)
+  }
+}
+function syncBars(s: Scene, changed: Item[], live: boolean): void {
   const bars = s.items.filter((it): it is GroupItem => it.type === 'group' && !!it.scalebar)
   if (!bars.length) return
   const pics = pictures(s)
@@ -51,7 +71,7 @@ function syncBars(s: Scene, changed: Item[]): void {
     }
     // Pulled longer or shorter: the next round length that fits.
     const x = g.matrix
-    if (x && (Math.abs(x[0] - 1) > 1e-6 || Math.abs(x[3] - 1) > 1e-6)) {
+    if (!live && x && (Math.abs(x[0] - 1) > 1e-6 || Math.abs(x[3] - 1) > 1e-6)) {
       if (Math.abs(x[0] - 1) > 1e-6) Object.assign(next, barLength(barWidth(b) * Math.abs(x[0]) * 1.02, next))
       const at = middle(g)
       delete g.matrix
@@ -89,9 +109,10 @@ function syncPanels(s: Scene, changed: Item[]): void {
   }
 }
 
-export function syncFigures(s: Scene): Item[] {
+export function syncFigures(s: Scene, live = false): Item[] {
   const changed: Item[] = follow(s)
-  syncBars(s, changed)
+  if (!live) syncPlots(s, changed)
+  syncBars(s, changed, live)
   syncAreas(s, changed)
   syncPanels(s, changed)
   return changed
