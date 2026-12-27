@@ -12,6 +12,8 @@ import {
   copyDicts, explodeItems, fitToContent, groupItems, mirrorItem, removeItems, reorder, spawn, ungroupItems,
 } from '../core/paint/paintOps.ts'
 import { dictToScene, sceneToDict } from '../core/paint/paintSvg.ts'
+import { follow, letGo } from '../core/paint/links.ts'
+import { isHidden, isLocked, sortLayers } from '../core/paint/paintTags.ts'
 import { currentBrush, type Style } from '../canvas/editorTools.ts'
 import { getState, setState, toast } from './store.ts'
 
@@ -41,9 +43,13 @@ const flags = () => ({ canUndo: at > 0, canRedo: at < history.length - 1, dirty:
 // on it is on top, whatever the drawing was opened from or put in order.
 function flattenStack(): void {
   const s = scene()
-  s.items = vectorItems(s)
+  s.items = sortLayers(s, vectorItems(s), getState().layer)
   for (const it of s.items) it.z = 0
 }
+// Attached arrows go to where their objects are.
+export function followLinks(): void { for (const it of follow(scene())) touch(it) }
+// What can be picked and changed on the page.
+export const liveItems = (s = scene()): Item[] => vectorItems(s).filter(it => !isHidden(s, it) && !isLocked(s, it))
 
 export function resetHistory(clean = true): void {
   flattenStack()
@@ -57,6 +63,7 @@ export function markSaved(): void { saved = history[at]; setState(flags()) }
 
 export function capture(moved = false): void {
   if (!moved) epoch++
+  followLinks()
   flattenStack()
   const now = snapshot()
   if (now !== history[at]) {
@@ -91,7 +98,7 @@ export function revert(): boolean {
 // ── selection ──
 export function select(sel: Item[]): void { setState({ sel, mode: null }) }
 export function selectNew(items: Item[]): void { setState({ sel: items, mode: null, tool: 'pointer', placing: null }) }
-export const selectAll = () => selectNew(vectorItems(scene()))
+export const selectAll = () => selectNew(liveItems())
 export function boundsOf(items: Item[]): Rect | null {
   let r: Rect | null = null
   for (const it of items) { const b = inkRect(it); r = r ? rectUnion(r, b) : b }
@@ -147,7 +154,9 @@ export function explode(): void {
   let items = selection()
   let groups = items.filter((it): it is GroupItem => it.type === 'group')
   if (!groups.length) {
+    const layer = items[0]?.layer
     const made = explodeItems(scene(), items)
+    if (layer) for (const it of made) it.layer = layer
     if (made.length) { select(made); capture() }
     return
   }
@@ -162,6 +171,7 @@ export function mirror(horizontal: boolean): void {
   const items = selection()
   if (!items.length) return
   const b = boundsOf(items)!
+  letGo(items)
   for (const it of items) {
     const a = inkRect(it)
     mirrorItem(it, horizontal)
@@ -183,6 +193,7 @@ export function arrange(where: string): void {
 }
 export function nudge(dx: number, dy: number): void {
   if (!selection().length) return
+  letGo(selection())
   for (const it of selection()) it.pos = { x: it.pos.x + dx, y: it.pos.y + dy }
   capture(true)
 }
@@ -191,6 +202,7 @@ export function align(how: string): void {
   const items = selection()
   if (!items.length) return
   const s = scene()
+  letGo(items)
   const b = items.length === 1 ? { x: 0, y: 0, w: s.width, h: s.height } : boundsOf(items)!
   for (const it of items) {
     const r = inkRect(it)
@@ -204,6 +216,7 @@ export function align(how: string): void {
 export function distribute(horizontal: boolean): void {
   const items = selection()
   if (items.length < 3) { toast('Pick three objects or more to space them evenly.'); return }
+  letGo(items)
   const list = items.map(it => ({ it, r: inkRect(it) })).sort((a, b) => (horizontal ? a.r.x - b.r.x : a.r.y - b.r.y))
   const b = boundsOf(items)!
   const size = (r: Rect) => (horizontal ? r.w : r.h)
@@ -220,13 +233,15 @@ export function distribute(horizontal: boolean): void {
 // ── geometry typed in the panel ──
 export function moveTo(it: Item, x: number | null, y: number | null): void {
   const r = inkRect(it)
+  letGo([it])
   it.pos = { x: it.pos.x + (x === null ? 0 : x - r.x), y: it.pos.y + (y === null ? 0 : y - r.y) }
   capture(true)
 }
-export function rotateTo(it: Item, deg: number): void { recenter(it); it.rotation = ((deg + 180) % 360 + 360) % 360 - 180; capture() }
+export function rotateTo(it: Item, deg: number): void { letGo([it]); recenter(it); it.rotation = ((deg + 180) % 360 + 360) % 360 - 180; capture() }
 export function resizeTo(it: Item, w: number, h: number): void {
   const r = inkRect(it)
   if (r.w < 1e-6 || r.h < 1e-6 && !isLine(it)) return
+  letGo([it])
   scaleItem(it, w / Math.max(r.w, 1e-6), h / Math.max(r.h, 1e-6), { x: r.x, y: r.y })
   capture()
 }

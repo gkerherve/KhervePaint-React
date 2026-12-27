@@ -28,6 +28,7 @@ import {
   type Rect, type Scene, type TextItem,
 } from './paintModel.ts'
 import { pyG } from './paintFormat.ts'
+import { cleanLayers, isHidden, readTagDict, readTags, tagDict, writeTags } from './paintTags.ts'
 
 export const SVG_NS = 'http://www.w3.org/2000/svg'
 export const XLINK_NS = 'http://www.w3.org/1999/xlink'
@@ -148,6 +149,7 @@ function setCommon(e: El, it: Item): void {
   // matrix alone.
   if (it.rotation && !hasSimpleTransform(it)) set(e, 'kp:turn', g(it.rotation))
   if (it.type !== 'group' && it.symbol) set(e, 'kp:symbol', it.symbol)
+  writeTags(it, (k, v) => set(e, `kp:${k}`, v))
 }
 
 function setStroke(e: El, p: PenDict): void {
@@ -373,6 +375,7 @@ function itemToElement(parent: El, it: Item, ctx: Ctx | null): El | null {
       // as a matrix so resizing and rotation are saved exactly.
       set(e, 'transform', matrixAttr(itemToParent(it)))
       if (it.opacity < 1 - EPS) set(e, 'opacity', g(it.opacity))
+      writeTags(it, (k, v) => set(e, `kp:${k}`, v))
       return e
     }
   }
@@ -440,6 +443,7 @@ export function saveSvg(s: Scene): string {
   set(root, 'kp:grid-show', s.showGrid ? '1' : '0')
   set(root, 'kp:grid-snap', s.snap ? '1' : '0')
   set(root, 'kp:infinite', s.infinite ? '1' : '0')
+  if (s.layers) set(root, 'kp:layers', JSON.stringify(s.layers))
   if (s.raster) {
     const img = el('image', root)
     set(img, 'x', '0'); set(img, 'y', '0')
@@ -449,7 +453,12 @@ export function saveSvg(s: Scene): string {
     set(img, 'xlink:href', `data:image/png;base64,${s.raster}`)
   }
   const ctx: Ctx = { root, defs: null, n: 0 }
-  for (const it of vectorItems(s)) itemToElement(root, it, ctx)
+  for (const it of vectorItems(s)) {
+    const n = root.children.length
+    itemToElement(root, it, ctx)
+    // Other viewers leave out what is hidden here.
+    if (isHidden(s, it)) for (const e of root.children.slice(n)) if (e.tag !== 'defs') set(e, 'display', 'none')
+  }
   return serialise(root)
 }
 
@@ -928,6 +937,7 @@ function parseElement(e: XElement, parentTf: Mat, inherited: Style, ctx: LoadCtx
     if (solid && typeof solid === 'object' && !Array.isArray(solid)) grp.solid = solid
     const rxn = jsonOrNull(kp(e, 'reaction'))
     if (rxn && typeof rxn === 'object' && !Array.isArray(rxn)) grp.reaction = rxn
+    readTags(grp, k => kp(e, k))
     return grp.children.length ? grp : null
   }
   if (tag === 'image' && kp(e, 'role') === 'raster') {
@@ -953,6 +963,7 @@ function parseElement(e: XElement, parentTf: Mat, inherited: Style, ctx: LoadCtx
   const it = buildLeaf(e, own ? [...IDENTITY] : total, style)
   if (it && own) place(it, total, kp(e, 'turn'))
   if (it && kp(e, 'symbol')) it.symbol = kp(e, 'symbol')!
+  if (it) readTags(it, k => kp(e, k))
   if (it && (it.type === 'rect' || it.type === 'ellipse' || it.type === 'roundrect' || it.type === 'arc'
     || it.type === 'polygon')) readLabel(e, it)
   return it
@@ -1029,6 +1040,8 @@ export function loadSvg(text: string): Scene {
     scene.snap = (kp(root, 'grid-snap') ?? '1') === '1'
     scene.infinite = (kp(root, 'infinite') ?? '0') === '1'
   } else Object.assign(scene, { gridMm: 5, showGrid: false, snap: false, infinite: false })   // another program's file
+  const layers = cleanLayers(jsonOrNull(kp(root, 'layers')))
+  if (layers) scene.layers = layers
   // Map every element that carries an id, so <use href="#id"> can find
   // its referent (glyphs/markers/ticks defined once in <defs>).
   const defs = new Map<string, XElement>()
@@ -1237,6 +1250,7 @@ export function itemToDict(it: Item): Record<string, unknown> {
   // theirs below).
   if (it.type !== 'group' && it.type !== 'image' && it.matrix && turned(it.matrix as Mat)) common.matrix = [...it.matrix]
   if (it.symbol) common.symbol = it.symbol
+  Object.assign(common, tagDict(it))
   const pen = (p: PenDict) => {
     const d: Record<string, unknown> = { color: p.color, width: p.width }
     if (p.none) d.none = true
@@ -1374,6 +1388,7 @@ export function itemFromDict(d: Record<string, unknown>): Item {
     it.labelColor = colorArgb(color((d.labelColor as string) ?? '#ff1a1a1a'))
   }
   if (d.symbol) it.symbol = String(d.symbol)
+  readTagDict(it, d)
   it.opacity = Number(d.opacity ?? 1.0)
   it.z = Number(d.z ?? 0.0)
   if (kind === 'image' && d.matrix) {
@@ -1411,7 +1426,7 @@ export function qtPathFromCmds(cmds: Cmd[]): Cmd[] {
 export function sceneToDict(s: Scene): Record<string, unknown> {
   return { format: 'kpaint', version: 13, width: Math.trunc(s.width), height: Math.trunc(s.height), dpi: s.dpi,
     grid: { mm: s.gridMm, show: s.showGrid, snap: s.snap, infinite: s.infinite },
-    raster: s.raster ?? '', rasterW: s.rasterW, rasterH: s.rasterH,
+    raster: s.raster ?? '', rasterW: s.rasterW, rasterH: s.rasterH, ...(s.layers ? { layers: structuredClone(s.layers) } : {}),
     items: vectorItems(s).map(itemToDict) }
 }
 
@@ -1429,6 +1444,8 @@ export function dictToScene(data: Record<string, unknown>): Scene {
     s.rasterW = Number(data.rasterW ?? s.width)
     s.rasterH = Number(data.rasterH ?? s.height)
   }
+  const layers = cleanLayers(data.layers)
+  if (layers) s.layers = layers
   for (const d of (data.items ?? []) as Record<string, unknown>[]) s.items.push(itemFromDict(d))
   return s
 }

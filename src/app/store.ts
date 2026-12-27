@@ -26,6 +26,8 @@ export interface Settings {
   propsPanel: boolean
   rulers: boolean
   guides: boolean
+  // Lines and arrows hold on to the objects they are drawn to.
+  attach: boolean
   preset: string
   colors: string[]
   // Objects used lately, "lib:name", newest first.
@@ -42,7 +44,7 @@ export interface Settings {
   language: string
   updateSkip: number
 }
-const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true,
+const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true, attach: true,
   preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full', updateCheck: true, language: 'en', updateSkip: 0 }
 const KEY = 'kpaint.settings'
 
@@ -61,6 +63,8 @@ export interface State {
   placing: Placing | null
   atom: string
   sel: Item[]
+  // The layer new objects go on (when the drawing has layers).
+  layer: string
   editing: Item | null
   // Special handles on the one selected item.
   mode: 'rotate' | 'orbit' | 'points' | 'crop' | null
@@ -84,7 +88,7 @@ function loadSettings(): Settings {
 
 let state: State = {
   scene: newScene(975, 750), tick: 0, path: null, name: 'Untitled', dirty: false, updating: '', start: false, startBack: false, startSection: 'home',
-  tool: 'pointer', placing: null, atom: 'O', sel: [], editing: null, mode: null, zoom: 1, cursor: null, canUndo: false, canRedo: false,
+  tool: 'pointer', placing: null, atom: 'O', sel: [], layer: 'base', editing: null, mode: null, zoom: 1, cursor: null, canUndo: false, canRedo: false,
   style: { pen: { color: '#ff1a1a1a', width: 2 }, arrowHead: 'filled', fillEnabled: false, fillColor: '#5b8fd9', fillColor2: '#ffffff',
     fillStyle: 'solid', fillAngle: 90, family: DEFAULT_FONT_FAMILY, size: 32, bold: false, italic: false },
   browse: 'labware', query: '', sideTab: 'properties', dialog: null, toast: '', settings: loadSettings(),
@@ -113,9 +117,9 @@ export function useStore<T>(pick: (s: State) => T): T {
   return useSyncExternalStore(subscribe, () => ref.current(state))
 }
 
-let toastTimer = 0
+let toastTimer: ReturnType<typeof setTimeout> | undefined
 export function toast(text: string, ms = 3500): void {
   setState({ toast: text })
   clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => setState({ toast: '' }), ms)
+  toastTimer = setTimeout(() => setState({ toast: '' }), ms)
 }

@@ -15,6 +15,7 @@ import {
   type Rect, type Scene,
 } from './paintModel.ts'
 import { itemFromDict, itemToDict, qtPathFromCmds } from './paintSvg.ts'
+import { freshIds } from './paintTags.ts'
 import { bondPath, isAromatic, ringPolygon, wedgePolygon } from './paintChemistry.ts'
 import type { SymbolSpec } from './paintSymbols.ts'
 import { pyFixed } from './py.ts'
@@ -245,6 +246,10 @@ export function groupItems(s: Scene, selected: Item[]): GroupItem | null {
   const grp = makeGroup()
   grp._origin = { x: 0, y: 0 }
   ordered.forEach((it, z) => { it.z = z; grp.children.push(it) })
+  // On the layer of its topmost object.
+  const layer = ordered[ordered.length - 1]?.layer
+  if (layer) grp.layer = layer
+  for (const it of ordered) { delete it.layer; delete it.locked; delete it.hidden }
   const at = Math.min(...ordered.map(it => s.items.indexOf(it)))
   removeItems(s, ordered)
   s.items.splice(at, 0, grp)
@@ -272,6 +277,7 @@ export function ungroupItems(s: Scene, groups: GroupItem[]): Item[] {
         c._origin = { x: 0, y: 0 }
       }
       c.z = g.z
+      if (g.layer) c.layer = g.layer
       return c
     })
     s.items.splice(at, 1, ...kids)
@@ -376,8 +382,10 @@ export function spawn(s: Scene, dicts: Record<string, unknown>[], offset: number
   const created = dicts.map(d => {
     const it = itemFromDict(structuredClone(d))
     moveBy(it, offset, offset)
+    delete it.layer                         // a copy lands on the current layer
     return it
   })
+  freshIds(created)
   s.items.push(...created)
   return created
 }

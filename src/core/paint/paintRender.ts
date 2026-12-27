@@ -13,6 +13,7 @@ import {
   type PenDict, type Pt, type Rect, type Scene, type TextItem,
 } from './paintModel.ts'
 import { labelOf } from './paintSvg.ts'
+import { isHidden } from './paintTags.ts'
 import { pyFixed } from './py.ts'
 
 export type Fill = { color: Color } | { grad: GradSpec; bbox: Rect }
@@ -221,7 +222,7 @@ export function itemPrims(it: Item, dpi = 96): Prim {
 }
 
 export function scenePrims(s: Scene): Prim[] {
-  return vectorItems(s).map(it => itemPrims(it, s.dpi))
+  return vectorItems(s).filter(it => !isHidden(s, it)).map(it => itemPrims(it, s.dpi))
 }
 
 // ------------------------------------------------------------- SVG back end

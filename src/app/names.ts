@@ -12,6 +12,7 @@ import { COMMANDS } from '../ui/ribbonModel.ts'
 import { catalogItem } from './catalog.ts'
 
 export function nameOf(it: Item): string {
+  if (it.name) return it.name
   if (it.symbol) { const c = catalogItem(it.symbol); if (c) return c.label }
   const s = solidOf(it)
   if (s) return MESHES[s.name]?.[0] ?? (s.name === 'revolve' ? 'Revolved shape' : 'Extruded shape')

@@ -55,8 +55,24 @@
 .pp-check input { accent-color: var(--kp-accent); }
 .pp-text { width: 100%; margin-top: 6px; padding: 5px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 4px; background: var(--base); color: var(--text); font: inherit; resize: vertical; user-select: text; -webkit-user-select: text; }
 .it-list { display: flex; flex-direction: column; margin: 0 -6px; }
-.it-list button { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 1px 7px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.it-list button:hover { background: var(--kp-hover); }
-.it-list button.on { background: var(--kp-pick); }
-.it-list span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.it-row, .it-layer { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 1px 7px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.it-row:hover { background: var(--kp-hover); }
+.it-row.on { background: var(--kp-pick); }
+.it-list span:not(.it-tog) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .it-list small { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.it-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.it-bar select { flex: 1; min-width: 0; height: 27px; border: 1px solid var(--border); border-radius: 4px; background: var(--base); color: var(--text); font: inherit; }
+.it-row { cursor: pointer; }
+.it-row.off > img, .it-row.off > span:not(.it-tog), .it-layer.off > b { opacity: 0.45; }
+.it-tog { display: inline-flex; flex: none; }
+.it-tog button { display: grid; place-items: center; width: 21px; height: 24px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--text-muted); cursor: pointer; opacity: 0; }
+.it-row:hover .it-tog button, .it-row:focus-within .it-tog button, .it-row.on .it-tog button, .it-layer .it-tog button, .it-tog button.set { opacity: 1; }
+.it-tog button:hover { color: var(--text); background: var(--kp-hover); }
+.it-tog button.set { color: #c58a00; }
+.it-tog button:disabled { opacity: 0.3 !important; pointer-events: none; }
+.it-row small { flex: none; }
+.it-layer { margin-top: 6px; background: var(--kp-hover); cursor: pointer; }
+.it-layer > b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.it-layer > i { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--text-muted); }
+.it-layer.on > i { border-color: #c58a00; background: #e2b13a; }
+.it-name { flex: 1; min-width: 0; height: 22px; border: 1px solid var(--kp-accent-hi); border-radius: 3px; background: var(--base); color: var(--text); font: inherit; }

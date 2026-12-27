@@ -8,7 +8,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointer } from 'react'
 import {
   ARC_KINDS, ARROW, boundingRect, BUCKET, centerOrigin, CHEM_ATOM, CHEM_BOND_TOOLS, CHEM_CHAIN, CHEM_PLACE_TOOLS, CHEM_TOOLS, CIRCLE, color, colorArgb,
-  colorName, ERASER, gridSize, isLine, itemToParent, makeBox, makeLine, makePath, makePolygon, makeText, PENCIL, PICKER, POINTER, POLYGON_KINDS,
+  colorName, ERASER, gridSize, isLine, LINE, itemToParent, makeBox, makeLine, makePath, makePolygon, makeText, PENCIL, PICKER, POINTER, POLYGON_KINDS,
   PROTRACTOR, RECT, RECT_TOOLS, ROOM, ROUNDRECT, snap, TEXT, textBounds, TWO_POINT_TOOLS, vectorItems, withAlphaF, contentRect,
   type BoxItem, type Cmd, type GroupItem, type Item, type PathItem, type Pt, type Rect, type Scene, type TextItem,
 } from '../core/paint/paintModel.ts'
@@ -17,9 +17,12 @@ import {
 } from '../core/paint/paintOps.ts'
 import { cssFamily, itemPrims, primsToSvg, sceneToSvg } from '../core/paint/paintRender.ts'
 import { labelOf } from '../core/paint/paintSvg.ts'
+import { hold, holdAt, letGo, PLACES, placeOf, type Held } from '../core/paint/links.ts'
+import { freshIds, isHidden } from '../core/paint/paintTags.ts'
+import { canDraw } from '../app/layers.ts'
 import { FIT_EVENT } from '../app/file.ts'
 import { build, canTurn, fromKey, put, putPicture, setViewCentre, turn } from '../app/insert.ts'
-import { boundsOf, capture, inkRect, recenter, redraw, select, selectNew, setFill, setPen, touch, versionOf } from '../app/doc.ts'
+import { boundsOf, capture, followLinks, inkRect, liveItems, recenter, redraw, select, selectNew, setFill, setPen, touch, versionOf } from '../app/doc.ts'
 import { getState, setSettings, setState, toast, useStore, type Placing } from '../app/store.ts'
 import { Popup } from '../ui/Menu.tsx'
 import { contextEntries, editItem } from '../app/context.ts'
@@ -41,8 +44,8 @@ type Gesture =
   | { k: 'pan', x: number, y: number, view: View }
   | { k: 'move', start: Pt, orig: Map<Item, Pt>, box: Rect, others: Rect[], moved: boolean, copy: boolean }
   | { k: 'band', start: Pt, rect: Rect, base: Item[] }
-  | { k: 'handle', d: Drag }
-  | { k: 'draw', item: Item, start: Pt }
+  | { k: 'handle', d: Drag, end?: 'from' | 'to', on?: Held | null }
+  | { k: 'draw', item: Item, start: Pt, from?: Held | null, to?: Held | null }
   | { k: 'free', item: PathItem, dots: Dot[], t: number, press: number }
   | { k: 'erase', any: boolean }
   | { k: 'orbit', item: GroupItem, x: number, y: number, az: number, el: number }
@@ -83,6 +86,7 @@ export function Canvas() {
   const [cursor, setCursor] = useState('default')
   const [menu, setMenu] = useState<{ rect: DOMRect, at: Pt } | null>(null)
   const [crop, setCrop] = useState<Rect | null>(null)
+  const [held, setHeld] = useState<Held | null>(null)
   const space = useRef(false)
 
   // ── the view ──
@@ -164,16 +168,19 @@ export function Canvas() {
   // ── tools ──
   const toolPt = (p: Pt) => (scene.snap ? snap(scene, p) : p)
   const topAt = (p: Pt): Item | null => {
-    const items = vectorItems(scene)
+    const items = liveItems(scene)
     for (let i = items.length - 1; i >= 0; i--) if (hitItem(items[i], p, 4 / z)) return items[i]
     return null
   }
+  // What an end of a line put here would hold on to (not with Cmd or Ctrl).
+  const grip = (p: Pt, e: { metaKey: boolean, ctrlKey: boolean }, not?: Item): Held | null => (settings.attach && !e.metaKey && !e.ctrlKey
+    ? holdAt(vectorItems(scene).filter(it => !isHidden(scene, it)), p, 9 / z, scene.width * scene.height * 0.12, not) : null)
   const bounds = useMemo(() => (sel.length > 1 ? boundsOf(sel) : null), [sel, scene, versionOf(sel[0] ?? ({} as Item)), sel.map(i => `${i.pos.x},${i.pos.y}`).join()]) // eslint-disable-line react-hooks/exhaustive-deps
   const handles = tool === POINTER && !editing ? handlesOf(sel, mode, bounds, z) : []
   const handleAt = (p: Pt) => [...handles].reverse().find(h => Math.abs(h.p.x - p.x) * z <= 7 && Math.abs(h.p.y - p.y) * z <= 7)
 
   const stopClicks = () => { clicks.current = []; setPreview([]) }
-  useEffect(() => { stopClicks(); setGhost(null); setNote(null); setCrop(null) }, [tool, placing])
+  useEffect(() => { stopClicks(); setGhost(null); setNote(null); setCrop(null); setHeld(null) }, [tool, placing])
   useEffect(() => { if (mode === 'crop' && sel[0]) setCrop(boundingRect(sel[0])); else setCrop(null) }, [mode]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const finishClicks = (closed = false) => {
@@ -236,6 +243,7 @@ export function Canvas() {
       gesture.current = { k: 'pan', x: e.clientX, y: e.clientY, view: viewRef.current }
       return
     }
+    if (tool !== POINTER && tool !== PICKER && tool !== ERASER && !canDraw()) return
     if (CLICKS.includes(tool)) { click(e, raw); return }
     if (e.button !== 0) return
     box.current!.setPointerCapture(e.pointerId)
@@ -253,7 +261,7 @@ export function Canvas() {
       gesture.current = { k: 'free', item: it, dots: [{ ...raw, p: e.pointerType === 'pen' ? e.pressure : 0.7 }], t: e.timeStamp, press: 0.7 }
       return
     }
-    const pos = toolPt(raw)
+    let pos = toolPt(raw)
     if (tool === TEXT) {
       const t = makeText('', { family: st.family, size: st.size, bold: st.bold, italic: st.italic, color: st.pen.color })
       t.pos = { x: raw.x, y: raw.y - textBounds(t).h / 2 }
@@ -269,6 +277,8 @@ export function Canvas() {
       return
     }
     let it: Item | null = null
+    const from = tool === LINE || tool === ARROW ? grip(raw, e) : null
+    if (from) pos = from.p
     if (TWO_POINT_TOOLS.includes(tool)) { const li = makeLine(tool as 'line', pos.x, pos.y, pos.x, pos.y, { ...st.pen }); if (tool === ARROW) li.head = st.arrowHead; it = li }
     else if (CHEM_BOND_TOOLS.includes(tool)) it = chemBond(tool.split('_')[1], pos, pos, st.pen)
     else if (RECT_TOOLS.includes(tool)) {
@@ -284,7 +294,7 @@ export function Canvas() {
     if (!it) return
     it._origin = { x: 0, y: 0 }
     scene.items.push(it)
-    gesture.current = { k: 'draw', item: it, start: pos }
+    gesture.current = { k: 'draw', item: it, start: pos, from }
   }
 
   const pointerDown = (e: RPointer, raw: Pt) => {
@@ -308,7 +318,7 @@ export function Canvas() {
     if (hit) {
       const next = sel.includes(hit) ? sel : [hit]
       if (next !== sel) select(next)
-      const others = vectorItems(scene).filter(x => !next.includes(x)).slice(-300).map(inkRect)
+      const others = vectorItems(scene).filter(x => !next.includes(x) && !isHidden(scene, x) && !x.from && !x.to).slice(-300).map(inkRect)
       gesture.current = { k: 'move', start: raw, orig: new Map(next.map(x => [x, { ...x.pos }])), box: boundsOf(next)!, moved: false, copy: e.altKey,
         others: [{ x: 0, y: 0, w: scene.width, h: scene.height }, ...others] }
       return
@@ -332,6 +342,7 @@ export function Canvas() {
         const h = handleAt(raw)
         setCursor(mode === 'crop' ? 'crosshair' : h ? cursorOf(h.role, sel[0]) : mode === 'orbit' && sel[0] && inside(raw, inkRect(sel[0])) ? 'grab' : topAt(raw) ? 'move' : 'default')
       }
+      if (tool === LINE || tool === ARROW) setHeld(grip(raw, e))
       return
     }
     if (g.k === 'pan') { const v = g.view; setView({ ...v, x: v.x - (e.clientX - g.x) / v.z, y: v.y - (e.clientY - g.y) / v.z }); return }
@@ -361,7 +372,11 @@ export function Canvas() {
     if (g.k === 'draw') {
       const it = g.item
       let pos = toolPt(raw)
-      if (isLine(it)) { if (e.shiftKey) pos = straight(g.start, raw); Object.assign(it, { x2: pos.x, y2: pos.y }); setNote({ p: raw, text: sizeText(scene, Math.hypot(pos.x - g.start.x, pos.y - g.start.y)) }) }
+      if (isLine(it)) {
+        if (e.shiftKey) pos = straight(g.start, raw)
+        else if (tool === LINE || tool === ARROW) { g.to = grip(raw, e, it); setHeld(g.to); if (g.to) pos = g.to.p }
+        Object.assign(it, { x2: pos.x, y2: pos.y }); setNote({ p: raw, text: sizeText(scene, Math.hypot(pos.x - g.start.x, pos.y - g.start.y)) })
+      }
       else if (CHEM_BOND_TOOLS.includes(tool)) Object.assign(it, chemBond(tool.split('_')[1], g.start, chemConstrain(scene, g.start, raw), st.pen), { _origin: { x: 0, y: 0 } })
       else {
         const r = shapeRect(g.start, pos, tool === CIRCLE || e.shiftKey)
@@ -384,10 +399,12 @@ export function Canvas() {
       if (!g.moved && g.copy) {
         // Alt+drag leaves the original behind.
         const made = [...g.orig.keys()].map(it => { const c = structuredClone(it); scene.items.push(c); return c })
+        freshIds(made)
         const from = [...g.orig.values()]
         g.orig = new Map(made.map((c, i) => [c, from[i]]))
         setState({ sel: made })
       }
+      if (!g.moved) letGo([...g.orig.keys()])
       g.moved = true
       if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0 }
       let lines: Guide[] = []
@@ -398,13 +415,14 @@ export function Canvas() {
       } else if (scene.snap) { const q = snap(scene, { x: g.box.x + dx, y: g.box.y + dy }); dx = q.x - g.box.x; dy = q.y - g.box.y }
       setGuides(lines)
       for (const [it, o] of g.orig) it.pos = { x: o.x + dx, y: o.y + dy }
+      followLinks()
       redraw()
       return
     }
     if (g.k === 'band') {
       const rect = { x: Math.min(g.start.x, raw.x), y: Math.min(g.start.y, raw.y), w: Math.abs(raw.x - g.start.x), h: Math.abs(raw.y - g.start.y) }
       setBand(rect)
-      const hit = vectorItems(scene).filter(it => rectsMeet(inkRect(it), rect))
+      const hit = liveItems(scene).filter(it => rectsMeet(inkRect(it), rect))
       setState({ sel: [...new Set([...g.base, ...hit])], mode: null })
       return
     }
@@ -422,11 +440,20 @@ export function Canvas() {
       let p = scene.snap ? snap(scene, raw) : raw
       let lines: Guide[] = []
       if (settings.guides && !scene.snap && g.d.role !== 'rotate') {
-        const l = lineUp({ ...raw, w: 0, h: 0 }, [{ x: 0, y: 0, w: scene.width, h: scene.height }, ...vectorItems(scene).filter(x => !sel.includes(x)).slice(-300).map(inkRect)], 5 / z)
+        const l = lineUp({ ...raw, w: 0, h: 0 }, [{ x: 0, y: 0, w: scene.width, h: scene.height }, ...vectorItems(scene).filter(x => !sel.includes(x) && !isHidden(scene, x)).slice(-300).map(inkRect)], 5 / z)
         p = { x: raw.x + l.dx, y: raw.y + l.dy }
         lines = l.guides
       }
+      const line = g.d.items[0]
+      if ((line.type === 'line' || line.type === 'arrow') && (g.d.role === 'p1' || g.d.role === 'p2')) {
+        g.end = g.d.role === 'p1' ? 'from' : 'to'
+        g.on = e.shiftKey ? null : grip(raw, e, line)
+        setHeld(g.on)
+        if (g.on) { p = g.on.p; lines = [] }
+        delete line[g.end]
+      } else if (g.d.role !== 'mid') letGo(g.d.items)
       const text = drag(g.d, p, raw, e.shiftKey, scene.snap)
+      followLinks()
       const r = g.d.items.length === 1 && !isLine(g.d.items[0]) ? inkRect(g.d.items[0]) : null
       setNote({ p: raw, text: text || (isLine(g.d.items[0]) ? sizeText(scene, Math.hypot(g.d.items[0].x2 - g.d.items[0].x1, g.d.items[0].y2 - g.d.items[0].y1)) : r ? `${sizeText(scene, r.w)} × ${sizeText(scene, r.h)}` : '') })
       setGuides(lines)
@@ -455,11 +482,12 @@ export function Canvas() {
     gesture.current = null
     setGuides([])
     setNote(null)
+    setHeld(null)
     if (!g) return
     if (g.k === 'pan') return
     if (g.k === 'band') { setBand(null); return }
     if (g.k === 'move') { if (g.moved) capture(!g.copy); return }
-    if (g.k === 'handle') { if (g.d.items.length === 1) recenter(g.d.items[0]); capture(); return }
+    if (g.k === 'handle') { if (g.end) hold(g.d.items[0], g.end, g.on ?? null); if (g.d.items.length === 1) recenter(g.d.items[0]); capture(); return }
     if (g.k === 'orbit') { capture(); return }
     if (g.k === 'erase') { if (g.any) capture(); return }
     if (g.k === 'crop') { return }
@@ -488,6 +516,7 @@ export function Canvas() {
       return
     }
     recenter(it)
+    if (isLine(it)) { hold(it, 'from', g.from ?? null); hold(it, 'to', g.to ?? null) }
     // Bonds are drawn one after the other; a shape is picked, to be adjusted.
     if (CHEM_TOOLS.includes(tool)) setState({ sel: [] })
     else selectNew([it])
@@ -559,7 +588,7 @@ export function Canvas() {
     for (const f of [...e.dataTransfer.files]) void putPicture(f.name, f, at)
   }
 
-  const items = vectorItems(scene)
+  const items = vectorItems(scene).filter(it => !isHidden(scene, it))
   const page = !scene.infinite
   const single = sel.length === 1 ? sel[0] : null
   const toolCursor = space.current || tool === 'hand' ? 'grab' : tool === POINTER ? cursor : tool === TEXT ? 'text' : 'crosshair'
@@ -602,6 +631,8 @@ export function Canvas() {
           ? <g key={h.role} transform={`translate(${sx(h.p.x)} ${sy(h.p.y)})`}><circle className='h-turn' r={7} /><path className='h-turn-arrow' d='M-3 -1.6 A3.4 3.4 0 1 1 -3.2 1.4 M-3.6 -3.8 L-3 -1.4 L-0.8 -2.2' /></g>
           : h.round ? <circle key={h.role} className='handle' cx={sx(h.p.x)} cy={sy(h.p.y)} r={4.5} />
             : <rect key={h.role} className='handle' x={sx(h.p.x) - 4} y={sy(h.p.y) - 4} width={8} height={8} rx={1.5} />))}
+        {held && <g className='held'>{!isBig(held.it) && PLACES.map((at, i) => { const p = placeOf(held.it, at); return <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2.8} /> })}
+          <circle className={held.at ? 'on' : 'on free'} cx={sx(held.p.x)} cy={sy(held.p.y)} r={6.5} /></g>}
         {band && <rect className='band' x={sx(band.x)} y={sy(band.y)} width={band.w * z} height={band.h * z} />}
         {crop && single && <CropMask it={single} crop={crop} sx={sx} sy={sy} />}
         {clicks.current.map((p, i) => <circle key={i} className='handle' cx={sx(p.x)} cy={sy(p.y)} r={3.5} />)}
@@ -619,6 +650,8 @@ export function Canvas() {
   )
 }
 
+// A group of many shapes shows where it is held, not every place.
+const isBig = (it: Item) => it.type === 'group' && it.children.length > 400
 const inside = (p: Pt, r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h
 const sizeText = (s: Scene, px: number) => `${(px / s.dpi * 25.4).toFixed(1)} mm`
 
@@ -695,7 +728,7 @@ async function picture(s: Scene, r: Rect, w: number, h: number): Promise<ImageDa
 // itself takes the colour; else a new shape is made of the area.
 async function bucketFill(s: Scene, p: Pt, make: boolean): Promise<void> {
   const st = getState().style
-  const over = vectorItems(s).filter(it => !isLine(it) && 'brush' in it && inside(p, inkRect(it)))
+  const over = liveItems(s).filter(it => !isLine(it) && 'brush' in it && inside(p, inkRect(it)))
   const direct = over.reverse().find(it => it.type !== 'path' && hitItem({ ...it, brush: { color: '#000000' } } as Item, p, 0))
   if (direct && !make) {
     const was = getState().sel

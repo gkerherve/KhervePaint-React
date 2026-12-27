@@ -16,11 +16,12 @@ import * as doc from './doc.ts'
 import { editItem } from './context.ts'
 import { clearRecent, copyPicture, newDrawing, openFile, save, saveAs } from './file.ts'
 import { canTurn, fromKey, makeSolid, placeMolecule, putPicture, take, viewFrom } from './insert.ts'
+import { connect, detach, freeAll, hidePicked, lockPicked, addLayer } from './layers.ts'
 import { saveObject } from './objects.ts'
 import { getState, setSettings, setState, toast } from './store.ts'
 
 const dialog = (kind: string, data?: unknown) => () => setState({ dialog: { kind, data } })
-const flip = (key: 'objectsPanel' | 'propsPanel' | 'rulers' | 'guides') => () => setSettings({ [key]: !getState().settings[key] })
+const flip = (key: 'objectsPanel' | 'propsPanel' | 'rulers' | 'guides' | 'attach') => () => setSettings({ [key]: !getState().settings[key] })
 const one = () => { const { sel } = getState(); return sel.length === 1 ? sel[0] : null }
 
 const DO: Record<string, () => unknown> = {
@@ -46,6 +47,7 @@ const DO: Record<string, () => unknown> = {
   edit_reaction: () => { const it = one(); if (it?.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } }) },
   save_object: saveObject, page_size: dialog('page'), fit_page: doc.fitPage,
   grid: () => doc.setPage({ showGrid: !doc.scene().showGrid }), snap: () => doc.setPage({ snap: !doc.scene().snap }), infinite: () => doc.setPage({ infinite: !doc.scene().infinite }),
+  connect, detach, attach: flip('attach'), lock: lockPicked, hide: hidePicked, free_all: freeAll, new_layer: () => { addLayer(); setSettings({ propsPanel: true }); setState({ sideTab: 'items' }) },
   guides: flip('guides'), rulers: flip('rulers'), objects_panel: flip('objectsPanel'), props_panel: flip('propsPanel'),
   show_props: () => { setSettings({ propsPanel: true }); setState({ sideTab: 'properties' }) },
   items_panel: () => { const s = getState(); const on = s.settings.propsPanel && s.sideTab === 'items'; setSettings({ propsPanel: !on }); setState({ sideTab: on ? 'properties' : 'items' }) },
@@ -120,7 +122,7 @@ export function liveChecked(id: string): boolean | null {
     case 'snap': return s.scene.snap
     case 'infinite': return s.scene.infinite
     case 'auto_updates': return s.settings.updateCheck
-    case 'guides': case 'rulers': return s.settings[id]
+    case 'guides': case 'rulers': case 'attach': return s.settings[id]
     case 'objects_panel': return s.settings.objectsPanel
     case 'props_panel': return s.settings.propsPanel
     case 'items_panel': return s.settings.propsPanel && s.sideTab === 'items'

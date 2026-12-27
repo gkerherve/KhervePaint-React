@@ -21,6 +21,7 @@ import {
   type Mat, matMul, IDENTITY, matFromParts, matIsIdentity, mapPt, lineTo, moveTo,
 } from './paintGeom.ts'
 import { pyRound } from './py.ts'
+import { isHidden, type LayerInfo, type Tags } from './paintTags.ts'
 
 export * from './paintGeom.ts'
 
@@ -252,7 +253,7 @@ export function penFromDict(d: unknown): PenDict {
 }
 
 // ------------------------------------------------------------- items
-export interface Common {
+export interface Common extends Tags {
   pos: Pt
   opacity: number
   rotation: number
@@ -665,6 +666,8 @@ export interface Scene {
   infinite: boolean
   // The raster layer as a base64 PNG, or null for a blank white page.
   raster: string | null
+  // The layers, bottom to top; none: everything is on one.
+  layers?: LayerInfo[]
   rasterW?: number
   rasterH?: number
   // Top-level vector items, bottom to top (vector_items()).
@@ -696,6 +699,7 @@ export function snap(s: Scene, p: Pt): Pt {
 export function contentRect(s: Scene): Rect {
   let r: Rect = emptyRect()
   for (const it of vectorItems(s)) {
+    if (isHidden(s, it)) continue
     const b = sceneBoundingRect(it)
     r = isEmptyRect(r) ? b : rectUnion(r, b)
   }

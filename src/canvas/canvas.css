@@ -32,3 +32,6 @@
 .text-edit { position: absolute; margin: 0; border: 0; outline: 1.5px dashed #2176c7; resize: none; overflow: hidden; background: rgba(255, 255, 255, .8);
   line-height: 1.2; box-sizing: border-box; white-space: pre; user-select: text; -webkit-user-select: text; }
 .text-edit.label { text-align: center; background: transparent; white-space: pre-wrap; }
+.held circle { fill: #ffffff; stroke: #1f8a5b; stroke-width: 1.2; }
+.held .on { fill: rgba(31, 138, 91, 0.28); stroke-width: 2; }
+.held .on.free { stroke-dasharray: 3 2; }

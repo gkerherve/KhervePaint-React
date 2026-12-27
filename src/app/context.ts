@@ -30,7 +30,7 @@ export function contextEntries(under: Item | null): MenuEntry[] {
   const { sel } = getState()
   void under
   if (!sel.length) {
-    return [cmd('Paste', 'paste', 'paste', M + 'V'), cmd('Select All', 'select_all', 'pointer', M + 'A'), '-', cmd('Drawing Size…', 'page_size', 'page_size'), cmd('Fit Page to Drawing', 'fit_page', 'fit'),
+    return [cmd('Paste', 'paste', 'paste', M + 'V'), cmd('Select All', 'select_all', 'pointer', M + 'A'), '-', cmd('Drawing Size…', 'page_size', 'page_size'), cmd('Fit Page to Drawing', 'fit_page', 'fit'), cmd('Unlock and Show All', 'free_all', 'unlock'),
       '-', { text: 'Show Grid', command: 'grid', checkable: true }, { text: 'Snap to Grid', command: 'snap', checkable: true }, { text: 'Smart Guides', command: 'guides', checkable: true }]
   }
   const one = sel.length === 1 ? sel[0] : null
@@ -48,9 +48,13 @@ export function contextEntries(under: Item | null): MenuEntry[] {
   if (one?.type === 'path' || one?.type === 'polygon') out.push(cmd('Edit Points', 'points', 'points'))
   if (one && (one.type === 'text' || canLabel(one))) out.push(cmd(one.type === 'text' ? 'Edit Text' : 'Edit Label', 'edit_label', 'text'))
   if (one && !isLine(one) && one.type !== 'group' && one.type !== 'image' && one.type !== 'text') out.push(cmd('Extrude to 3D', 'extrude', 'extrude'), cmd('Revolve to 3D', 'revolve', 'revolve'))
+  if (sel.some(i => i.from || i.to)) out.push(cmd('Detach the Arrow', 'detach', 'detach'))
   if (out.length) out.push('-')
   out.push(cmd('Cut', 'cut', 'cut', M + 'X'), cmd('Copy', 'copy', 'copy', M + 'C'), cmd('Copy as Picture', 'copy_picture', 'image'), cmd('Paste', 'paste', 'paste', M + 'V'), cmd('Duplicate', 'duplicate', 'duplicate', M + 'D'), cmd('Delete', 'delete', 'delete', '⌫'), '-',
     cmd('Bring to Front', 'front', 'front'), cmd('Bring Forward', 'forward', 'forward'), cmd('Send Backward', 'backward', 'backward'), cmd('Send to Back', 'back', 'back'), '-')
+  out.push(cmd('Lock', 'lock', 'lock', M + 'L'), cmd('Hide', 'hide', 'hide'))
+  if (sel.filter(i => !isLine(i)).length > 1) out.push(cmd('Join with Arrows', 'connect', 'connect'))
+  out.push('-')
   if (sel.length > 1) out.push(cmd('Group', 'group', 'group', M + 'G'), { text: 'Align', icon: 'align_l', items: ALIGN })
   if (sel.some(it => it.type === 'group')) out.push(cmd('Ungroup', 'ungroup', 'ungroup', M + '⇧G'))
   out.push(cmd('Explode into Shapes', 'explode', 'explode'), cmd('Flip Horizontal', 'flip_h', 'flip_h'), cmd('Flip Vertical', 'flip_v', 'flip_v'), '-', cmd('Save to My Objects…', 'save_object', 'my_objects'), cmd('Properties', 'show_props', 'props'))

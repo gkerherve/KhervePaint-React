@@ -3,11 +3,11 @@
 //
 // The panel at the right: the properties of what is picked (or of the
 // page), and the list of everything on the page, front first.
-import { canLabel, hasLabel, isLine, vectorItems, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../core/paint/paintModel.ts'
+import { canLabel, hasLabel, isLine, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../core/paint/paintModel.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
 import { canStack, changeModel, isCrystal, modelOf } from '../core/three/models.ts'
 import { changeSolid, solidOf } from '../core/three/solids.ts'
-import { boundsOf, capture, edit, inkRect, moveTo, redraw, resizeTo, rotateTo, select, setPage, touch } from '../app/doc.ts'
+import { boundsOf, capture, edit, inkRect, moveTo, redraw, resizeTo, rotateTo, setPage, touch } from '../app/doc.ts'
 import { editItem } from '../app/context.ts'
 import { turn } from '../app/insert.ts'
 import { runAction } from '../app/actions.tsx'
@@ -16,6 +16,8 @@ import { nameOf } from '../app/names.ts'
 import { COMMANDS } from './ribbonModel.ts'
 import { DashDrop, FillTools, FontTools, HeadDrop, LineTools, Num, PageSize, SolidColor, WidthDrop } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
+import { Items } from './ItemsPanel.tsx'
+import { detach } from '../app/layers.ts'
 import './panels.css'
 
 const Field = ({ label, children }: { label: string, children: React.ReactNode }) => <div className='pp-field'><span>{label}</span><div>{children}</div></div>
@@ -112,24 +114,10 @@ function Properties() {
     {has(it => it.type === 'text' || hasLabel(it)) && <Box title='Text'>{has(it => it.type === 'text') && <Field label='Colour'><LineTools none={false} /></Field>}<FontTools />
       {one?.type === 'text' && <textarea className='pp-text' key={(one as TextItem).text} defaultValue={one.text} aria-label='Text' rows={2} onBlur={e => { if (e.target.value !== one.text) edit(one, { text: e.target.value }) }} />}</Box>}
     {one && canLabel(one) && one.type !== 'text' && !hasLabel(one) && <Box title='Text'><button type='button' className='pp-btn' onClick={() => editItem(one)}>Write in the shape</button></Box>}
+    {one && (one.from || one.to) && <Box title='Attached'><p className='ob-note'>{one.from && one.to ? 'Both ends follow their objects.' : 'One end follows its object.'}</p><button type='button' className='pp-btn' onClick={detach}>Detach</button></Box>}
     {one?.type === 'dimension' && <DimensionBox it={one} />}
     {one?.type === 'image' && <Box title='Picture'><p className='ob-note'>{(one as ImageItem)._w} × {(one as ImageItem)._h} px</p><button type='button' className='pp-btn' onClick={() => void runAction('crop')}>Crop</button> <button type='button' className='pp-btn' onClick={() => void runAction('remove_bg')}>Remove background</button></Box>}
   </>
-}
-
-function Items() {
-  const scene = useStore(s => s.scene)
-  useStore(s => s.tick)
-  const sel = useStore(s => s.sel)
-  const items = vectorItems(scene).slice().reverse()
-  if (!items.length) return <p className='ob-note'>The page is empty. Draw something, or take an object from the left.</p>
-  return <div className='it-list' role='listbox' aria-label='Items, front first' aria-multiselectable>
-    {items.slice(0, 500).map((it, i) => { const r = inkRect(it); const mm = 25.4 / scene.dpi; return (
-      <button type='button' role='option' aria-selected={sel.includes(it)} key={i} className={sel.includes(it) ? 'on' : ''} title='Click to pick, double-click to edit'
-        onClick={e => { if (e.shiftKey || e.metaKey || e.ctrlKey) select(sel.includes(it) ? sel.filter(x => x !== it) : [...sel, it]); else { setState({ tool: 'pointer', placing: null }); select([it]) } }} onDoubleClick={() => editItem(it)}>
-        {items.length <= 150 && <img src={pictureOf(it, scene.dpi)} width={26} height={26} alt='' />}<span translate={it.type === 'text' ? 'no' : undefined}>{nameOf(it)}</span><small>{(r.x * mm).toFixed(0)}, {(r.y * mm).toFixed(0)}</small></button>) })}
-    {items.length > 500 && <p className='ob-note'>…and {items.length - 500} more behind.</p>}
-  </div>
 }
 
 export function SidePanel() {

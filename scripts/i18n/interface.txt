@@ -838,3 +838,40 @@ Bring It Back|Le reprendre|Recuperarlo|恢复
 Delete It|Le supprimer|Eliminarlo|删除
 Not Now|Pas maintenant|Ahora no|暂不
 no font on this computer can put these in a PDF: {0}|aucune police de cet ordinateur ne peut mettre ceci dans un PDF : {0}|ninguna fuente de este equipo puede poner esto en un PDF: {0}|此电脑上没有字体能将这些字符放入 PDF：{0}
+Attach Arrows|Attacher les flèches|Fijar flechas|吸附箭头
+Attach arrows to objects|Attacher les flèches aux objets|Fijar las flechas a los objetos|箭头吸附到对象
+Attached|Attachée|Fijada|已吸附
+Both ends follow their objects.|Les deux extrémités suivent leurs objets.|Los dos extremos siguen a sus objetos.|两端都跟随各自的对象。
+Delete the layer|Supprimer le calque|Eliminar la capa|删除图层
+Delete the layer; its objects go to the next one|Supprimer le calque ; ses objets passent au suivant|Eliminar la capa; sus objetos pasan a la siguiente|删除图层，其中的对象移到相邻图层
+Detach|Détacher|Soltar|解除吸附
+Detach the Arrow|Détacher la flèche|Soltar la flecha|解除箭头吸附
+Draw above a picture without touching it. The Items list shows the layers|Dessinez par-dessus une image sans y toucher. La liste des éléments montre les calques|Dibuje sobre una imagen sin tocarla. La lista de elementos muestra las capas|在图片上方绘制而不改动它。图层显示在对象列表中
+Draw an arrow from each picked object to the next. It stays attached when they move|Trace une flèche de chaque objet sélectionné au suivant. Elle reste attachée quand ils bougent|Dibuja una flecha de cada objeto seleccionado al siguiente. Sigue fijada cuando se mueven|在所选对象之间依次绘制箭头，移动对象时箭头保持相连
+Free All|Tout libérer|Liberar todo|全部释放
+Hidden objects are not exported either|Les objets masqués ne sont pas exportés non plus|Los objetos ocultos tampoco se exportan|隐藏的对象也不会被导出
+Hidden. Show it again in the Items list.|Masqué. Affichez-le de nouveau dans la liste des éléments.|Oculto. Vuelva a mostrarlo en la lista de elementos.|已隐藏。可在对象列表中重新显示。
+Hide|Masquer|Ocultar|隐藏
+Join|Relier|Unir|连接
+Join with Arrows|Relier par des flèches|Unir con flechas|用箭头连接
+Layer down|Descendre le calque|Bajar la capa|图层下移
+Layer up|Monter le calque|Subir la capa|图层上移
+Layer {0}|Calque {0}|Capa {0}|图层 {0}
+Layers|Calques|Capas|图层
+Lines and arrows drawn to an object hold on to it. Ctrl or Cmd draws a free one|Les traits et flèches tracés jusqu’à un objet s’y accrochent. Ctrl ou Cmd en trace un libre|Las líneas y flechas dibujadas hasta un objeto quedan unidas a él. Ctrl o Cmd dibuja una libre|画到对象上的线条和箭头会与其相连。按住 Ctrl 或 Cmd 可自由绘制
+Lock|Verrouiller|Bloquear|锁定
+Locked. Unlock it in the Items list.|Verrouillé. Déverrouillez-le dans la liste des éléments.|Bloqueado. Desbloquéelo en la lista de elementos.|已锁定。可在对象列表中解锁。
+Move to layer|Déplacer vers le calque|Mover a la capa|移到图层
+New Layer|Nouveau calque|Nueva capa|新建图层
+New objects go on the marked layer|Les nouveaux objets vont sur le calque marqué|Los objetos nuevos van a la capa marcada|新对象放在标记的图层上
+Nothing is locked or hidden.|Rien n’est verrouillé ni masqué.|No hay nada bloqueado ni oculto.|没有锁定或隐藏的对象。
+One end follows its object.|Une extrémité suit son objet.|Un extremo sigue a su objeto.|一端跟随其对象。
+Pick an attached line or arrow first.|Sélectionnez d’abord un trait ou une flèche attachés.|Seleccione antes una línea o flecha fijada.|请先选择已吸附的线条或箭头。
+Pick two objects or more to join them with arrows.|Sélectionnez au moins deux objets pour les relier par des flèches.|Seleccione dos objetos o más para unirlos con flechas.|请选择两个或更多对象，用箭头连接。
+Pick what to hide first.|Sélectionnez d’abord ce qu’il faut masquer.|Seleccione antes lo que quiere ocultar.|请先选择要隐藏的对象。
+Pick what to lock first.|Sélectionnez d’abord ce qu’il faut verrouiller.|Seleccione antes lo que quiere bloquear.|请先选择要锁定的对象。
+This layer is hidden. Show it, or pick another, in the Items list.|Ce calque est masqué. Affichez-le ou choisissez-en un autre dans la liste des éléments.|Esta capa está oculta. Muéstrela o elija otra en la lista de elementos.|此图层已隐藏。请在对象列表中显示它或选择其他图层。
+This layer is locked. Unlock it, or pick another, in the Items list.|Ce calque est verrouillé. Déverrouillez-le ou choisissez-en un autre dans la liste des éléments.|Esta capa está bloqueada. Desbloquéela o elija otra en la lista de elementos.|此图层已锁定。请在对象列表中解锁它或选择其他图层。
+Unlock|Déverrouiller|Desbloquear|解锁
+Unlock and Show All|Tout déverrouiller et afficher|Desbloquear y mostrar todo|全部解锁并显示
+What is locked stays in place and cannot be picked|Ce qui est verrouillé reste en place et ne peut pas être sélectionné|Lo bloqueado se queda en su sitio y no se puede seleccionar|锁定的对象保持原位且无法选中
