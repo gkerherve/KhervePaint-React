@@ -18,14 +18,6 @@
 .mathedit-completer li.sel { background: var(--kp-accent); color: #fff; }
 .mathedit-glyph { display: inline-block; min-width: 3ch; margin-right: 2ch; }
 
-/* ------------------------------------------------ the source field */
-  position: absolute; inset: 0; box-sizing: border-box; margin: 0;
-  padding: 4px; font: inherit; line-height: 1.35; letter-spacing: normal;
-  white-space: pre-wrap; overflow-wrap: break-word; overflow: auto;
-}
-  color: transparent; caret-color: #000; background: transparent; resize: none;
-  border: 1px solid #a0a0a0; outline: none;
-}
 
 .kdlg.eqed { width: min(880px, 96vw); height: min(640px, 94vh); display: flex; flex-direction: column; }
 .eqed-ribbon { border-bottom: 1px solid var(--hairline); padding: 4px 10px 8px; }

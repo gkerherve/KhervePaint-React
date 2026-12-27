@@ -13,6 +13,8 @@ What makes it a scientist's drawing program:
   crystals. All are drawn as vectors, so they stay sharp at any size.
 - **Real 3D objects.** Drag a solid, a molecule or a crystal to turn it, at
   any time.
+- **Figures from your data.** Paste a table for a graph, set the scale of a
+  micrograph and measure on it, write equations, open structure files.
 - **Pages that fit your journal.** A new drawing has the width of a journal
   column, and lengths are in millimetres.
 - **Files that open anywhere.** A drawing is an ordinary SVG file.

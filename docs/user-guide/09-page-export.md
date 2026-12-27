@@ -30,14 +30,35 @@ offers to **bring it back**. Save it then as usual.
 
 | Choose | For |
 |---|---|
-| PNG | Word, slides, web pages, and most journals |
+| PNG | Word, slides and web pages |
+| TIFF | Most journals |
 | PDF | LaTeX, and journals that want vectors |
+| EPS | Journals that ask for it, and Illustrator |
 | SVG | Another drawing program |
 | JPEG | Where nothing else is accepted |
 
 A PDF holds the letters it uses, Greek and Chinese ones too, so it looks the
-same on every computer, and its text can be searched and copied.
+same on every computer, and its text can be searched and copied. An EPS holds its
+letters as outlines; it cannot hold see-through parts, so those become a picture at
+600 dpi.
 
-For line art most journals ask for 600 dpi or more. *Clear background* leaves
+Choose your **Journal** and the window lists what it would send back; see
+[Ready for the journal](07-figures.md). For line art most journals ask for 600 dpi or more. *Clear background* leaves
 out the white page. **Copy Picture** (Ctrl+Shift+C) puts what is picked on the
 clipboard, to paste in a document.
+
+## Printing
+
+**Print** (Ctrl+P) prints the drawing at its real size, or smaller when the paper is too small.
+
+## Drawings in other documents
+
+- **kBook.** Click *Open in KhervePaint* on a drawing cell. If the old KhervePaint starts instead,
+  open the arrow beside it and choose the kPaint app. kPaint shows a bar at the top: each save, or
+  **Update kBook**, puts the new drawing in the cell. **Update and Close** does both.
+- **kTeX, Word and others.** Turn on **Keep Beside ▸ PDF** or **PNG** on the Page tab. Each save then
+  also writes that picture beside the drawing, with the same name, so a document that shows it is
+  up to date the next time it is typeset or refreshed.
+
+When another program changes the drawing's file, kPaint reads it again. It asks first if you have
+unsaved changes.

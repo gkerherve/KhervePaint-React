@@ -19,7 +19,10 @@ account you already have.
 
 - Draw shapes, arrows and labels at exact places, in millimetres.
 - Find and place any object of the libraries, 3D solids, crystals and your own objects.
-- Draw molecules from a name or SMILES, and balanced reactions.
+- Draw molecules from a name or SMILES, crystals from a CIF file, and balanced reactions.
+- Make graphs from a table, and equations.
+- Join shapes or cut one out of another.
+- Check a figure against a journal's rules, and mend small letters and thin lines.
 - Move, resize, recolour, align and group what is on the page.
 - Look at the page, see what overlaps and correct it.
 - Open, save and export drawings.

@@ -20,6 +20,7 @@ Every stroke is an object: you can move, resize and recolour it later.
 
 - **Line** (<kbd>L</kbd>) and **Arrow** (<kbd>A</kbd>): drag. Hold Shift to keep to steps of 15°.
 - **Curve** (<kbd>C</kbd>) and **Polyline**: click point after point. Double-click or press Enter to end, or click the first point to close the outline.
+- **An arrow holds on to what it is drawn to.** End it on an object, and it follows when the object moves. **Attach Arrows** on the Arrange tab turns this off.
 - To bend a line, pick it and drag the round handle in its middle.
 - **Edit Points** moves the points of a curve or the corners of a polygon.
 
@@ -46,7 +47,7 @@ between a plain colour and a gradient; *Sphere highlight* shades a circle as a b
 
 **Dimension** (<kbd>M</kbd>) writes the length of what you measure. Its unit and
 decimals are in Properties. For an **Angle**, click the corner, then a point on
-each arm.
+each arm. To measure on a photograph, see [Figures from data and pictures](07-figures.md).
 
 ## Pictures
 

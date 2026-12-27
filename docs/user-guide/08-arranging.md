@@ -26,6 +26,29 @@ type positions and sizes in **Properties**.
 - **Ungroup** (Ctrl+Shift+G) gives them back.
 - **Explode** goes further, down to single lines.
 
+## Combining shapes
+
+![One shape cut out of another](images/combine.png)
+
+Pick two closed shapes or more, then on the **Arrange** tab:
+
+- **Merge** makes them one.
+- **Cut out** takes the upper shapes out of the lowest one.
+- **Overlap** keeps only what they share, and **Exclude** leaves a hole there.
+
+The result has the colours of the lowest shape. Curves stay curves.
+
+## Joining with arrows
+
+Pick two objects or more and click **Join**: an arrow goes from each to the next, and
+stays attached when you move them.
+
+## Layers
+
+**New Layer** starts a sheet over the drawing; what you draw next goes on it. In the **Items**
+tab you can name a layer, hide it, lock it, and choose the one to draw on. A hidden layer is not
+exported. **Lock** and **Hide** do the same for single objects, and **Free All** undoes them.
+
 ## The list of items
 
 The **Items** tab at the right lists everything on the page, front first. Click

@@ -67,6 +67,8 @@ async function shot(name, sel, pad = 0) {
   console.log(name)
 }
 const fresh = async (preset = 'acs2', theme = 'light') => {
+  // The last picture's drawing is not offered back over this one.
+  await ev(`localStorage.removeItem('kpaint.recovery'); window.__kpaint?.doc.markSaved()`).catch(() => {}); await wait(100)
   await send('Page.navigate', { url: URL_ })
   await wait(900)
   for (let i = 0; i < 40; i++) { if (await ev('return !!window.__kpaint').catch(() => false)) break; await wait(150) }
@@ -86,6 +88,16 @@ const place = list => ev(`const I = await import('/src/app/insert.ts'), S = awai
 // Where a point of the page (mm) is in the window.
 const at = (x, y) => ev(`const V = document.querySelector('.canvas-art'), m = V.getScreenCTM(), k = __kpaint.getState().scene.dpi / 25.4; const p = new DOMPoint(${x} * k, ${y} * k).matrixTransform(m); return [p.x, p.y]`)
 
+// A made-up micrograph with its scale bar, a button by its words, a key.
+const pic = (x, y, w, seed = 1) => ev(`const c = document.createElement('canvas'); c.width = 600; c.height = 450; const g = c.getContext('2d'); g.fillStyle = '#3a3d42'; g.fillRect(0,0,600,450)
+  let r = ${seed} * 7919; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647
+  for (let i = 0; i < 70; i++) { const X = rnd()*600, Y = rnd()*400, R = 12+rnd()*34; const q = g.createRadialGradient(X-R/3,Y-R/3,2,X,Y,R); q.addColorStop(0,'#e8e8ea'); q.addColorStop(1,'#6b6f76'); g.fillStyle = q; g.beginPath(); g.arc(X,Y,R,0,7); g.fill() }
+  g.fillStyle = '#000'; g.fillRect(0,415,600,35); g.fillStyle = '#fff'; g.fillRect(430,436,120,5); g.font = '18px Arial'; g.fillText('10 µm', 465, 431)
+  const b = await new Promise(r => c.toBlob(r)); const I = await import('/src/app/insert.ts'); const k = __kpaint.getState().scene.dpi / 25.4
+  await I.putPicture('sem.png', b, { x: ${x} * k, y: ${y} * k }); const D = __kpaint.doc, it = __kpaint.getState().sel[0]; D.resizeTo(it, ${w} * k, ${w} * 0.75 * k); D.moveTo(it, (${x} - ${w} / 2) * k, (${y} - ${w} * 0.375) * k); D.select([])`)
+const btn = t => ev(`[...document.querySelectorAll('button')].find(b => b.textContent.trim().startsWith(${JSON.stringify(t)}))?.click()`)
+const key = async k => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k }); await wait(150) }
+
 const SHOTS = {
   async start() { await fresh(null); await wait(900); await shot('start') },
   async window() {
@@ -95,7 +107,7 @@ const SHOTS = {
   },
   async dark() { await fresh('acs2', 'dark'); await run('example:uhv'); await wait(500); await shot('dark') },
   async search() { await fresh(); await run('example:abstract'); const [x, y] = await ev(`const r = document.querySelector('.tb-right input').getBoundingClientRect(); return [r.left + 60, r.top + r.height / 2]`); await click(x, y); await type('pump'); await shot('search', [W - 560, 0, 560, 400]) },
-  async tabs() { for (const t of ['Home', 'Draw', 'Objects', '3D', 'Chemistry', 'Arrange', 'Page', 'View']) { await (t === 'Home' ? fresh() : null); await tab(t); await shot('tab-' + t.toLowerCase(), '.ribbon') } },
+  async tabs() { for (const t of ['Home', 'Draw', 'Objects', 'Figure', '3D', 'Chemistry', 'Arrange', 'Page', 'View']) { await (t === 'Home' ? fresh() : null); await tab(t); await shot('tab-' + t.toLowerCase(), '.ribbon') } },
   async shapes() {
     await fresh()
     await run('tool:roundrect'); await drag(...await at(18, 22), ...await at(58, 46))
@@ -143,6 +155,36 @@ const SHOTS = {
     await tab('Chemistry'); await shot('skeleton')
   },
   async arrange() { await fresh(); await run('example:synthesis'); await wait(300); await run('items_panel'); await click(...await at(53, 34)); await tab('Arrange'); await shot('arrange') },
+  async graph() {
+    await fresh('acs1'); await run('plot'); await wait(300)
+    const rows = ['Time (s)\tSignal (V)\tSD\tModel']; for (let i = 0; i < 12; i++) rows.push([i, (3 + 2 * Math.sin(i / 2)).toFixed(2), 0.3, (3.2 + 1.9 * Math.sin(i / 2 + .2)).toFixed(2)].join('\t'))
+    await ev(`document.querySelector('.plot-data').focus()`); await type(rows.join('\n')); await wait(300); await btn('Curves'); await wait(200); await shot('graph', '.kdlg', 14)
+  },
+  async equation() {
+    await fresh('acs1'); await run('equation'); await wait(900); await btn('LaTeX'); await wait(200)
+    await ev(`const t = document.querySelector('.eqed-latex'); t.focus(); t.select()`); await type(String.raw`I(E) = \frac{A}{\sqrt{2\pi}\,\sigma} \int_0^{\infty} e^{-\frac{(E-E_0)^2}{2\sigma^2}}\,dE`); await wait(500); await shot('equation', '.kdlg, .dlg', 14)
+  },
+  async scale() { await fresh('acs1'); await pic(41, 31, 70); await run('tool:set_scale'); await drag(...await at(6 + 70 * 430 / 600, 31 - 26.25 + 52.5 * 438 / 450), ...await at(6 + 70 * 550 / 600, 31 - 26.25 + 52.5 * 438 / 450)); await type('10'); await wait(300); await shot('scale') },
+  async structure() {
+    await fresh('acs1'); await ev(`const { openStructure } = await import('/src/app/incoming.ts'); const ops = ['x,y,z','-x+1/2,-y+1/2,z','-y+1/2,x,z','y,-x+1/2,z','-x+1/2,y,-z+1/2'].concat([]).map(o => "'" + o + "'").join('\\n')
+      const F = ['x,y,z','x,y+1/2,z+1/2','x+1/2,y,z+1/2','x+1/2,y+1/2,z'].map(o => "'" + o + "'").join('\\n')
+      openStructure('ZnS.cif', new TextEncoder().encode('data_ZnS\\n_chemical_name_mineral Sphalerite\\n_cell_length_a 5.409\\n_cell_length_b 5.409\\n_cell_length_c 5.409\\n_cell_angle_alpha 90\\n_cell_angle_beta 90\\n_cell_angle_gamma 90\\nloop_\\n_symmetry_equiv_pos_as_xyz\\n' + F + '\\nloop_\\n_atom_site_label\\n_atom_site_fract_x\\n_atom_site_fract_y\\n_atom_site_fract_z\\nZn 0 0 0\\nS .25 .25 .25\\n'))`); await wait(500); await shot('structure', '.kdlg', 14)
+  },
+  async check() {
+    await fresh('nature1'); await run('tool:rect'); await drag(...await at(8, 10), ...await at(38, 30)); await ev(`const s = __kpaint.getState().scene; s.items[0].pen = { ...s.items[0].pen, width: 0.6 }; const { makeText, centerOrigin } = await import('/src/core/paint/paintModel.ts'); const t = makeText('Sample holder', { size: 15, pos: { x: 130, y: 220 } }); centerOrigin(t); s.items.push(t); __kpaint.doc.capture()`)
+    await pic(66, 22, 36); await run('check'); await wait(300); await shot('check', '.kdlg', 14)
+  },
+  async combine() {
+    await fresh('acs1'); await run('tool:ellipse'); await drag(...await at(8, 14), ...await at(30, 36)); await run('tool:rect'); await drag(...await at(22, 21), ...await at(38, 29)); await run('tool:ellipse'); await drag(...await at(48, 14), ...await at(70, 36)); await run('tool:rect'); await drag(...await at(62, 21), ...await at(78, 29))
+    await ev(`const D = __kpaint.doc, s = __kpaint.getState().scene; s.items.forEach((it, i) => { it.brush = { color: i % 2 ? '#ff5b8bd6' : '#ffe6a93a' }; D.touch(it) }); D.capture(); D.select([s.items[2], s.items[3]])`); await run('cutout'); await tab('Arrange'); await wait(200); await shot('combine')
+  },
+  async panels() {
+    await fresh('acs2'); await ev(`const k = __kpaint.getState().scene.dpi / 25.4, pt = __kpaint.getState().scene.dpi / 72; const P = await import('/src/core/figure/plot.ts'), F = await import('/src/app/figureTools.ts')
+      const rows = ['Binding energy (eV)\\tMeasured\\tFit']; for (let i = 0; i <= 60; i++) { const e = 450 + i * 0.4; const y = 100 + 900 * Math.exp(-((e - 458.8) ** 2) / 1.1) + 430 * Math.exp(-((e - 464.5) ** 2) / 2.2) + (e - 450) * 6; rows.push([e.toFixed(1), Math.round(y + 26 * Math.sin(i * 7.3)), Math.round(y)].join('\\t')) }
+      const p = F.firstPlot(P.readTable(rows.join('\\n'))); Object.assign(p, { w: 66 * k, h: 52 * k, legend: 'tr' }); p.x.flip = true; p.y.label = 'Counts'; p.curves[0].kind = 'points'; p.curves[1].kind = 'line'; F.placePlot(p, null, { x: 45 * k, y: 38 * k }); await F.placeEquation('I = I_0\\\\, e^{-d/\\\\lambda\\\\cos\\\\theta}', 14 * pt, null, { x: 45 * k, y: 88 * k })`)
+    await pic(132, 38, 76); await ev(`const D = __kpaint.doc, s = __kpaint.getState().scene; D.select([s.items.at(-1)]); const F = await import('/src/app/figureTools.ts'); F.setScale(s.items.at(-1), 10 / 120, 'µm')`)
+    await run('scalebar'); await btn('OK'); await ev(`const k = 300 / 25.4, b = __kpaint.getState().scene.items.at(-1); __kpaint.doc.moveTo(b, 98 * k, 55 * k); __kpaint.doc.touch(b); __kpaint.doc.capture(); __kpaint.doc.select([])`); await run('panels'); await btn('OK'); await ev(`__kpaint.doc.select([])`); await tab('Figure'); await wait(300); await shot('figure-panels')
+  },
   async page() { await fresh(); await run('page_size'); await shot('page', '.kdlg, .dlg', 14) },
   async export() { await fresh(); await run('example:device'); await run('export'); await wait(400); await shot('export', '.kdlg, .dlg', 14) },
   async builder() { await fresh(); await place([['molecule:acetic acid', 60, 50, 40]]); await ev(`__kpaint.doc.select([__kpaint.getState().scene.items[0]])`); await run('build_molecule'); await wait(300); await shot('builder', '.kdlg', 14) },
