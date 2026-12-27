@@ -12,7 +12,6 @@ import type { Mol3D } from '../core/mol/model.ts'
 import { molecularFormula, REPR_MODES } from '../core/mol/repr.ts'
 import { ARROWS, autoBalance, balanceText, newReaction, parseEquation, reactionSpecs, STYLES, toEquation, type Reaction, type Species } from '../core/mol/reaction.ts'
 import { fitPage, resizePage } from '../app/doc.ts'
-import { exportDrawing, exportRect, type ExportKind } from '../app/file.ts'
 import { build, placeReaction, take } from '../app/insert.ts'
 import { PRESETS, presetPx } from '../app/page.ts'
 import { getState, setSettings, setState, useStore } from '../app/store.ts'
@@ -20,6 +19,7 @@ import { BuilderDialog } from './BuilderDialog.tsx'
 import { StructureDialog } from './StructureDialog.tsx'
 import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
+import { CheckDialog, ExportDialog } from './ExportDialog.tsx'
 import { Frame } from './Frame.tsx'
 import { PanelsDialog, ScaleBarDialog, ScaleDialog } from './FigureDialogs.tsx'
 import { PlotDialog } from './PlotDialog.tsx'
@@ -52,31 +52,6 @@ function PageDialog() {
       <Row label='Resolution'><Num label='Resolution' value={dpi} min={36} max={2400} unit='dpi' width={84} onSet={v => { setW(w * v / dpi); setH(h * v / dpi); setDpi(v); setPreset('') }} /></Row>
       <label className='kdlg-check'><input type='checkbox' checked={grow} onChange={e => setGrow(e.target.checked)} /> Scale the drawing to the new page</label>
     </div><div className='kdlg-page'><i style={{ width: w * side, height: h * side }} /><small>{Math.round(w)} × {Math.round(h)} px</small></div></div>
-  </Frame>
-}
-
-function ExportDialog() {
-  const s = getState().scene
-  const [kind, setKind] = useState<ExportKind>('png')
-  const [dpi, setDpi] = useState(Math.max(300, s.dpi))
-  const [clear, setClear] = useState(false)
-  const [crop, setCrop] = useState(false)
-  const r = exportRect(s, crop)
-  const mm = (px: number) => (px / s.dpi * 25.4).toFixed(1)
-  const url = useMemo(() => { const k = 300 / Math.max(r.w, r.h); return 'data:image/svg+xml,' + encodeURIComponent(sceneToSvg(s, r, r.w * k, r.h * k, { background: clear && kind !== 'jpg' && kind !== 'pdf' ? null : '#ffffff' })) }, [s, crop, clear, kind]) // eslint-disable-line react-hooks/exhaustive-deps
-  const raster = kind === 'png' || kind === 'jpg'
-  const [busy, setBusy] = useState(false)
-  const go = async () => { setBusy(true); const ok = await exportDrawing({ kind, dpi, transparent: clear, crop }).finally(() => setBusy(false)); if (ok) close() }
-  const about: Record<ExportKind, string> = { png: 'A picture with sharp edges: figures, slides, web pages.', jpg: 'A smaller picture without transparency.', pdf: 'A one-page document at the drawing’s real size; lines stay sharp at any zoom.', svg: 'A drawing other programs can edit.' }
-  return <Frame title='Export' onEnter={() => void go()} buttons={<><button type='button' className='primary' disabled={busy} onClick={() => void go()}>{busy ? 'Exporting…' : 'Export…'}</button><button type='button' onClick={close}>Cancel</button></>}>
-    <div className='kdlg-cols'><div>
-      <div className='kdlg-kinds' role='radiogroup' aria-label='Format'>{(['png', 'pdf', 'svg', 'jpg'] as const).map(k => <button type='button' role='radio' aria-checked={kind === k} key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{k === 'jpg' ? 'JPEG' : k.toUpperCase()}</button>)}</div>
-      <p className='kdlg-note'>{about[kind]}</p>
-      {raster && <Row label='Resolution'><select value={dpi} onChange={e => setDpi(+e.target.value)}>{[...new Set([96, 150, 300, 600, 1200, s.dpi])].sort((a, b) => a - b).map(d => <option key={d} value={d}>{d} dpi</option>)}</select></Row>}
-      <label className='kdlg-check'><input type='checkbox' checked={crop} onChange={e => setCrop(e.target.checked)} /> Only what is drawn, without the margins</label>
-      {(kind === 'png' || kind === 'svg') && <label className='kdlg-check'><input type='checkbox' checked={clear} onChange={e => setClear(e.target.checked)} /> Clear background</label>}
-      <p className='kdlg-note'>{mm(r.w)} × {mm(r.h)} mm{raster ? `, ${Math.round(r.w * dpi / s.dpi)} × ${Math.round(r.h * dpi / s.dpi)} px` : ''}</p>
-    </div><div className={'kdlg-shot' + (clear ? ' clear' : '')}><img src={url} alt='Preview' /></div></div>
   </Frame>
 }
 
@@ -152,6 +127,7 @@ export function AppDialogs() {
   switch (d.kind) {
     case 'page': return <PageDialog />
     case 'export': return <ExportDialog />
+    case 'check': return <CheckDialog />
     case 'molecule': return <MoleculeDialog smiles={d.data === 'smiles'} />
     case 'reaction': return <ReactionDialog item={(d.data as GroupItem | undefined) ?? null} />
     case 'scale': return <ScaleDialog {...(d.data as { pic: ImageItem, px?: number })} />

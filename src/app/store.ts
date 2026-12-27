@@ -30,6 +30,9 @@ export interface Settings {
   attach: boolean
   // Panel letters as they were put last.
   eqSize?: number
+  // The journal the figures are for; 'none' when not wanted.
+  journal?: string
+  exportKind?: 'png' | 'jpg' | 'tif' | 'pdf' | 'eps' | 'svg'
   panels: { style: string, size: number, bold: boolean, inside: boolean, color: string }
   preset: string
   colors: string[]

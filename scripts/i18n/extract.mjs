@@ -19,7 +19,7 @@ const out = new Set()
 const words = s => /[A-Za-z]{2}/.test(s.replace(/\{\d\}/g, '')) && (/^[“"(]?[A-Z]/.test(s) || /\s/.test(s.trim()) || /^\{0\}/.test(s))
 const code = s => /^[a-z0-9 .:#%()-]*$/.test(s) && !/[a-z]{2,} [a-z]{2,} [a-z]{2,}/.test(s) || /[{}<>;=]{2}|https?:|=>|^M ?-?\d|var\(|rgb|^\.|kp:|url\(|^(Arial|Digit|Arrow|Ctrl)/.test(s) || /^[A-Z][a-z]+([A-Z][a-z]+)+$/.test(s)
 // Not words: names, formulas, fonts, code, units.
-const SKIP = [/^(BEGIN|END|CA|CTAB|HETATM|H He B C .*)$/, /^(BCC|FCC|CH3|COOH|OH|NH2|NO2|HC|Hg|Li|Na|Si|Cl|Br|Si, Fe|NFD|INPUT|TEXTAREA|JPEG|JSON config|Enter|Return|Escape|Backspace|Shift|Alt|Science|English|Français|Español)$/, /^(?!.*(names|Type)).*->/, /Helvetica|Segoe UI|sans-serif|Georgia|Verdana|Menlo|Palatino|Garamond|Futura|Courier|Times New|Trebuchet/,
+const SKIP = [/^(PNG|TIFF|PDF|EPS|SVG)$/, /^(BEGIN|END|CA|CTAB|HETATM|H He B C .*)$/, /^(BCC|FCC|CH3|COOH|OH|NH2|NO2|HC|Hg|Li|Na|Si|Cl|Br|Si, Fe|NFD|INPUT|TEXTAREA|JPEG|JSON config|Enter|Return|Escape|Backspace|Shift|Alt|Science|English|Français|Español)$/, /^(?!.*(names|Type)).*->/, /Helvetica|Segoe UI|sans-serif|Georgia|Verdana|Menlo|Palatino|Garamond|Futura|Courier|Times New|Trebuchet/,
   /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Sun|Mon|Tue|Wed|Thu|Fri|Sat|(Today|Yesterday)( at)? \{0\}|\{0\} at \{1\})$/, /^(M\{|kdlg|dlg kdlg|titlebar|rb-corner|button, a|crystal unit cell|xMid|width=|molecule \{0\}|kPaint \{0\}|File: |© |ChatGPT \/|Claude Desktop \/)|(gradient|matrix|repeat|translate)\(/,
   // The equation editor's formulas, keys and drawing.
   /^\\[a-z]|□|\\square|^[∬∭]|^<(line|rect|text)|^stroke=|^(BUTTON|Tab|End|KherveTeX|Leftrightarrow|Rightarrow|Time \(s\)[, ].*)$/, /^Capital$/,

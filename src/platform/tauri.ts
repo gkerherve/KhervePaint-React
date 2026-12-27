@@ -44,8 +44,7 @@ export async function pickSavePath(suggested: string, filter: Filter): Promise<s
   const { save } = await import('@tauri-apps/plugin-dialog')
   const path = await save({ defaultPath: suggested, filters: [filter] })
   if (!path) return null
-  const ext = '.' + filter.extensions[0]
-  return path.toLowerCase().endsWith(ext) ? path : path + ext
+  return filter.extensions.some(e => path.toLowerCase().endsWith('.' + e)) ? path : `${path}.${filter.extensions[0]}`
 }
 
 export function download(name: string, data: string | Uint8Array, type = 'application/octet-stream'): void {
@@ -84,6 +83,11 @@ export interface FoundFonts {
 export async function findFonts(wants: { family: string, bold: boolean, italic: boolean, text: string }[]): Promise<FoundFonts | null> {
   return isTauri ? invoke('pdf_fonts', { wants }) : null
 }
+
+export type LetterMap = Record<string, { w: number, d: string, bold: boolean, italic: boolean }>
+export async function letterOutlines(wants: { family: string, bold: boolean, italic: boolean, text: string }[]): Promise<LetterMap[] | null> { return isTauri ? invoke('letter_outlines', { wants }) : null }
+// The Mac's own print panel for a one-page PDF; false: print from the page.
+export async function printPdf(name: string, pdf: Uint8Array): Promise<boolean> { return isTauri && /Mac/i.test(navigator.platform) ? invoke('print_pdf', pdf, { headers: { name: encodeURIComponent(name) } }) : false }
 
 // The copy of an unsaved drawing (recovery.rs). A browser keeps one.
 const COPY = 'kpaint.recovery'

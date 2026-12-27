@@ -7,6 +7,7 @@
 import { t } from '../i18n/index.ts'
 import { contentRect, newScene, type Rect, type Scene } from '../core/paint/paintModel.ts'
 import { sceneToPdf } from '../core/paint/paintPdf.ts'
+import { tiff } from '../core/paint/tiff.ts'
 import { sceneToSvg } from '../core/paint/paintRender.ts'
 import { dictToScene, loadSvg, saveSvg } from '../core/paint/paintSvg.ts'
 import { svgToCanvas } from '../canvas/editorHelpers.ts'
@@ -14,6 +15,7 @@ import { baseName, download, DRAWINGS, isTauri, pickFiles, pickSavePath, readTex
 import { APP_NAME, SHORT_NAME } from '../version.ts'
 import { askChoice } from '../ui/Dialogs.tsx'
 import { markSaved, resetHistory } from './doc.ts'
+import { makeEps } from './epsParts.ts'
 import { pdfParts } from './pdfParts.ts'
 import { presetOf, presetPx } from './page.ts'
 import { getState, setSettings, setState, subscribe, toast } from './store.ts'
@@ -111,7 +113,7 @@ export async function saveAs(): Promise<boolean> {
 }
 
 // ── exports ──
-export type ExportKind = 'png' | 'jpg' | 'pdf' | 'svg'
+export type ExportKind = 'png' | 'jpg' | 'tif' | 'pdf' | 'eps' | 'svg'
 export interface ExportOptions { kind: ExportKind, dpi: number, transparent: boolean, crop: boolean }
 
 export function exportRect(s: Scene, crop: boolean): Rect {
@@ -179,7 +181,13 @@ export async function exportBytes(o: ExportOptions): Promise<Uint8Array> {
     const svg = sceneToSvg(s, r, r.w, r.h, { background: o.transparent ? null : '#ffffff' })
     return new TextEncoder().encode(svg.replace(/width="[^"]*" height="[^"]*"/, `width="${inch(r.w)}" height="${inch(r.h)}"`))
   }
-  const canvas = await pixels(s, r, o.dpi / s.dpi, o.kind === 'png' && o.transparent)
+  if (o.kind === 'eps') return makeEps(s, r, (part, at, k) => pixels(part, at, k, false))
+  const clear = o.transparent && o.kind !== 'jpg'
+  const canvas = await pixels(s, r, o.dpi / s.dpi, clear)
+  if (o.kind === 'tif') {
+    if (!canvas) throw new Error('the picture is too large to draw; try a lower resolution')
+    return tiff(canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, o.dpi, clear)
+  }
   const blob = await new Promise<Blob | null>(done => { if (canvas) canvas.toBlob(done, o.kind === 'png' ? 'image/png' : 'image/jpeg', 0.94); else done(null) })
   if (!blob) throw new Error('the picture is too large to draw; try a lower resolution')
   const bytes = new Uint8Array(await blob.arrayBuffer())
@@ -189,7 +197,7 @@ export async function exportDrawing(o: ExportOptions): Promise<boolean> {
   try {
     const bytes = await exportBytes(o)
     const name = `${stem()}${o.kind === 'svg' ? '-plain' : ''}.${o.kind}`
-    const path = await pickSavePath(name, { name: o.kind.toUpperCase(), extensions: [o.kind] })
+    const path = await pickSavePath(name, { name: o.kind === 'tif' ? 'TIFF' : o.kind.toUpperCase(), extensions: o.kind === 'tif' ? ['tif', 'tiff'] : [o.kind] })
     if (path === null) return false
     if (path) await writeBinary(path, bytes)
     else download(name, bytes)

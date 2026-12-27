@@ -90,7 +90,9 @@ const cmds: Command[] = [
   { id: 'open', text: '&Open…', ribbon: 'Open', icon: 'open', shortcut: 'Ctrl+O', popup: 'split', menu: [], tooltip: 'Open an SVG or an old .kpaint drawing' },
   { id: 'save', text: '&Save', icon: 'save', shortcut: 'Ctrl+S', tooltip: 'Save as SVG: any program shows it, and kPaint opens it with every object editable' },
   { id: 'save_as', text: 'Save &As…', ribbon: 'Save As', icon: 'save_as', shortcut: 'Ctrl+Shift+S' },
-  { id: 'export', text: 'Export…', ribbon: 'Export', icon: 'export', shortcut: 'Ctrl+E', tooltip: 'PNG, JPEG, PDF or SVG at the resolution your journal asks for' },
+  { id: 'export', text: 'Export…', ribbon: 'Export', icon: 'export', shortcut: 'Ctrl+E', tooltip: 'PNG, TIFF, JPEG, PDF, EPS or SVG at the resolution your journal asks for' },
+  { id: 'print', text: 'Print…', ribbon: 'Print', icon: 'print', shortcut: 'Ctrl+P', tooltip: 'Print the drawing at its real size' },
+  { id: 'check', text: 'Check for a journal…', ribbon: 'Journal Check', icon: 'check', tooltip: 'Letters too small, lines too thin or pictures too coarse for the journal' },
   { id: 'copy_picture', text: 'Copy as picture', ribbon: 'Copy Picture', icon: 'copy_picture', shortcut: 'Ctrl+Shift+C', tooltip: 'Put the picked objects, or the whole page, on the clipboard as a picture' },
   { id: 'start_page', text: 'Start page', icon: 'start_page' },
   { id: 'examples', text: 'Example drawings', ribbon: 'Example Drawings', icon: 'examples' },
@@ -264,6 +266,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Panels', large: ['panels', 'scalebar'] },
     { label: 'Measure on Pictures', large: ['set_scale', ...t('dimension', 'protractor', 'area'), 'measure_area'] },
     { label: 'Arrows', large: ['connect', 'attach'] },
+    { label: 'Send', large: ['check', 'export'] },
   ] },
   { name: '3D', groups: [
     { label: 'Solids', large: SOLID_CATEGORIES.map((_, i) => `solids_${i}`) },
@@ -295,7 +298,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   { name: 'Page', groups: [
     { label: 'Size', large: [{ widget: 'pagesize' }, 'page_size', 'fit_page', 'infinite'] },
     { label: 'Grid & Guides', large: ['grid', 'snap', 'guides', 'rulers'] },
-    { label: 'Export', large: ['export', 'copy_picture', 'save_as'] },
+    { label: 'Export', large: ['check', 'export', 'print', 'copy_picture', 'save_as'] },
   ] },
   { name: 'View', groups: [
     { label: 'Zoom', large: ['zoom_in', 'zoom_out', 'zoom_fit', 'zoom_real', 'zoom_sel'] },

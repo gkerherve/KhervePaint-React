@@ -11,16 +11,25 @@ export interface PdfParts { fonts?: PdfFonts, pictures: Map<string, string>, mis
 
 const keyOf = (f: FontSpec) => `${f.family}|${f.bold}|${f.italic}`
 
-export async function pdfParts(s: Scene): Promise<PdfParts> {
-  const { texts, images } = pdfNeeds(s)
+// The letters the drawing uses, by font.
+export function wantsOf(s: Scene): Map<string, { family: string, bold: boolean, italic: boolean, text: string }> {
   const wants = new Map<string, { family: string, bold: boolean, italic: boolean, text: string }>()
-  for (const { font, text } of texts) {
+  for (const { font, text } of pdfNeeds(s).texts) {
     const w = wants.get(keyOf(font)) ?? { family: font.family, bold: font.bold, italic: font.italic, text: '' }
     w.text = [...new Set(w.text + text)].join('')
     wants.set(keyOf(font), w)
   }
+  return wants
+}
+// The pictures decodePng cannot read, as plain PNG.
+export async function pdfPictures(s: Scene): Promise<Map<string, string>> {
   const pictures = new Map<string, string>()
-  for (const b64 of images) if (!decodePng(b64)) { const png = await asPng(b64); if (png) pictures.set(b64, png) }
+  for (const b64 of pdfNeeds(s).images) if (!decodePng(b64)) { const png = await asPng(b64); if (png) pictures.set(b64, png) }
+  return pictures
+}
+export async function pdfParts(s: Scene): Promise<PdfParts> {
+  const wants = wantsOf(s)
+  const pictures = await pdfPictures(s)
   const found = wants.size ? await findFonts([...wants.values()]) : null
   if (!found) return { pictures, missing: '' }
   const maps = new Map([...wants.keys()].map((k, i) => [k, found.glyphs[i]]))

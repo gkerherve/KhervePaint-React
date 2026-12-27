@@ -5,6 +5,7 @@
 // a colon carry a value: "align:left", "browse:labware", "place:optics:laser".
 import { setLanguage } from '../i18n/index.ts'
 import { combineShapes } from './combine.ts'
+import { printDrawing } from './print.ts'
 import { openStructure } from './incoming.ts'
 import { showMcpDialog } from '../mcp/McpDialog.tsx'
 import type { GroupItem } from '../core/paint/paintModel.ts'
@@ -49,6 +50,7 @@ const DO: Record<string, () => unknown> = {
   crop: () => { if (one()?.type === 'image') setState({ mode: 'crop' }); else toast('Pick a picture first.') },
   remove_bg: async () => { const it = one(); if (it?.type === 'image') await (await import('./imageops.ts')).removeBackground(it); else toast('Pick a picture first.') },
   structure: async () => { const [f] = await pickFiles(STRUCTURES); if (f) openStructure(f.name, f.bytes) },
+  check: dialog('check'), print: () => void printDrawing(),
   molecule: dialog('molecule'), smiles: dialog('molecule', 'smiles'), reaction: dialog('reaction'),
   edit_reaction: () => { const it = one(); if (it?.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } }) },
   save_object: saveObject, page_size: dialog('page'), fit_page: doc.fitPage,

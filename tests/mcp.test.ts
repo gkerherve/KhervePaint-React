@@ -242,3 +242,30 @@ describe('writing kPaint into the assistants\' settings', () => {
     expect(JSON.parse(files.get('/x/client.json')!).mcpServers.khervepaint.args).toEqual(['--mcp-server'])
   })
 })
+
+describe('figures from data', () => {
+  it('an equation, a graph and a structure, each one undo and drawn again', async () => {
+    const start = now()
+    const e = (await call('draw_equation', { tex: '\\frac{a}{b}', x: 20, y: 20 })).items[0]
+    const g = await call('draw_graph', { table: 'V,I (mA)\n0,0\n1,2\n2,4', x: 60, y: 30, width: 40, y_label: 'I', kind: 'both' })
+    expect(g.columns).toEqual(['V', 'I (mA)'])
+    const again = await call('draw_graph', { id: g.items[0].id, table: 'V,I\n0,0\n1,9', reverse_x: true, width: 40 })
+    expect(again.items[0].id).toBe(g.items[0].id)
+    const s = await call('draw_structure', { format: 'xyz', text: '3\n\nO 0 0 0\nH 0.76 0.59 0\nH -0.76 0.59 0', name: 'Water', x: 20, y: 45, width: 12 })
+    expect(s).toMatchObject({ atoms: 3, can_show: ['molecule'] })
+    expect((await call('list_items')).items).toHaveLength(3)
+    expect(e.w).toBeGreaterThan(1)
+    for (let i = 0; i < 4; i++) doc.undo()
+    expect(now()).toBe(start)
+    expect(await error('draw_graph', { table: 'a,b' })).toMatch(/no numbers/)
+    expect(await error('draw_structure', { format: 'mol', text: 'x' })).toMatch(/MOL/)
+  })
+  it('combines shapes and checks a figure', async () => {
+    const { items } = await call('draw', { shapes: [{ shape: 'rect', x: 10, y: 10, w: 20, h: 20, line_width: 0.1 }, { shape: 'rect', x: 20, y: 10, w: 20, h: 20 }, { shape: 'text', text: 'small', x: 60, y: 30, size: 3 }] })
+    const c = await call('combine_items', { ids: [items[0].id, items[1].id], how: 'join' })
+    expect(Math.abs(c.items[0].w - 30)).toBeLessThan(0.1)
+    const f = await call('check_figure', { journal: 'nature' }) as unknown as { found: { problem: string, worst: number }[] }
+    expect(f.found.map(p => [p.problem, p.worst])).toEqual([['text', 3], ['line', 0.1]])
+    expect((await call('check_figure', { journal: 'nature', fix: true }) as unknown as { found: unknown[] }).found).toEqual([])
+  })
+})

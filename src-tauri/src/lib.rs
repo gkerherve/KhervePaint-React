@@ -10,6 +10,7 @@ mod fsops;
 mod mcp;
 mod mcp_json;
 pub mod mcp_server;
+mod print;
 mod recovery;
 mod updater;
 mod windowdrag;
@@ -56,6 +57,8 @@ pub fn run() {
             fsops::user_data_dir,
             fsops::list_dir,
             fonts::pdf_fonts,
+            fonts::letter_outlines,
+            print::print_pdf,
             recovery::recovery_keep,
             recovery::recovery_clear,
             recovery::recovery_left,

@@ -24,11 +24,16 @@ export function regionOf(it: Item, m: Mat = [1, 0, 0, 1, 0, 0]): Region {
 const looks = (it: Item): { pen: PenDict, brush: BrushDict } | null => (it.type === 'group' ? it.children.map(looks).find(l => l) ?? null : 'brush' in it ? { pen: it.pen, brush: it.brush } : null)
 
 export function combineShapes(op: BoolOp): void {
+  const why = combineItems(selection(), op)
+  if (typeof why === 'string') toast(why)
+}
+// The new shape, or why there is none.
+export function combineItems(list: Item[], op: BoolOp): Item | string {
   const all = scene().items
-  const items = selection().map(it => ({ it, region: regionOf(it) })).filter(q => q.region.length).sort((a, b) => all.indexOf(a.it) - all.indexOf(b.it))
-  if (items.length < 2) { toast('Pick two closed shapes or more first.'); return }
+  const items = list.map(it => ({ it, region: regionOf(it) })).filter(q => q.region.length).sort((a, b) => all.indexOf(a.it) - all.indexOf(b.it))
+  if (items.length < 2) return 'Pick two closed shapes or more first.'
   const cmds = combine(items.map(q => q.region), op)
-  if (!cmds.length) { toast(op === 'intersect' ? 'These shapes do not overlap.' : 'Nothing would be left of the shape.'); return }
+  if (!cmds.length) return op === 'intersect' ? 'These shapes do not overlap.' : 'Nothing would be left of the shape.'
   const low = items[0].it
   const look = looks(low)
   const made = makePath(cmds, { ...(look?.pen ?? pen()) }, structuredClone(look?.brush ?? null))
@@ -39,4 +44,5 @@ export function combineShapes(op: BoolOp): void {
   selectNew([made])
   pullStyle(made)
   capture()
+  return made
 }

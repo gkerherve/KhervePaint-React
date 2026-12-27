@@ -174,6 +174,80 @@ fn find(db: &Database, wants: &[Want]) -> Found {
     Found { faces, glyphs }
 }
 
+/// A letter as an outline, for PostScript: thousandths of its size, y up.
+#[derive(serde::Serialize)]
+pub struct Letter {
+    w: f32,
+    d: String,
+    bold: bool,
+    italic: bool,
+}
+
+struct Pen {
+    d: String,
+    k: f32,
+    at: (f32, f32),
+}
+impl Pen {
+    fn put(&mut self, points: &[(f32, f32)], op: char) {
+        for (x, y) in points {
+            for v in [x, y] {
+                self.d += &format!("{} ", (v * self.k * 10.0).round() / 10.0);
+            }
+        }
+        // Lines stay short: a PostScript file is a text.
+        self.d.push(op);
+        self.d.push('\n');
+        if let Some(p) = points.last() {
+            self.at = *p;
+        }
+    }
+}
+impl OutlineBuilder for Pen {
+    fn move_to(&mut self, x: f32, y: f32) { self.put(&[(x, y)], 'm') }
+    fn line_to(&mut self, x: f32, y: f32) { self.put(&[(x, y)], 'l') }
+    fn quad_to(&mut self, a: f32, b: f32, x: f32, y: f32) {
+        let (px, py) = self.at;
+        self.put(&[((px + 2.0 * a) / 3.0, (py + 2.0 * b) / 3.0), ((x + 2.0 * a) / 3.0, (y + 2.0 * b) / 3.0), (x, y)], 'c');
+    }
+    fn curve_to(&mut self, a: f32, b: f32, c: f32, d: f32, x: f32, y: f32) { self.put(&[(a, b), (c, d), (x, y)], 'c') }
+    fn close(&mut self) { self.put(&[], 'h') }
+}
+
+fn outlines(db: &Database, wants: &[Want]) -> Vec<BTreeMap<char, Letter>> {
+    wants
+        .iter()
+        .map(|w| {
+            let near = candidates(db, w);
+            let mut map = BTreeMap::new();
+            for c in w.text.chars().filter(|c| !c.is_control()) {
+                if map.contains_key(&c) {
+                    continue;
+                }
+                let everywhere = || db.faces().map(|f| f.id).filter(|id| !near.contains(id));
+                let hit = near.iter().copied().chain(everywhere()).find_map(|id| glyph(db, id, c).map(|g| (id, g)));
+                let Some((id, (g, advance))) = hit else { continue };
+                let Some(info) = db.face(id) else { continue };
+                let letter = db.with_face_data(id, |data, index| {
+                    let face = Face::parse(data, index).ok()?;
+                    let mut pen = Pen { d: String::new(), k: 1000.0 / face.units_per_em() as f32, at: (0.0, 0.0) };
+                    face.outline_glyph(ttf_parser::GlyphId(g), &mut pen);
+                    Some(Letter { w: advance, d: pen.d.trim_end().into(), bold: info.weight >= Weight::SEMIBOLD, italic: info.style != Style::Normal })
+                });
+                if let Some(l) = letter.flatten() {
+                    map.insert(c, l);
+                }
+            }
+            map
+        })
+        .collect()
+}
+
+#[tauri::command]
+pub async fn letter_outlines(wants: Vec<Want>) -> Vec<BTreeMap<char, Letter>> {
+    outlines(database(), &wants)
+}
+
 #[tauri::command]
 pub async fn pdf_fonts(wants: Vec<Want>) -> Found {
     find(database(), &wants)
@@ -182,6 +256,14 @@ pub async fn pdf_fonts(wants: Vec<Want>) -> Found {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn draws_letters_as_outlines() {
+        let got = outlines(database(), &[Want { family: "Helvetica".into(), bold: false, italic: false, text: "Aα ".into() }]);
+        let a = &got[0][&'A'];
+        assert!(a.d.contains('m') && a.d.ends_with('h') && a.w > 400.0 && a.w < 900.0, "{} {}", a.w, a.d);
+        assert!(!got[0][&'α'].d.is_empty() && got[0][&' '].d.is_empty());
+    }
 
     #[test]
     fn finds_and_cuts_the_letters_of_a_figure() {

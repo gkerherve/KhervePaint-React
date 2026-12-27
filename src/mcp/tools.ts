@@ -21,9 +21,15 @@ import { ARROWS, autoBalance, balanceText, parseEquation, STYLES, toEquation, ty
 import { REPR_MODES } from '../core/mol/repr.ts'
 import { changeModel, isLattice, modelOf, stacks } from '../core/three/models.ts'
 import { changeSolid, MATERIALS, solidOf } from '../core/three/solids.ts'
+import { cleanTex, unknownTex, type EquationTag } from '../core/figure/equation.ts'
+import { checkFigure, JOURNALS, journalOf, repair } from '../core/figure/journal.ts'
+import { readTable, type CurveKind, type Plot } from '../core/figure/plot.ts'
+import { readStructure, withoutHydrogens } from '../core/mol/files.ts'
+import { combineItems } from '../app/combine.ts'
+import { firstPlot, placeEquation, placePlot } from '../app/figureTools.ts'
 import * as doc from '../app/doc.ts'
 import { EXAMPLES } from '../app/examples.ts'
-import { build, canTurn, centre, fromKey, placeReaction, turn, VIEWS } from '../app/insert.ts'
+import { build, canTurn, centre, fromKey, placeReaction, placeStructure, turn, VIEWS } from '../app/insert.ts'
 import { nameOf } from '../app/names.ts'
 import { loadMyObjects, myObjects } from '../app/objects.ts'
 import { PRESETS } from '../app/page.ts'
@@ -99,7 +105,16 @@ export const TOOLS: ToolSpec[] = [
       atoms: say({ type: 'array', items: { type: 'array' } }, '[["C", x, y, z], …] in ångström, hydrogens included.'), bonds: say({ type: 'array', items: { type: 'array', items: INT } }, '[[atom, atom, order], …], atoms counted from 0.') }, ['x', 'y']) },
   { name: 'draw_reaction', description: 'A reaction scheme from one line, e.g. "ethanol + O2 -> CO2 + H2O" or "A + B <=>[H2SO4][80 °C] C(aq)". Names are drawn as structures. Balances it unless told not to. Give id to change a scheme on the page.',
     input_schema: obj({ equation: STR, x: say(NUM, 'Centre, mm.'), y: NUM, width: say(NUM, 'The widest it may be, mm.'), balance: BOOL, style: oneOf(STYLES.map(s => s[0])), arrow: oneOf(ARROWS.map(a => a[0])), names: say(BOOL, 'Write the compounds\' names under them.'), states: BOOL, id: INT }, ['equation']) },
+  { name: 'draw_equation', description: 'A typeset equation from LaTeX, e.g. "E = \\frac{hc}{\\lambda}"; \\ce{H2SO4} works too. With id it replaces that equation.',
+    input_schema: obj({ tex: STR, x: say(NUM, 'Centre, mm.'), y: NUM, size: say(NUM, 'Letters in points; 10 when left out.'), id: INT }, ['tex']) },
+  { name: 'draw_graph', description: 'A graph from a table: text with one row a line, columns apart by tabs or commas, the names in the first row. The first column goes across. It stays a graph: double-click edits it, and with id it is drawn again.',
+    input_schema: obj({ table: STR, kind: oneOf(['line', 'points', 'both', 'bars', 'area']), x: say(NUM, 'Centre, mm.'), y: NUM, width: say(NUM, 'mm'), height: say(NUM, 'mm'), x_label: STR, y_label: STR, title: STR,
+      x_min: NUM, x_max: NUM, y_min: NUM, y_max: NUM, log_x: BOOL, log_y: BOOL, reverse_x: say(BOOL, 'High values on the left, as for binding energies.'), grid: BOOL, legend: oneOf(['none', 'tr', 'tl', 'br', 'bl'], 'Which corner.'), font_size: say(NUM, 'pt'), id: INT }, ['table']) },
+  { name: 'draw_structure', description: 'A molecule or a crystal\'s unit cell from the text of a structure file: CIF, MOL, SDF, XYZ or PDB. It can be turned in 3D, and a cell stacked with configure_3d.',
+    input_schema: obj({ text: STR, format: oneOf(['cif', 'mol', 'sdf', 'xyz', 'pdb']), name: STR, show: oneOf(['molecule', 'cell', 'trace'], 'When the file offers more than one.'), as: oneOf(REPR_MODES.map(r => r[0])), hydrogens: BOOL, x: say(NUM, 'Centre, mm.'), y: NUM, width: say(NUM, 'mm') }, ['text', 'format']) },
   // ── changing ──
+  { name: 'combine_items', description: 'Make one shape of two or more closed ones: join them, cut the upper ones out of the lowest, keep the overlap, or take the overlap out. The lowest gives its look.', input_schema: obj({ ids: IDS, how: oneOf(['join', 'cut_out', 'overlap', 'exclude']) }, ['ids', 'how']) },
+  { name: 'check_figure', description: 'Hold the figure against what a journal asks for: letters too small, lines too thin, pictures too coarse, a page too large, objects over the edge. With fix, small letters and thin lines are enlarged.', input_schema: obj({ journal: oneOf(JOURNALS.map(j => j.id)), fix: BOOL }, ['journal']) },
   { name: 'update_items', description: 'Change items: place, size, turn, colours, text, a line\'s ends. Only the fields given change. For a group, stroke, fill and fonts apply to every shape in it.',
     input_schema: obj({ updates: { type: 'array', minItems: 1, items: obj({
       id: INT, x: say(NUM, 'New left, mm.'), y: say(NUM, 'New top, mm.'), cx: say(NUM, 'New centre, mm.'), cy: NUM, dx: say(NUM, 'Move by, mm.'), dy: NUM,
@@ -126,7 +141,7 @@ export const TOOLS: ToolSpec[] = [
   { name: 'save_drawing', description: 'Save to the drawing\'s own file. A drawing without one needs save_as.', input_schema: obj({}) },
   { name: 'open_drawing', description: 'Open an .svg (or an old .kpaint) from a path.', input_schema: obj({ path: STR, discard_unsaved_changes: DISCARD }, ['path']) },
   { name: 'save_as', description: 'Save as an editable .svg at a path.', input_schema: obj({ path: STR, overwrite: BOOL }, ['path']) },
-  { name: 'export_drawing', description: 'Write a picture: .png, .jpg, .pdf or a plain .svg, by the path\'s ending.', input_schema: obj({ path: STR, dpi: say(INT, '300 when left out.'), transparent: BOOL, crop: say(BOOL, 'Only as large as the drawing.'), overwrite: BOOL }, ['path']) },
+  { name: 'export_drawing', description: 'Write a picture: .png, .tif, .jpg, .pdf, .eps or a plain .svg, by the path\'s ending.', input_schema: obj({ path: STR, dpi: say(INT, '300 when left out.'), transparent: BOOL, crop: say(BOOL, 'Only as large as the drawing.'), overwrite: BOOL }, ['path']) },
   { name: 'insert_picture', description: 'Put a picture file (png, jpg, gif, webp, svg) on the page; x, y is its centre.', input_schema: obj({ path: STR, x: NUM, y: NUM, width: say(NUM, 'mm') }, ['path', 'x', 'y']) },
 ]
 
@@ -540,6 +555,60 @@ export class ToolExecutor {
     return { items: items.map(it => this.brief(it)) }
   }
   t_delete_items(a: Args): ToolResult { const items = this.many(a.ids); removeItems(doc.scene(), items); doc.select([]); doc.capture(); return { deleted: items.length } }
+  async t_draw_equation(a: Args): Promise<ToolResult> {
+    const old = given(a.id) ? this.find(a.id) : null
+    if (old && !(old.type === 'group' && old.equation)) fail(`Item ${String(a.id)} is not an equation.`)
+    const tex = cleanTex(String(a.tex ?? ''))
+    if (!tex.trim()) fail('The equation is empty.')
+    const bad = unknownTex(tex)
+    const was = old?.type === 'group' ? (old.equation as EquationTag).size : 0
+    const size = given(a.size) ? positive(a.size, 'size') * doc.scene().dpi / 72 : was || 10 * doc.scene().dpi / 72
+    const g = await placeEquation(tex, size, old as GroupItem | null, this.spot(a)) ?? fail('There is nothing to draw in it.')
+    return { items: [this.brief(g)], ...(bad.length ? { not_known: bad } : {}) }
+  }
+  t_draw_graph(a: Args): ToolResult {
+    const old = given(a.id) ? this.find(a.id) : null
+    if (old && !(old.type === 'group' && old.plot)) fail(`Item ${String(a.id)} is not a graph.`)
+    const cols = readTable(String(a.table ?? ''))
+    if (!cols.some(c => c.v.some(v => typeof v === 'number'))) fail('There are no numbers in the table.')
+    const p = firstPlot(cols)
+    const k = this.mm
+    if (given(a.width)) { p.w = positive(a.width, 'width') * k; if (!given(a.height)) p.h = p.w * 0.72 }
+    if (given(a.height)) p.h = positive(a.height, 'height') * k
+    if (given(a.font_size)) p.size = positive(a.font_size, 'font_size') * doc.scene().dpi / 72
+    if (given(a.kind)) { const kind = choice(a.kind, ['line', 'points', 'both', 'bars', 'area'], 'kind') as CurveKind; p.curves.forEach(c => { c.kind = kind }) }
+    if (given(a.x_label)) p.x.label = String(a.x_label)
+    if (given(a.y_label)) p.y.label = String(a.y_label)
+    if (given(a.title)) p.title = String(a.title)
+    for (const [axis, side] of [[p.x, 'x'], [p.y, 'y']] as const) { axis.min = opt(a[`${side}_min`], `${side}_min`) ?? axis.min; axis.max = opt(a[`${side}_max`], `${side}_max`) ?? axis.max; if (given(a[`log_${side}`])) axis.log = !!a[`log_${side}`] }
+    if (given(a.reverse_x)) p.x.flip = !!a.reverse_x
+    if (given(a.grid)) p.grid = !!a.grid
+    if (given(a.legend)) p.legend = choice(a.legend, ['none', 'tr', 'tl', 'br', 'bl'], 'legend') as Plot['legend']
+    const g = placePlot(p, old as GroupItem | null, this.spot(a)) ?? fail('There is nothing to draw in it.')
+    return { items: [this.brief(g)], columns: cols.map(c => c.name) }
+  }
+  t_draw_structure(a: Args): ToolResult {
+    let f: ReturnType<typeof readStructure>
+    try { f = readStructure(`structure.${choice(a.format, ['cif', 'mol', 'sdf', 'xyz', 'pdb'], 'format')}`, String(a.text ?? '')) } catch (e) { return fail(message(e)) }
+    const kinds = f.shapes.map(q => q.kind)
+    const q = given(a.show) ? f.shapes.find(x => x.kind === a.show) ?? fail(`This file can be shown as: ${kinds.join(', ')}.`) : f.shapes[0]
+    const shape = a.hydrogens === false ? withoutHydrogens(q.shape) : q.shape
+    const repr = given(a.as) ? choice(a.as, REPR_MODES.map(r => r[0]), 'as') : q.kind === 'trace' ? 'sticks' : '3d'
+    const g = placeStructure({ name: String(a.name ?? f.name), atoms: shape.atoms, bonds: shape.bonds, edges: shape.edges, repr, ...(given(a.width) ? { box: positive(a.width, 'width') * this.mm } : {}) }, this.spot(a)) ?? fail('It could not be drawn.')
+    return { items: [this.brief(g)], atoms: shape.atoms.length, can_show: kinds, ...(f.notes.length ? { notes: f.notes } : {}) }
+  }
+  t_combine_items(a: Args): ToolResult {
+    const op = ({ join: 'unite', cut_out: 'cutout', overlap: 'intersect', exclude: 'exclude' } as const)[choice(a.how, ['join', 'cut_out', 'overlap', 'exclude'], 'how') as 'join']
+    const made = combineItems(this.many(a.ids, 2), op)
+    return typeof made === 'string' ? fail(made) : { items: [this.brief(made)] }
+  }
+  t_check_figure(a: Args): ToolResult {
+    const j = journalOf(String(a.journal)) ?? fail(`journal is one of ${JOURNALS.map(x => x.id).join(', ')}.`)
+    const s = doc.scene()
+    if (a.fix) { repair(s, j); doc.capture() }
+    return { asked: { letters_pt: j.text, lines_pt: j.line, pictures_dpi: j.photo, widths_mm: j.widths, height_mm: j.height }, found: checkFigure(s, j).map(i => ({ problem: i.kind, worst: r2(i.worst), items: i.items.map(idOf) })), note: 'General values of the publisher; the journal\'s own page has the last word.' }
+  }
+  private spot(a: Args) { const s = doc.scene(); return given(a.x) || given(a.y) ? this.at(a.x ?? s.width / 2 / this.mm, a.y ?? s.height / 2 / this.mm) : { x: s.width / 2, y: s.height / 2 } }
   t_group_items(a: Args): ToolResult { const g = groupItems(doc.scene(), this.many(a.ids, 2)) ?? fail('Give two items or more.'); return this.done([g]) }
   t_ungroup_items(a: Args): ToolResult {
     const items = this.many(a.ids)
@@ -640,7 +709,7 @@ export class ToolExecutor {
   }
   async t_save_as(a: Args): Promise<ToolResult> { const path = await this.mayWrite(a, ['svg']); if (!(await this.host.save(path))) fail(`Could not write ${path}.`); return { saved: path } }
   async t_export_drawing(a: Args): Promise<ToolResult> {
-    const path = await this.mayWrite(a, ['png', 'jpg', 'pdf', 'svg'])
+    const path = await this.mayWrite(a, ['png', 'tif', 'jpg', 'pdf', 'eps', 'svg'])
     if (path === getState().path) fail('That is the drawing\'s own file: a plain picture would replace it. Choose another name.')
     const dpi = opt(a.dpi, 'dpi') ?? 300
     if (dpi < 36 || dpi > 1200) fail('dpi goes from 36 to 1200.')
