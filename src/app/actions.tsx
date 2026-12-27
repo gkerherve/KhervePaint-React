@@ -107,6 +107,12 @@ const WITH: Record<string, (v: string) => unknown> = {
     if (!items.length) { setSettings({ repr: v }); toast('New molecules are drawn this way.'); return }
     if (items.map(it => changeModel(it, { repr: v })).some(Boolean)) doc.capture()
   },
+  beside: v => {
+    const k = v as 'pdf' | 'png'
+    const was = doc.scene().beside ?? []
+    doc.setPage({ beside: was.includes(k) ? was.filter(q => q !== k) : [...was, k] })
+    toast(was.includes(k) ? `No ${v.toUpperCase()} beside the drawing any more.` : `Each save now writes a ${v.toUpperCase()} beside the drawing.`)
+  },
   cells: v => { const it = one(); if (it?.type === 'group' && it.model && changeModel(it, { cells: v.split('x').map(Number) })) doc.capture() },
   material: v => {
     setSettings({ solidMaterial: v })
@@ -143,6 +149,7 @@ export function liveChecked(id: string): boolean | null {
   }
   if (id.startsWith('tool:')) return s.tool === id.slice(5)
   if (id.startsWith('atom:')) return s.tool === 'chem_atom' && s.atom === id.slice(5)
+  if (id.startsWith('beside:')) return !!s.scene.beside?.includes(id.slice(7) as 'pdf')
   if (id.startsWith('dash:')) return (s.style.pen.dash ?? 'solid') === id.slice(5)
   if (id.startsWith('head:')) return s.style.arrowHead === id.slice(5)
   if (id.startsWith('width:')) return Math.abs(s.style.pen.width - Number(id.slice(6)) * s.scene.dpi / 72) < 0.05

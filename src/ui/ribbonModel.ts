@@ -91,6 +91,7 @@ const cmds: Command[] = [
   { id: 'save', text: '&Save', icon: 'save', shortcut: 'Ctrl+S', tooltip: 'Save as SVG: any program shows it, and kPaint opens it with every object editable' },
   { id: 'save_as', text: 'Save &As…', ribbon: 'Save As', icon: 'save_as', shortcut: 'Ctrl+Shift+S' },
   { id: 'export', text: 'Export…', ribbon: 'Export', icon: 'export', shortcut: 'Ctrl+E', tooltip: 'PNG, TIFF, JPEG, PDF, EPS or SVG at the resolution your journal asks for' },
+  { id: 'beside_menu', text: 'Picture beside the drawing', ribbon: 'Keep Beside', icon: 'image', popup: 'instant', tooltip: 'For a document that shows this drawing: a PDF or PNG of the same name, written again at each save', menu: [item('PDF', 'beside:pdf'), item('PNG', 'beside:png')] },
   { id: 'print', text: 'Print…', ribbon: 'Print', icon: 'print', shortcut: 'Ctrl+P', tooltip: 'Print the drawing at its real size' },
   { id: 'check', text: 'Check for a journal…', ribbon: 'Journal Check', icon: 'check', tooltip: 'Letters too small, lines too thin or pictures too coarse for the journal' },
   { id: 'copy_picture', text: 'Copy as picture', ribbon: 'Copy Picture', icon: 'copy_picture', shortcut: 'Ctrl+Shift+C', tooltip: 'Put the picked objects, or the whole page, on the clipboard as a picture' },
@@ -298,7 +299,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   { name: 'Page', groups: [
     { label: 'Size', large: [{ widget: 'pagesize' }, 'page_size', 'fit_page', 'infinite'] },
     { label: 'Grid & Guides', large: ['grid', 'snap', 'guides', 'rulers'] },
-    { label: 'Export', large: ['check', 'export', 'print', 'copy_picture', 'save_as'] },
+    { label: 'Export', large: ['check', 'export', 'print', 'beside_menu', 'copy_picture', 'save_as'] },
   ] },
   { name: 'View', groups: [
     { label: 'Zoom', large: ['zoom_in', 'zoom_out', 'zoom_fit', 'zoom_real', 'zoom_sel'] },

@@ -15,6 +15,7 @@ import { getState, setState, useStore } from './app/store.ts'
 import { Canvas } from './canvas/Canvas.tsx'
 import { AppDialogs } from './ui/AppDialogs.tsx'
 import { DialogHost } from './ui/Dialogs.tsx'
+import { LinkBar } from './ui/LinkBar.tsx'
 import { ObjectsPanel } from './ui/ObjectsPanel.tsx'
 import { Ribbon } from './ui/Ribbon.tsx'
 import type { ContextKind } from './ui/ribbonModel.ts'
@@ -103,7 +104,7 @@ export default function App() {
       {bar && <TitleBar kind={bar} />}
       {start ? <StartPage /> : <>
         <Ribbon cmd={cmd} context={context} titleBar={!!bar} />
-        <div className='work'>{objects && <ObjectsPanel />}<Canvas />{props && <SidePanel />}</div>
+        <LinkBar /><div className='work'>{objects && <ObjectsPanel />}<Canvas />{props && <SidePanel />}</div>
       </>}
       <StatusBar />
       <AppDialogs />

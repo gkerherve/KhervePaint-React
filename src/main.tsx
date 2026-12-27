@@ -10,6 +10,7 @@ import { blankScene, confirmDiscard, openFile, startTitleService } from './app/f
 import { getState, setState } from './app/store.ts'
 import { resetHistory } from './app/doc.ts'
 import * as doc from './app/doc.ts'
+import { startLinked } from './app/linked.ts'
 import { dropCopy, offerRecovery, startRecovery } from './app/recovery.ts'
 import { runAction } from './app/actions.tsx'
 import { isTauri, launchArgs, onOpenFiles, openedFiles, pageLog } from './platform/tauri.ts'
@@ -51,6 +52,7 @@ if (splash) {
   resetHistory()
   startTitleService()
   startRecovery()
+  startLinked()
   void splashStep('Building the window')
   void startMcpIfEnabled()
   scheduleUpdates()

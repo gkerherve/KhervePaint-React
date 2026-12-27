@@ -130,3 +130,8 @@
 .sb-zoom button:hover { background: var(--kp-hover); }
 .sb-zoom .sb-pct { width: 50px; text-align: right; font-variant-numeric: tabular-nums; }
 .sb-zoom input { width: 110px; accent-color: var(--kp-accent); }
+.linkbar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-bottom: 1px solid var(--border); background: var(--kp-pick); color: var(--text); }
+.linkbar span { flex: 1; }
+.linkbar button { height: 25px; padding: 0 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--base); color: var(--text); font: inherit; }
+.linkbar button.primary { background: var(--kp-accent); border-color: var(--kp-accent); color: #fff; }
+.linkbar button:disabled { opacity: .5; }

@@ -1162,3 +1162,17 @@ These are the usual values: see the journal’s own page for authors.|Ce sont le
 no font on this computer has these letters: {0}|aucune police de cet ordinateur n’a ces lettres : {0}|ninguna fuente de este equipo tiene estas letras: {0}|本机没有字体包含这些字符:{0}
 the picture is too large to draw|l’image est trop grande à dessiner|la imagen es demasiado grande para dibujarla|图片过大,无法绘制
 {0} objects reach over the edge of the page.|{0} objets dépassent le bord de la page.|{0} objetos sobresalen del borde de la página.|{0} 个对象超出页面边缘。
+Picture beside the drawing|Image à côté du dessin|Imagen junto al dibujo|图形旁的图片
+Keep beside|Garder à côté|Mantener al lado|同步图片
+For a document that shows this drawing: a PDF or PNG of the same name, written again at each save|Pour un document qui montre ce dessin : un PDF ou PNG du même nom, réécrit à chaque enregistrement|Para un documento que muestra este dibujo: un PDF o PNG con el mismo nombre, reescrito en cada guardado|供引用此图形的文档使用:同名的 PDF 或 PNG,每次保存时重新写入
+Each save now writes a {0} beside the drawing.|Chaque enregistrement écrit maintenant un {0} à côté du dessin.|Cada guardado escribe ahora un {0} junto al dibujo.|现在每次保存都会在图形旁写入 {0}。
+Keep mine|Garder la mienne|Conservar la mía|保留我的
+No {0} beside the drawing any more.|Plus de {0} à côté du dessin.|Ya no hay {0} junto al dibujo.|不再在图形旁写入 {0}。
+Read it again|Relire|Leer de nuevo|重新读取
+Sent to {0}|Envoyé à {0}|Enviado a {0}|已发送到 {0}
+The {0} beside the drawing could not be written: {1}|Le {0} à côté du dessin n’a pas pu être écrit : {1}|No se pudo escribir el {0} junto al dibujo: {1}|无法写入图形旁的 {0}:{1}
+This drawing is in {0}: each save updates it there.|Ce dessin est dans {0} : chaque enregistrement l’y met à jour.|Este dibujo está en {0}: cada guardado lo actualiza allí.|此图形位于 {0} 中:每次保存都会在那里更新。
+Update and close|Mettre à jour et fermer|Actualizar y cerrar|更新并关闭
+Update {0}|Mettre à jour {0}|Actualizar {0}|更新 {0}
+{0} was changed by another program and read again.|{0} a été modifié par un autre programme et relu.|{0} fue modificado por otro programa y se leyó de nuevo.|{0} 已被其他程序修改并重新读取。
+“{0}” was changed by another program. Read it again and lose the changes made here?|« {0} » a été modifié par un autre programme. Le relire et perdre les changements faits ici ?|Otro programa modificó «{0}». ¿Leerlo de nuevo y perder los cambios hechos aquí?|“{0}”已被其他程序修改。重新读取并放弃此处的更改?

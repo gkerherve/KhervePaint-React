@@ -16,6 +16,7 @@ import { APP_NAME, SHORT_NAME } from '../version.ts'
 import { askChoice } from '../ui/Dialogs.tsx'
 import { markSaved, resetHistory } from './doc.ts'
 import { makeEps } from './epsParts.ts'
+import { hostOf, noteFile, writeBeside } from './linked.ts'
 import { pdfParts } from './pdfParts.ts'
 import { presetOf, presetPx } from './page.ts'
 import { getState, setSettings, setState, subscribe, toast } from './store.ts'
@@ -71,6 +72,7 @@ export async function openFile(path?: string): Promise<boolean> {
       name = f.name; from = f.path; text = new TextDecoder().decode(f.bytes)
     }
     openText(text, name, from)
+    await noteFile(from)
     return true
   } catch (e) {
     toast(`Could not open ${path ? baseName(path) : 'the file'}: ${e instanceof Error ? e.message : e}`, 7000)
@@ -85,6 +87,8 @@ export function openText(text: string, name: string, path: string | null): void 
   if (path) remember(path)
 }
 function remember(path: string): void {
+  // A cell's own file is gone tomorrow.
+  if (hostOf(path)) return
   setSettings({ recent: [path, ...getState().settings.recent.filter(p => p !== path)].slice(0, 20) })
 }
 export const clearRecent = () => setSettings({ recent: [] })
@@ -100,7 +104,10 @@ export async function writeDrawing(path: string): Promise<boolean> {
   setState({ path })
   remember(path)
   markSaved()
-  toast(`Saved ${baseName(path)}`)
+  const host = hostOf(path)
+  toast(host ? `Sent to ${host}` : `Saved ${baseName(path)}`)
+  await noteFile(path)
+  await writeBeside(path)
   return true
 }
 export async function saveAs(): Promise<boolean> {

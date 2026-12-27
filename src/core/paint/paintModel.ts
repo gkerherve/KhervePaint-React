@@ -668,6 +668,8 @@ export interface Scene {
   raster: string | null
   // The layers, bottom to top; none: everything is on one.
   layers?: LayerInfo[]
+  // Pictures of the page written beside the file at each save.
+  beside?: ('pdf' | 'png')[]
   rasterW?: number
   rasterH?: number
   // Top-level vector items, bottom to top (vector_items()).

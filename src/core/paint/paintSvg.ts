@@ -28,7 +28,7 @@ import {
   type Rect, type Scene, type TextItem,
 } from './paintModel.ts'
 import { pyG } from './paintFormat.ts'
-import { cleanLayers, isHidden, readTagDict, readTags, tagDict, writeTags } from './paintTags.ts'
+import { cleanBeside, cleanLayers, isHidden, readTagDict, readTags, tagDict, writeTags } from './paintTags.ts'
 
 export const SVG_NS = 'http://www.w3.org/2000/svg'
 export const XLINK_NS = 'http://www.w3.org/1999/xlink'
@@ -444,6 +444,7 @@ export function saveSvg(s: Scene): string {
   set(root, 'kp:grid-snap', s.snap ? '1' : '0')
   set(root, 'kp:infinite', s.infinite ? '1' : '0')
   if (s.layers) set(root, 'kp:layers', JSON.stringify(s.layers))
+  if (s.beside?.length) set(root, 'kp:beside', s.beside.join(' '))
   if (s.raster) {
     const img = el('image', root)
     set(img, 'x', '0'); set(img, 'y', '0')
@@ -1042,6 +1043,8 @@ export function loadSvg(text: string): Scene {
   } else Object.assign(scene, { gridMm: 5, showGrid: false, snap: false, infinite: false })   // another program's file
   const layers = cleanLayers(jsonOrNull(kp(root, 'layers')))
   if (layers) scene.layers = layers
+  const beside = cleanBeside((kp(root, 'beside') ?? '').split(' '))
+  if (beside) scene.beside = beside
   // Map every element that carries an id, so <use href="#id"> can find
   // its referent (glyphs/markers/ticks defined once in <defs>).
   const defs = new Map<string, XElement>()
@@ -1426,7 +1429,7 @@ export function qtPathFromCmds(cmds: Cmd[]): Cmd[] {
 export function sceneToDict(s: Scene): Record<string, unknown> {
   return { format: 'kpaint', version: 13, width: Math.trunc(s.width), height: Math.trunc(s.height), dpi: s.dpi,
     grid: { mm: s.gridMm, show: s.showGrid, snap: s.snap, infinite: s.infinite },
-    raster: s.raster ?? '', rasterW: s.rasterW, rasterH: s.rasterH, ...(s.layers ? { layers: structuredClone(s.layers) } : {}),
+    raster: s.raster ?? '', rasterW: s.rasterW, rasterH: s.rasterH, ...(s.layers ? { layers: structuredClone(s.layers) } : {}), ...(s.beside?.length ? { beside: [...s.beside] } : {}),
     items: vectorItems(s).map(itemToDict) }
 }
 
@@ -1446,6 +1449,8 @@ export function dictToScene(data: Record<string, unknown>): Scene {
   }
   const layers = cleanLayers(data.layers)
   if (layers) s.layers = layers
+  const beside = cleanBeside(data.beside)
+  if (beside) s.beside = beside
   for (const d of (data.items ?? []) as Record<string, unknown>[]) s.items.push(itemFromDict(d))
   return s
 }

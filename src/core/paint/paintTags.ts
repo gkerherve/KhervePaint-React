@@ -88,6 +88,7 @@ export const layerOf = (s: Scene, it: Item): LayerInfo => {
   const all = layersOf(s)
   return all.find(l => l.id === (it as Tags).layer) ?? all[0]
 }
+export const cleanBeside = (v: unknown): ('pdf' | 'png')[] | null => { const l = (Array.isArray(v) ? v : []).filter((k): k is 'pdf' | 'png' => k === 'pdf' || k === 'png'); return l.length ? [...new Set(l)] : null }
 export const isHidden = (s: Scene, it: Item): boolean => !!((it as Tags).hidden || layerOf(s, it).hidden)
 export const isLocked = (s: Scene, it: Item): boolean => !!((it as Tags).locked || layerOf(s, it).locked)
 export const cleanLayers = (v: unknown): LayerInfo[] | undefined => {
