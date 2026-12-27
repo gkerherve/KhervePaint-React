@@ -28,6 +28,8 @@ export interface Settings {
   guides: boolean
   // Lines and arrows hold on to the objects they are drawn to.
   attach: boolean
+  // Panel letters as they were put last.
+  panels: { style: string, size: number, bold: boolean, inside: boolean, color: string }
   preset: string
   colors: string[]
   // Objects used lately, "lib:name", newest first.
@@ -44,7 +46,7 @@ export interface Settings {
   language: string
   updateSkip: number
 }
-const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true, attach: true,
+const SETTINGS: Settings = { recent: [], theme: 'light', showStart: true, objectsPanel: true, propsPanel: true, rulers: true, guides: true, attach: true, panels: { style: 'a', size: 8, bold: true, inside: false, color: '#ff000000' },
   preset: 'acs1', colors: [], lately: [], repr: '3d', solidColor: '#5b8fd9', solidMaterial: 'plastic', mcpEnabled: false, mcpPort: 0, mcpAccess: 'full', updateCheck: true, language: 'en', updateSkip: 0 }
 const KEY = 'kpaint.settings'
 

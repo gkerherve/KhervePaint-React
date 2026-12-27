@@ -14,7 +14,7 @@ import { changeModel, modelOf, molOf } from '../core/three/models.ts'
 import { capture, touch } from '../app/doc.ts'
 import { take } from '../app/insert.ts'
 import { setState } from '../app/store.ts'
-import { Frame } from './AppDialogs.tsx'
+import { Frame } from './Frame.tsx'
 
 const close = () => setState({ dialog: null })
 const [W, H] = [440, 380]

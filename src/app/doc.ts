@@ -12,8 +12,10 @@ import {
   copyDicts, explodeItems, fitToContent, groupItems, mirrorItem, removeItems, reorder, spawn, ungroupItems,
 } from '../core/paint/paintOps.ts'
 import { dictToScene, sceneToDict } from '../core/paint/paintSvg.ts'
-import { follow, letGo } from '../core/paint/links.ts'
+import { letGo } from '../core/paint/links.ts'
+import { syncFigures } from '../core/figure/sync.ts'
 import { isHidden, isLocked, sortLayers } from '../core/paint/paintTags.ts'
+import type { ScaleBar } from '../core/figure/measure.ts'
 import { currentBrush, type Style } from '../canvas/editorTools.ts'
 import { getState, setState, toast } from './store.ts'
 
@@ -46,8 +48,8 @@ function flattenStack(): void {
   s.items = sortLayers(s, vectorItems(s), getState().layer)
   for (const it of s.items) it.z = 0
 }
-// Attached arrows go to where their objects are.
-export function followLinks(): void { for (const it of follow(scene())) touch(it) }
+// Attached arrows, scale bars, letters… go to where their objects are.
+export function followLinks(): void { for (const it of syncFigures(scene())) touch(it) }
 // What can be picked and changed on the page.
 export const liveItems = (s = scene()): Item[] => vectorItems(s).filter(it => !isHidden(s, it) && !isLocked(s, it))
 
@@ -364,10 +366,14 @@ function scaleWhole(it: Item, k: number): void {
   else if (it.type === 'text') it.size *= k
   else if (it.type === 'image') it.scale = (it.scale || 1) * k
   if (it.type !== 'group' && 'label' in it && it.labelSize) it.labelSize *= k
+  if (it.calib && it.type !== 'image') it.calib = { ...it.calib, per: it.calib.per / k }
+  for (const e of ['from', 'to'] as const) if (it[e]?.was) it[e] = { ...it[e], was: [it[e].was![0] * k, it[e].was![1] * k] }
+  if (it.panel) it.panel = { ...it.panel, b: [it.panel.b[0] * k, it.panel.b[1] * k] }
   if (it.type === 'group') {
     if (it.matrix) it.matrix = [it.matrix[0], it.matrix[1], it.matrix[2], it.matrix[3], it.matrix[4] * k, it.matrix[5] * k]
     for (const key of ['model_box']) if (typeof it[key as keyof GroupItem] === 'number') (it as unknown as Record<string, number>)[key] *= k
     if (it.solid) it.solid = { ...(it.solid as object), box: Number((it.solid as { box: number }).box) * k }
+    if (it.scalebar) { const b = it.scalebar as ScaleBar; it.scalebar = { ...b, per: b.per / k, size: b.size * k, thick: b.thick * k, ...(b.m ? { m: b.m.map(v => v * k) } : {}) } }
     if (it.reaction) it.reaction = { ...(it.reaction as object), unit: Number((it.reaction as { unit?: number }).unit ?? 40) * k }
   }
   centerOrigin(it)

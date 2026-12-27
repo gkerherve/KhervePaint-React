@@ -7,19 +7,21 @@
 // changing what the view looks at, so it stays sharp at any size.
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointer } from 'react'
 import {
-  ARC_KINDS, ARROW, boundingRect, BUCKET, centerOrigin, CHEM_ATOM, CHEM_BOND_TOOLS, CHEM_CHAIN, CHEM_PLACE_TOOLS, CHEM_TOOLS, CIRCLE, color, colorArgb,
+  ARC_KINDS, ARROW, boundingRect, BUCKET, centerOrigin, CHEM_ATOM, CHEM_BOND_TOOLS, CHEM_CHAIN, CHEM_PLACE_TOOLS, CHEM_TOOLS, CIRCLE, color, DIMENSION, colorArgb,
   colorName, ERASER, gridSize, isLine, LINE, itemToParent, makeBox, makeLine, makePath, makePolygon, makeText, PENCIL, PICKER, POINTER, POLYGON_KINDS,
   PROTRACTOR, RECT, RECT_TOOLS, ROOM, ROUNDRECT, snap, TEXT, textBounds, TWO_POINT_TOOLS, vectorItems, withAlphaF, contentRect,
-  type BoxItem, type Cmd, type GroupItem, type Item, type PathItem, type Pt, type Rect, type Scene, type TextItem,
+  type BoxItem, type Cmd, type GroupItem, type Item, type PathItem, type PenDict, type Pt, type Rect, type Scene, type TextItem,
 } from '../core/paint/paintModel.ts'
 import {
   applyRect, chemBond, chemConstrain, finishAngle, finishRoom, placeChemAtom, placeChemRing, removeItems, shapeRect,
 } from '../core/paint/paintOps.ts'
-import { cssFamily, itemPrims, primsToSvg, sceneToSvg } from '../core/paint/paintRender.ts'
+import { cssFamily, dimensionLabel, itemPrims, primsToSvg, sceneToSvg } from '../core/paint/paintRender.ts'
 import { labelOf } from '../core/paint/paintSvg.ts'
-import { hold, holdAt, letGo, PLACES, placeOf, type Held } from '../core/paint/links.ts'
+import { hold, holdAt, letGo, placesOf, placeOf, type Held } from '../core/paint/links.ts'
 import { freshIds, isHidden } from '../core/paint/paintTags.ts'
 import { canDraw } from '../app/layers.ts'
+import { areaStyle } from '../app/figureTools.ts'
+import { areaLabel, pictureAt, stamp } from '../core/figure/measure.ts'
 import { FIT_EVENT } from '../app/file.ts'
 import { build, canTurn, fromKey, put, putPicture, setViewCentre, turn } from '../app/insert.ts'
 import { boundsOf, capture, followLinks, inkRect, liveItems, recenter, redraw, select, selectNew, setFill, setPen, touch, versionOf } from '../app/doc.ts'
@@ -53,7 +55,7 @@ type Gesture =
   | { k: 'crop', start: Pt }
 
 const FREE = [PENCIL, 'brush', 'marker']
-const CLICKS = ['curve', 'polyline', 'polygon_free', CHEM_CHAIN, PROTRACTOR]
+const CLICKS = ['curve', 'polyline', 'polygon_free', CHEM_CHAIN, PROTRACTOR, 'area']
 let lastId = 0
 const ids = new WeakMap<Item, number>()
 const idOf = (it: Item) => { let i = ids.get(it); if (!i) { i = ++lastId; ids.set(it, i) } return i }
@@ -188,6 +190,18 @@ export function Canvas() {
     stopClicks()
     if (pts.length < 2) return
     const st = getState().style
+    if (tool === 'area') {
+      if (pts.length < 3) return
+      const a = makePolygon('polygon', pts.map(p => [p.x, p.y]), measurePen(scene, pts[0], st.pen), null)
+      centerOrigin(a)
+      a.measure = { kind: 'area' }
+      stamp(scene, a)
+      areaStyle(a)
+      scene.items.push(a)
+      selectNew([a])
+      capture()
+      return
+    }
     const cmds = tool === 'curve' ? through(pts, closed) : polyline(pts, closed)
     const it = makePath(cmds, { ...st.pen }, closed ? currentBrush(st) : null)
     centerOrigin(it)
@@ -201,10 +215,10 @@ export function Canvas() {
   const click = (e: RPointer, raw: Pt) => {
     const st = getState().style
     const pts = clicks.current
-    if (e.button === 2) { if (tool === 'curve' || tool === 'polyline') finishClicks(); else stopClicks(); return }
+    if (e.button === 2) { if (tool === 'curve' || tool === 'polyline' || tool === 'area') finishClicks(); else stopClicks(); return }
     if (tool === PROTRACTOR) {
       if (pts.length < 2) { pts.push(raw); return }
-      const g = finishAngle(scene, pts[0], pts[1], raw, { ...st.pen })
+      const g = finishAngle(scene, pts[0], pts[1], raw, measurePen(scene, pts[0], st.pen))
       stopClicks()
       if (g) { selectNew([g]); capture() }
       return
@@ -243,7 +257,7 @@ export function Canvas() {
       gesture.current = { k: 'pan', x: e.clientX, y: e.clientY, view: viewRef.current }
       return
     }
-    if (tool !== POINTER && tool !== PICKER && tool !== ERASER && !canDraw()) return
+    if (![POINTER, PICKER, ERASER, 'set_scale'].includes(tool) && !canDraw()) return
     if (CLICKS.includes(tool)) { click(e, raw); return }
     if (e.button !== 0) return
     box.current!.setPointerCapture(e.pointerId)
@@ -279,7 +293,12 @@ export function Canvas() {
     let it: Item | null = null
     const from = tool === LINE || tool === ARROW ? grip(raw, e) : null
     if (from) pos = from.p
-    if (TWO_POINT_TOOLS.includes(tool)) { const li = makeLine(tool as 'line', pos.x, pos.y, pos.x, pos.y, { ...st.pen }); if (tool === ARROW) li.head = st.arrowHead; it = li }
+    if (tool === 'set_scale') {
+      if (!pictureAt(scene, raw)) { toast('Start the line on the picture.'); return }
+      pos = raw
+      it = makeLine('dimension', raw.x, raw.y, raw.x, raw.y, { color: '#ffe0301e', width: 2 / z })
+      Object.assign(it, { capStyle: 'ticks' })
+    } else if (TWO_POINT_TOOLS.includes(tool)) { const li = makeLine(tool as 'line', pos.x, pos.y, pos.x, pos.y, { ...st.pen }); if (tool === ARROW) li.head = st.arrowHead; it = li; if (tool === DIMENSION) { stamp(scene, li, raw); li.pen = measurePen(scene, raw, st.pen) } }
     else if (CHEM_BOND_TOOLS.includes(tool)) it = chemBond(tool.split('_')[1], pos, pos, st.pen)
     else if (RECT_TOOLS.includes(tool)) {
       const r = { x: pos.x, y: pos.y, w: 0, h: 0 }
@@ -373,9 +392,10 @@ export function Canvas() {
       const it = g.item
       let pos = toolPt(raw)
       if (isLine(it)) {
-        if (e.shiftKey) pos = straight(g.start, raw)
+        if (tool === 'set_scale') pos = e.shiftKey ? straight(g.start, raw) : raw
+        else if (e.shiftKey) pos = straight(g.start, raw)
         else if (tool === LINE || tool === ARROW) { g.to = grip(raw, e, it); setHeld(g.to); if (g.to) pos = g.to.p }
-        Object.assign(it, { x2: pos.x, y2: pos.y }); setNote({ p: raw, text: sizeText(scene, Math.hypot(pos.x - g.start.x, pos.y - g.start.y)) })
+        Object.assign(it, { x2: pos.x, y2: pos.y }); setNote({ p: raw, text: tool === 'set_scale' ? '' : it.calib ? dimensionLabel(it, scene.dpi) : sizeText(scene, Math.hypot(pos.x - g.start.x, pos.y - g.start.y)) })
       }
       else if (CHEM_BOND_TOOLS.includes(tool)) Object.assign(it, chemBond(tool.split('_')[1], g.start, chemConstrain(scene, g.start, raw), st.pen), { _origin: { x: 0, y: 0 } })
       else {
@@ -473,6 +493,14 @@ export function Canvas() {
       return
     }
     const p = shift ? straight(last, toolPt(raw)) : toolPt(raw)
+    if (tool === 'area') {
+      const a = makePolygon('polygon', [...pts, p].map(q => [q.x, q.y]), pen, null)
+      centerOrigin(a)
+      stamp(scene, a)
+      setPreview([a])
+      setNote({ p: raw, text: pts.length > 1 ? areaLabel(a, scene.dpi) : '' })
+      return
+    }
     setPreview([makePath(tool === 'curve' ? through([...pts, p]) : polyline([...pts, p]), pen, null)])
   }
 
@@ -507,6 +535,16 @@ export function Canvas() {
     const r = isLine(it) ? null : inkRect(it)
     const tiny = isLine(it) ? Math.hypot(it.x2 - it.x1, it.y2 - it.y1) * z < 3 : (r!.w + r!.h) * z < 5
     if (tiny) { removeItems(scene, [it]); redraw(); return }
+    if (tool === 'set_scale' && isLine(it)) {
+      const hit = pictureAt(scene, g.start)
+      removeItems(scene, [it])
+      redraw()
+      setState({ tool: POINTER })
+      if (!hit) return
+      const k = Math.hypot(hit.m[0], hit.m[1])
+      setState({ dialog: { kind: 'scale', data: { pic: hit.it, px: Math.hypot(it.x2 - it.x1, it.y2 - it.y1) / k } } })
+      return
+    }
     if (tool === ROOM) {
       const b = it as BoxItem
       removeItems(scene, [it])
@@ -631,7 +669,7 @@ export function Canvas() {
           ? <g key={h.role} transform={`translate(${sx(h.p.x)} ${sy(h.p.y)})`}><circle className='h-turn' r={7} /><path className='h-turn-arrow' d='M-3 -1.6 A3.4 3.4 0 1 1 -3.2 1.4 M-3.6 -3.8 L-3 -1.4 L-0.8 -2.2' /></g>
           : h.round ? <circle key={h.role} className='handle' cx={sx(h.p.x)} cy={sy(h.p.y)} r={4.5} />
             : <rect key={h.role} className='handle' x={sx(h.p.x) - 4} y={sy(h.p.y) - 4} width={8} height={8} rx={1.5} />))}
-        {held && <g className='held'>{!isBig(held.it) && PLACES.map((at, i) => { const p = placeOf(held.it, at); return <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2.8} /> })}
+        {held && <g className='held'>{!isBig(held.it) && placesOf(held.it).map((at, i) => { const p = placeOf(held.it, at); return <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2.8} /> })}
           <circle className={held.at ? 'on' : 'on free'} cx={sx(held.p.x)} cy={sy(held.p.y)} r={6.5} /></g>}
         {band && <rect className='band' x={sx(band.x)} y={sy(band.y)} width={band.w * z} height={band.h * z} />}
         {crop && single && <CropMask it={single} crop={crop} sx={sx} sy={sy} />}
@@ -643,6 +681,8 @@ export function Canvas() {
       {mode === 'points' && <div className='canvas-hint'>Drag the corners · Esc when done</div>}
       {mode === 'crop' && <div className='canvas-hint'>Drag over what to keep, then <button type='button' onPointerDown={e => e.stopPropagation()} onClick={() => window.dispatchEvent(new Event('kpaint-crop-now'))}>Crop</button> or Enter</div>}
       {tool === 'place' && <div className='canvas-hint'>Click to place · drag for its size · Shift+click for several · Esc to stop</div>}
+      {tool === 'area' && <div className='canvas-hint'>Click round the area · double-click or Enter ends</div>}
+      {tool === 'set_scale' && <div className='canvas-hint'>Drag along a length you know on the picture · Esc to stop</div>}
       {(tool === 'curve' || tool === 'polyline') && <div className='canvas-hint'>Click each point · double-click or Enter ends · click the first point to close</div>}
       {editing && <TextEditor key={idOf(editing)} it={editing} scene={scene} view={view} done={finishText} />}
       {menu && <Popup entries={contextEntries(topAt(menu.at))} anchor={menu.rect} cmd={cmd} onClose={() => setMenu(null)} />}
@@ -650,6 +690,8 @@ export function Canvas() {
   )
 }
 
+// Black would be lost on a micrograph: yellow, unless a colour was picked.
+const measurePen = (s: Scene, p: Pt, pen: PenDict): PenDict => ({ ...pen, ...(pictureAt(s, p) && /^#ff(1a1a1a|000000)$/i.test(pen.color) ? { color: '#ffffd21f' } : {}) })
 // A group of many shapes shows where it is held, not every place.
 const isBig = (it: Item) => it.type === 'group' && it.children.length > 400
 const inside = (p: Pt, r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h

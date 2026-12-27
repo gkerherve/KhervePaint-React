@@ -10,7 +10,7 @@ import { changeModel, cleanTilts, modelOf, modelSpecs, molOf, supercell, type Ti
 import { groupFrom } from '../core/three/solids.ts'
 import { capture, touch } from '../app/doc.ts'
 import { setState } from '../app/store.ts'
-import { Frame } from './AppDialogs.tsx'
+import { Frame } from './Frame.tsx'
 import { Num } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
 

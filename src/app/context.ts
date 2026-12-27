@@ -3,6 +3,7 @@
 //
 // The right-click menu, and what a double-click on an object opens.
 import { canLabel, isLine, type Item } from '../core/paint/paintModel.ts'
+import { canMeasure } from '../core/figure/measure.ts'
 import { canStack, isCrystal } from '../core/three/models.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
 import type { MenuEntry } from '../ui/ribbonModel.ts'
@@ -12,6 +13,7 @@ import { getState, setState } from './store.ts'
 export function editItem(it: Item): void {
   setState({ sel: [it] })
   if (it.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } })
+  else if (it.type === 'group' && it.scalebar) setState({ dialog: { kind: 'scalebar', data: it } })
   else if (canTurn(it)) setState({ mode: 'orbit' })
   else if (it.type === 'text' || canLabel(it)) {
     const b = it as { label?: string, labelSize?: number, labelFamily?: string }
@@ -44,7 +46,9 @@ export function contextEntries(under: Item | null): MenuEntry[] {
     if (crystal && canStack(String(one.model))) out.push({ text: 'Unit Cells', icon: 'crystal', items: [[1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 3, 1], [3, 3, 3]].map(c => cmd(c.join(' × '), `cells:${c.join('x')}`)) }, cmd('Tilt Cells…', 'tilt_cells', 'tilt'))
   }
   if (one?.type === 'group' && one.reaction) out.push(cmd('Edit Reaction…', 'edit_reaction', 'reaction'))
-  if (one?.type === 'image') out.push(cmd('Crop', 'crop', 'crop'), cmd('Remove Background', 'remove_bg', 'remove_bg'))
+  if (one?.type === 'image') out.push(cmd('Crop', 'crop', 'crop'), cmd('Remove Background', 'remove_bg', 'remove_bg'), cmd('Set the Scale…', 'set_scale', 'set_scale'), cmd('Add a Scale Bar…', 'scalebar', 'scalebar'))
+  if (one?.type === 'group' && one.scalebar) out.push(cmd('Edit Scale Bar…', 'scalebar', 'scalebar'))
+  if (one && canMeasure(one)) out.push(cmd(one.measure ? 'Hide Its Area' : 'Show Its Area', 'measure_area', 'area'))
   if (one?.type === 'path' || one?.type === 'polygon') out.push(cmd('Edit Points', 'points', 'points'))
   if (one && (one.type === 'text' || canLabel(one))) out.push(cmd(one.type === 'text' ? 'Edit Text' : 'Edit Label', 'edit_label', 'text'))
   if (one && !isLine(one) && one.type !== 'group' && one.type !== 'image' && one.type !== 'text') out.push(cmd('Extrude to 3D', 'extrude', 'extrude'), cmd('Revolve to 3D', 'revolve', 'revolve'))

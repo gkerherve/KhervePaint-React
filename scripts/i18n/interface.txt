@@ -875,3 +875,56 @@ This layer is locked. Unlock it, or pick another, in the Items list.|Ce calque e
 Unlock|Déverrouiller|Desbloquear|解锁
 Unlock and Show All|Tout déverrouiller et afficher|Desbloquear y mostrar todo|全部解锁并显示
 What is locked stays in place and cannot be picked|Ce qui est verrouillé reste en place et ne peut pas être sélectionné|Lo bloqueado se queda en su sitio y no se puede seleccionar|锁定的对象保持原位且无法选中
+A box behind it|Un fond derrière|Un recuadro detrás|带底框
+A true bar from the scale of the picture. It stays right when the picture is resized|Une barre exacte d’après l’échelle de l’image. Elle reste juste quand l’image change de taille|Una barra exacta según la escala de la imagen. Sigue siendo correcta al cambiar el tamaño|根据图片比例生成的真实比例尺，图片缩放后仍然准确
+Above the corner|Au-dessus du coin|Encima de la esquina|角的上方
+Add a Scale Bar|Ajouter une barre d’échelle|Añadir una barra de escala|添加比例尺
+Area|Aire|Área|面积
+Area of Shape|Aire de la forme|Área de la forma|形状面积
+Bar thickness, points|Épaisseur de la barre, en points|Grosor de la barra, en puntos|比例尺粗细（磅）
+Black|Noir|Negro|黑色
+Change the scale|Changer l’échelle|Cambiar la escala|更改比例
+Click round an area; it is written inside, in real units when the picture has a scale|Cliquez autour d’une zone ; son aire s’écrit dedans, en unités réelles si l’image a une échelle|Haga clic alrededor de una zona; su área se escribe dentro, en unidades reales si la imagen tiene escala|沿区域逐点单击，面积会写在其中；图片设有比例时使用真实单位
+Click round the area · double-click or Enter ends|Cliquez autour de la zone · double-clic ou Entrée pour finir|Haga clic alrededor de la zona · doble clic o Intro para terminar|沿区域逐点单击 · 双击或回车结束
+Drag along a length you know on the picture · Esc to stop|Glissez le long d’une longueur connue sur l’image · Échap pour arrêter|Arrastre a lo largo de una longitud conocida de la imagen · Esc para salir|沿图片上已知的长度拖动 · Esc 取消
+Draw a known length|Tracer une longueur connue|Trazar una longitud conocida|绘制已知长度
+Edit Scale Bar|Modifier la barre d’échelle|Editar la barra de escala|编辑比例尺
+Figure|Figure|Figura|图形
+Hide Its Area|Masquer son aire|Ocultar su área|隐藏面积
+Inside the corner|Dans le coin|Dentro de la esquina|角的内侧
+Length|Longueur|Longitud|长度
+Length of the bar|Longueur de la barre|Longitud de la barra|比例尺长度
+Length of the line|Longueur du trait|Longitud de la línea|线段长度
+Letter size, points|Taille des lettres, en points|Tamaño de las letras, en puntos|字母大小（磅）
+Letters|Lettres|Letras|字母
+Measure on Pictures|Mesurer sur les images|Medir en imágenes|在图片上测量
+No picture is picked, so the bar shows printed millimetres.|Aucune image n’est sélectionnée : la barre donne des millimètres imprimés.|No hay ninguna imagen seleccionada: la barra muestra milímetros impresos.|未选择图片，比例尺以打印毫米为准。
+Panel Letters|Lettres des panneaux|Letras de panel|分图字母
+Pick a closed shape first, or draw one with the Area tool.|Sélectionnez d’abord une forme fermée, ou tracez-en une avec l’outil Aire.|Seleccione antes una forma cerrada, o dibuje una con la herramienta Área.|请先选择一个闭合形状，或用面积工具绘制。
+Pick the picture to set the scale of.|Sélectionnez l’image dont il faut régler l’échelle.|Seleccione la imagen cuya escala quiere fijar.|请选择要设置比例的图片。
+Place|Position|Posición|位置
+Put a picture on the page first.|Mettez d’abord une image sur la page.|Ponga antes una imagen en la página.|请先在页面上放置图片。
+Put a, b, c on the pictures and graphs of the figure, or on what is picked|Met a, b, c sur les images et graphiques de la figure, ou sur la sélection|Pone a, b, c en las imágenes y gráficos de la figura, o en lo seleccionado|为图中的图片和图表（或所选对象）加上 a、b、c
+Put the pictures or graphs of the figure on the page first.|Mettez d’abord les images ou graphiques de la figure sur la page.|Ponga antes las imágenes o gráficos de la figura en la página.|请先将图中的图片或图表放到页面上。
+Red|Rouge|Rojo|红色
+Say what a length on the picture is; dimensions, areas and scale bars then show real sizes|Indiquez ce que mesure une longueur de l’image ; cotes, aires et barres d’échelle donnent alors les tailles réelles|Indique cuánto mide una longitud de la imagen; cotas, áreas y barras de escala muestran entonces tamaños reales|指定图片上某段长度的实际值，之后标注、面积和比例尺都显示真实尺寸
+Scale|Échelle|Escala|比例
+Scale of the picture|Échelle de l’image|Escala de la imagen|图片比例
+Set Scale|Régler l’échelle|Fijar escala|设置比例
+Set its scale|Régler son échelle|Fijar su escala|设置其比例
+Set the Scale|Régler l’échelle|Fijar la escala|设置比例
+Set the scale of a picture|Régler l’échelle d’une image|Fijar la escala de una imagen|设置图片比例
+Show Its Area|Afficher son aire|Mostrar su área|显示面积
+Show the area of a shape|Afficher l’aire d’une forme|Mostrar el área de una forma|显示形状的面积
+Start the line on the picture.|Commencez le trait sur l’image.|Empiece la línea en la imagen.|请从图片上开始画线。
+Text size, points|Taille du texte, en points|Tamaño del texto, en puntos|文字大小（磅）
+The line is|Le trait mesure|La línea mide|线段长度为
+The whole width is|La largeur totale est|El ancho total es|整个宽度为
+Thickness|Épaisseur|Grosor|粗细
+This picture has no scale yet, so the bar shows printed millimetres.|Cette image n’a pas encore d’échelle : la barre donne des millimètres imprimés.|Esta imagen aún no tiene escala: la barra muestra milímetros impresos.|此图片尚未设置比例，比例尺以打印毫米为准。
+Type the field of view, or draw along the scale bar the microscope printed and type its length.|Tapez le champ de vue, ou tracez le long de la barre imprimée par le microscope et tapez sa longueur.|Escriba el campo de visión, o trace a lo largo de la barra impresa por el microscopio y escriba su longitud.|输入视场宽度，或沿显微镜自带的比例尺画线并输入其长度。
+Type what the line you drew measures.|Tapez ce que mesure le trait que vous avez tracé.|Escriba cuánto mide la línea que ha trazado.|输入所画线段的实际长度。
+White|Blanc|Blanco|白色
+Width of the picture|Largeur de l’image|Ancho de la imagen|图片宽度
+Yellow|Jaune|Amarillo|黄色
+{0} panels, lettered row by row from the top left. The letters move with their panels.|{0} panneaux, lettrés rangée par rangée depuis le coin supérieur gauche. Les lettres suivent leurs panneaux.|{0} paneles, con letras fila por fila desde arriba a la izquierda. Las letras se mueven con sus paneles.|{0} 个分图，从左上角起逐行编号。字母随分图移动。

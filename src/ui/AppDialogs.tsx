@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Gwilherm Kerherve. GPL-3.0-or-later: see LICENSE.
 //
 // The app's own dialogs: drawing size, export, a molecule, a reaction.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { contentRect, newScene, type GroupItem } from '../core/paint/paintModel.ts'
+import { useMemo, useState, type ReactNode } from 'react'
+import { contentRect, newScene, type GroupItem, type ImageItem } from '../core/paint/paintModel.ts'
 import { sceneToSvg } from '../core/paint/paintRender.ts'
 import { specToItem } from '../core/paint/paintOps.ts'
 import { buildMolecule, COMPOUNDS } from '../core/mol/chem.ts'
@@ -18,26 +18,14 @@ import { getState, setSettings, setState, useStore } from '../app/store.ts'
 import { BuilderDialog } from './BuilderDialog.tsx'
 import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
+import { Frame } from './Frame.tsx'
+import { PanelsDialog, ScaleBarDialog, ScaleDialog } from './FigureDialogs.tsx'
 import { Num } from './StyleTools.tsx'
 import { pictureOf } from './Thumb.tsx'
 import './dialogs.css'
 
 const close = () => setState({ dialog: null })
 
-export function Frame({ title, children, buttons, wide = false, onEnter }: { title: string, children: ReactNode, buttons: ReactNode, wide?: boolean, onEnter?: () => void }) {
-  const box = useRef<HTMLDivElement>(null)
-  useEffect(() => { const el = box.current; if (el && !el.contains(document.activeElement)) (el.querySelector<HTMLElement>('[autofocus],input,select,button') ?? el).focus() }, [])
-  return (
-    <div className='dlg-backdrop dim' onMouseDown={e => { if (e.target === e.currentTarget) close() }}>
-      <div className={'dlg kdlg' + (wide ? ' wide' : '')} role='dialog' aria-modal='true' aria-label={title} ref={box} tabIndex={-1}
-        onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') close(); else if (e.key === 'Enter' && onEnter && !(e.target instanceof HTMLTextAreaElement) && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); onEnter() } }}>
-        <div className='dlg-title'>{title}</div>
-        <div className='kdlg-body'>{children}</div>
-        <div className='dlg-buttons'>{buttons}</div>
-      </div>
-    </div>
-  )
-}
 const Row = ({ label, children }: { label: string, children: ReactNode }) => <div className='kdlg-row'><span>{label}</span><div>{children}</div></div>
 
 function PageDialog() {
@@ -162,6 +150,9 @@ export function AppDialogs() {
     case 'export': return <ExportDialog />
     case 'molecule': return <MoleculeDialog smiles={d.data === 'smiles'} />
     case 'reaction': return <ReactionDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'scale': return <ScaleDialog {...(d.data as { pic: ImageItem, px?: number })} />
+    case 'scalebar': return <ScaleBarDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'panels': return <PanelsDialog />
     case 'builder': return <BuilderDialog start={(d.data as GroupItem | undefined) ?? null} />
     case 'tilt': return <TiltDialog item={d.data as GroupItem} />
     case 'guide': return <Guide page={typeof d.data === 'string' ? d.data : undefined} onClose={close} />

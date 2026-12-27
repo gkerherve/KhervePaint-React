@@ -19,6 +19,7 @@ export function nameOf(it: Item): string {
   if (it.type === 'group') {
     if (it.model) return isCrystal(String(it.model)) ? crystalLabel(String(it.model)) : String(it.model)
     if (it.reaction) return 'Reaction'
+    if (it.scalebar) return 'Scale bar'
     return `Group of ${it.children.length}`
   }
   if (it.type === 'text') return it.text.split('\n')[0].slice(0, 40) || 'Text'

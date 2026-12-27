@@ -168,6 +168,12 @@ const cmds: Command[] = [
   // Pictures
   { id: 'crop', text: 'Crop', icon: 'crop', checkable: true }, { id: 'remove_bg', text: 'Remove background', ribbon: 'Remove Background', icon: 'remove_bg', tooltip: 'Clear the plain colour round the subject' },
   { id: 'edit_label', text: 'Edit text', ribbon: 'Edit Text', icon: 'text', shortcut: 'F2', tooltip: 'Type in the shape' },
+  // Figures
+  { id: 'set_scale', text: 'Set the scale of a picture…', ribbon: 'Set Scale', icon: 'set_scale', tooltip: 'Say what a length on the picture is; dimensions, areas and scale bars then show real sizes' },
+  { id: 'scalebar', text: 'Scale bar…', ribbon: 'Scale Bar', icon: 'scalebar', tooltip: 'A true bar from the scale of the picture. It stays right when the picture is resized' },
+  { id: 'panels', text: 'Panel letters…', ribbon: 'Panel Letters', icon: 'panels', tooltip: 'Put a, b, c on the pictures and graphs of the figure, or on what is picked' },
+  { id: 'measure_area', text: 'Show the area of a shape', ribbon: 'Area of Shape', icon: 'area' },
+  tool('area', 'Area', 'area', 'Click round an area; it is written inside, in real units when the picture has a scale'),
   // Page
   { id: 'page_size', text: 'Drawing size…', ribbon: 'Drawing Size', icon: 'page_size', tooltip: 'Journal columns, paper, slides, or your own size and resolution' },
   { id: 'fit_page', text: 'Fit page to drawing', ribbon: 'Fit to Drawing', icon: 'fit' },
@@ -235,7 +241,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Lines', large: t('line', 'arrow', 'curve', 'polyline'), rows: [['dash_menu'], ['head_menu'], ['points']], text: true },
     { label: 'Shapes', rows: [t('rect', 'roundrect', 'circle', 'ellipse', 'halfcircle', 'quartercircle', 'triangle', 'right_triangle'),
       t('diamond', 'parallelogram', 'trapezoid', 'pentagon', 'hexagon', 'heptagon', 'octagon', 'plus'), t('star', 'star6', 'chevron', 'arrow_right', 'lightning', 'house')] },
-    { label: 'Measure', large: t('dimension', 'protractor') },
+    { label: 'Measure', large: t('dimension', 'protractor', 'area') },
     { label: 'Colour', large: t('bucket', 'picker') },
     { label: 'Text & Pictures', large: ['tool:text', 'image'] },
   ] },
@@ -245,6 +251,11 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Diagrams', large: ['flowchart', 'arrows', 'maths'].map(i => `browse:${i}`) },
     { label: '3D & Molecules', large: ['solids', 'crystals', 'molecules'].map(i => `browse:${i}`) },
     { label: 'Yours', large: ['browse:mine', 'save_object'] },
+  ] },
+  { name: 'Figure', groups: [
+    { label: 'Panels', large: ['panels', 'scalebar'] },
+    { label: 'Measure on Pictures', large: ['set_scale', ...t('dimension', 'protractor', 'area'), 'measure_area'] },
+    { label: 'Arrows', large: ['connect', 'attach'] },
   ] },
   { name: '3D', groups: [
     { label: 'Solids', large: SOLID_CATEGORIES.map((_, i) => `solids_${i}`) },
@@ -295,7 +306,7 @@ export const RIBBON_TABS: RibbonTab[] = [
   { name: 'Molecule', context: 'molecule', groups: [{ label: 'Show', large: ['repr_menu'] }, { label: 'Atoms', large: ['build_molecule'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Crystal', context: 'crystal', groups: [{ label: 'Lattice', large: ['cells_menu', 'tilt_cells'] }, TURN, { label: 'Edit', large: ['explode', 'save_object'] }] },
   { name: 'Reaction', context: 'reaction', groups: [{ label: 'Reaction', large: ['edit_reaction'] }, { label: 'Edit', large: ['explode', 'save_object'] }] },
-  { name: 'Picture', context: 'image', groups: [{ label: 'Picture', large: ['crop', 'remove_bg'] }, { label: 'Turn & Flip', large: ['rotate_l', 'rotate_r', 'flip_h', 'flip_v'] }] },
+  { name: 'Picture', context: 'image', groups: [{ label: 'Picture', large: ['crop', 'remove_bg'] }, { label: 'Scale', large: ['set_scale', 'scalebar'] }, { label: 'Turn & Flip', large: ['rotate_l', 'rotate_r', 'flip_h', 'flip_v'] }] },
   { name: 'Shape', context: 'shape', groups: [{ label: 'Shape', large: ['points', 'edit_label'] }, { label: 'Line', large: [{ widget: 'line' }] }, { label: 'Fill', large: [{ widget: 'fill' }] }, { label: 'Make 3D', large: ['extrude', 'revolve'] }] },
 ]
 

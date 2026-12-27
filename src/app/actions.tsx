@@ -17,6 +17,7 @@ import { editItem } from './context.ts'
 import { clearRecent, copyPicture, newDrawing, openFile, save, saveAs } from './file.ts'
 import { canTurn, fromKey, makeSolid, placeMolecule, putPicture, take, viewFrom } from './insert.ts'
 import { connect, detach, freeAll, hidePicked, lockPicked, addLayer } from './layers.ts'
+import { measureArea, startScale } from './figureTools.ts'
 import { saveObject } from './objects.ts'
 import { getState, setSettings, setState, toast } from './store.ts'
 
@@ -47,6 +48,7 @@ const DO: Record<string, () => unknown> = {
   edit_reaction: () => { const it = one(); if (it?.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } }) },
   save_object: saveObject, page_size: dialog('page'), fit_page: doc.fitPage,
   grid: () => doc.setPage({ showGrid: !doc.scene().showGrid }), snap: () => doc.setPage({ snap: !doc.scene().snap }), infinite: () => doc.setPage({ infinite: !doc.scene().infinite }),
+  set_scale: startScale, scalebar: () => { const it = one(); setState({ dialog: { kind: 'scalebar', data: it?.type === 'group' && it.scalebar ? it : null } }) }, panels: dialog('panels'), measure_area: () => measureArea(),
   connect, detach, attach: flip('attach'), lock: lockPicked, hide: hidePicked, free_all: freeAll, new_layer: () => { addLayer(); setSettings({ propsPanel: true }); setState({ sideTab: 'items' }) },
   guides: flip('guides'), rulers: flip('rulers'), objects_panel: flip('objectsPanel'), props_panel: flip('propsPanel'),
   show_props: () => { setSettings({ propsPanel: true }); setState({ sideTab: 'properties' }) },

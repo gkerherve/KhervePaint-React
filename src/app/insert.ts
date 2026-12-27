@@ -8,6 +8,7 @@ import {
 } from '../core/paint/paintModel.ts'
 import { removeItems, specToItem } from '../core/paint/paintOps.ts'
 import { itemFromDict, itemToDict, loadSvg, saveSvg } from '../core/paint/paintSvg.ts'
+import { freshIds } from '../core/paint/paintTags.ts'
 import { LIBRARIES, type Symbol } from '../core/symbols/index.ts'
 import { MESHES } from '../core/three/mesh.ts'
 import { extrudeTag, groupFrom, placeSolid, redraw as redrawGroup, revolveTag, solidOf, solidSpecs, DEFAULT_AZ, DEFAULT_EL } from '../core/three/solids.ts'
@@ -71,6 +72,9 @@ function objectItem(svg: string): Item | null {
   const s = loadSvg(svg)
   const items = vectorItems(s)
   if (!items.length) return null
+  // Put down twice, its arrows hold their own objects.
+  freshIds(items)
+  for (const x of items) delete x.layer
   if (items.length === 1) { items[0].z = 0; return items[0] }
   const g = makeGroup(items)
   items.forEach((c, i) => { c.z = i })
@@ -249,6 +253,8 @@ export async function putPicture(name: string, bytes: Uint8Array | Blob, at = vi
   const r = boundsIn(it)
   const k = Math.min(1, s.width * 0.7 / r.w, s.height * 0.7 / r.h)
   it.matrix = [k, 0, 0, k, 0, 0]
+  const own = name.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '')
+  if (own && !/^(picture|image|pasted|clipboard)\b/i.test(own)) it.name = own
   centre(it, at)
   s.items.push(it)
   selectNew([it])

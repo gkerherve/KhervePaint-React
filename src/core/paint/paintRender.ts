@@ -14,6 +14,7 @@ import {
 } from './paintModel.ts'
 import { labelOf } from './paintSvg.ts'
 import { isHidden } from './paintTags.ts'
+import { convert } from '../figure/measure.ts'
 import { pyFixed } from './py.ts'
 
 export type Fill = { color: Color } | { grad: GradSpec; bbox: Rect }
@@ -63,6 +64,10 @@ const UNIT_PER_MM: Record<string, number> = { mm: 1.0, cm: 0.1, in: 1.0 / 25.4 }
 
 // DimensionItem._label_text: "{prefix}{value:.{decimals}f} {unit}{suffix}".
 export function dimensionLabel(it: LineItem, dpi: number): string {
+  if (it.calib) {                            // measured on a picture with a scale
+    const unit = it.unit ?? it.calib.unit
+    return `${it.prefix ?? ''}${pyFixed(convert(lineLength(it) * it.calib.per, it.calib.unit, unit), it.decimals ?? 1)} ${unit}${it.suffix ?? ''}`
+  }
   const mm = lineLength(it) / Math.max(dpi, 1) * 25.4
   const v = mm * (UNIT_PER_MM[it.unit ?? 'mm'] ?? 1.0)
   return `${it.prefix ?? ''}${pyFixed(v, it.decimals ?? 1)} ${it.unit ?? 'mm'}${it.suffix ?? ''}`

@@ -26,7 +26,9 @@ export interface Tags {
   from?: LinkEnd
   to?: LinkEnd
   calib?: Calib
-  measure?: { kind: 'area' | 'length'; decimals?: number }
+  measure?: { kind: 'area'; decimals?: number }
+  // A panel letter: whose it is, and where that stood.
+  panel?: { of: string; b: [number, number] }
 }
 
 type Kind = 'text' | 'flag' | 'json'
@@ -34,10 +36,11 @@ type Kind = 'text' | 'flag' | 'json'
 const FIELDS: [string, string, Kind][] = [
   ['id', 'id', 'text'], ['name', 'name', 'text'], ['locked', 'locked', 'flag'], ['hidden', 'hidden', 'flag'],
   ['layer', 'layer', 'text'], ['from', 'from', 'json'], ['to', 'to', 'json'], ['calib', 'calib', 'json'], ['measure', 'measure', 'json'],
+  ['panel', 'panel', 'json'],
 ]
 // On groups: what the group is drawn from.
 const GROUP_FIELDS: [string, string, Kind][] = [
-  ['equation', 'equation', 'json'], ['plot', 'plot', 'json'], ['scalebar', 'scalebar', 'json'], ['panel', 'panel', 'json'],
+  ['equation', 'equation', 'json'], ['plot', 'plot', 'json'], ['scalebar', 'scalebar', 'json'],
   ['model_edges', 'model-edges', 'json'],
 ]
 const fieldsOf = (group: boolean) => (group ? [...FIELDS, ...GROUP_FIELDS] : FIELDS)
@@ -121,5 +124,8 @@ export function freshIds(items: Item[]): void {
       if (map.has(l.id)) t[k] = { ...l, id: map.get(l.id)! }
       else delete t[k]
     }
+    if (t.panel) { if (map.has(t.panel.of)) t.panel = { ...t.panel, of: map.get(t.panel.of)! }; else delete t.panel }
+    const bar = bag(it).scalebar as { image?: string } | undefined
+    if (bar?.image) { if (map.has(bar.image)) bag(it).scalebar = { ...bar, image: map.get(bar.image) }; else { const { image: _, ...rest } = bar; bag(it).scalebar = rest } }
   })
 }

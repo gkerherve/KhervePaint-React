@@ -4,6 +4,7 @@
 // The panel at the right: the properties of what is picked (or of the
 // page), and the list of everything on the page, front first.
 import { canLabel, hasLabel, isLine, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../core/paint/paintModel.ts'
+import { fmt, UNITS } from '../core/figure/measure.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
 import { canStack, changeModel, isCrystal, modelOf } from '../core/three/models.ts'
 import { changeSolid, solidOf } from '../core/three/solids.ts'
@@ -53,7 +54,7 @@ function DimensionBox({ it }: { it: LineItem }) {
   const d = it as LineItem & { capStyle?: string, extension?: boolean, unit?: string, decimals?: number, prefix?: string, suffix?: string }
   return <Box title='Dimension'>
     <Field label='Ends'><select value={d.capStyle ?? 'arrows'} onChange={e => edit(it, { capStyle: e.target.value })}>{[['arrows', 'Arrows'], ['ticks', 'Ticks'], ['dots', 'Dots'], ['none', 'None']].map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></Field>
-    <Field label='Unit'><select value={d.unit ?? 'mm'} onChange={e => edit(it, { unit: e.target.value })}>{['mm', 'cm', 'in'].map(u => <option key={u}>{u}</option>)}</select> <Num label='Decimals' value={d.decimals ?? 1} min={0} max={4} width={44} onSet={v => edit(it, { decimals: Math.round(v) })} /></Field>
+    <Field label='Unit'><select value={d.unit ?? 'mm'} onChange={e => edit(it, { unit: e.target.value })}>{(it.calib ? Object.keys(UNITS) : ['mm', 'cm', 'in']).map(u => <option key={u}>{u}</option>)}</select> <Num label='Decimals' value={d.decimals ?? 1} min={0} max={4} width={44} onSet={v => edit(it, { decimals: Math.round(v) })} /></Field>
     <Field label='Before'><input className='st-hex' defaultValue={d.prefix ?? ''} key={'p' + d.prefix} onBlur={e => { if (e.target.value !== (d.prefix ?? '')) edit(it, { prefix: e.target.value }) }} /></Field>
     <Field label='After'><input className='st-hex' defaultValue={d.suffix ?? ''} key={'s' + d.suffix} onBlur={e => { if (e.target.value !== (d.suffix ?? '')) edit(it, { suffix: e.target.value }) }} /></Field>
     <Check label='Witness lines' on={!!d.extension} set={v => edit(it, { extension: v })} />
@@ -101,7 +102,7 @@ function Properties() {
   </>
   const one = sel.length === 1 ? sel[0] : null
   const has = (f: (it: Item) => boolean) => sel.some(f)
-  const plain = (it: Item) => it.type === 'group' && !it.model && !it.solid && !it.reaction && !it.symbol
+  const plain = (it: Item) => it.type === 'group' && !it.model && !it.solid && !it.reaction && !it.symbol && !it.scalebar
   return <>
     <div className='pp-name'>{one ? <><img src={pictureOf(one, scene.dpi)} width={42} height={42} alt='' /><b translate={one.type === 'text' ? 'no' : undefined}>{nameOf(one)}</b></> : <b>{sel.length} objects</b>}</div>
     <Place sel={sel} dpi={scene.dpi} />
@@ -117,6 +118,8 @@ function Properties() {
     {one && (one.from || one.to) && <Box title='Attached'><p className='ob-note'>{one.from && one.to ? 'Both ends follow their objects.' : 'One end follows its object.'}</p><button type='button' className='pp-btn' onClick={detach}>Detach</button></Box>}
     {one?.type === 'dimension' && <DimensionBox it={one} />}
     {one?.type === 'image' && <Box title='Picture'><p className='ob-note'>{(one as ImageItem)._w} × {(one as ImageItem)._h} px</p><button type='button' className='pp-btn' onClick={() => void runAction('crop')}>Crop</button> <button type='button' className='pp-btn' onClick={() => void runAction('remove_bg')}>Remove background</button></Box>}
+    {one?.type === 'image' && <Box title='Scale'>{one.calib && <p className='ob-note' translate='no'>{fmt((one._w ?? 0) * one.calib.per)} × {fmt((one._h ?? 0) * one.calib.per)} {one.calib.unit}</p>}<button type='button' className='pp-btn' onClick={() => void runAction('set_scale')}>{one.calib ? 'Change the scale…' : 'Set the scale…'}</button> <button type='button' className='pp-btn' onClick={() => void runAction('scalebar')}>Scale bar…</button></Box>}
+    {one?.type === 'group' && one.scalebar ? <Box title='Scale bar'><button type='button' className='pp-btn' onClick={() => editItem(one)}>Edit scale bar…</button></Box> : null}
   </>
 }
 

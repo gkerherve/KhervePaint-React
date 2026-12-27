@@ -31,6 +31,15 @@ const shapeBox = (it: Item): Rect => (it.type === 'rect' || it.type === 'ellipse
 
 // The places an end can be put: the middles of the sides and the corners.
 export const PLACES: [number, number][] = [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5], [0, 0], [1, 0], [1, 1], [0, 1]]
+const SIDES = PLACES.slice(0, 4)
+export function placesOf(it: Item): [number, number][] {
+  if (it.type === 'ellipse') return SIDES
+  if (it.type !== 'polygon' || it.points.length > 16) return PLACES
+  // The corners a polygon has, and the middles of its edges.
+  const r = boundingRect(it)
+  const n = it.points.length
+  return it.points.flatMap((p, i) => { const q = it.points[(i + 1) % n]; return [p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]] }).map(([x, y]) => [(x - r.x) / Math.max(r.w, 1e-9), (y - r.y) / Math.max(r.h, 1e-9)])
+}
 export function placeOf(it: Item, at: [number, number], m: Mat = IDENTITY): Pt {
   const r = shapeBox(it)
   return mapPt(matMul(itemToParent(it), m), { x: r.x + at[0] * r.w, y: r.y + at[1] * r.h })
@@ -134,7 +143,7 @@ export function holdAt(items: Item[], p: Pt, near: number, small: number, not?: 
     const r = sceneBoundingRect(it)
     if (p.x < r.x - near || p.x > r.x + r.w + near || p.y < r.y - near || p.y > r.y + r.h + near) continue
     let best: Held & { d: number } | null = null
-    for (const at of PLACES) {
+    for (const at of placesOf(it)) {
       const q = placeOf(it, at)
       const d = Math.hypot(q.x - p.x, q.y - p.y)
       if (d <= near && (!best || d < best.d)) best = { it, at, p: q, d }
