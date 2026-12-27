@@ -10,6 +10,7 @@ import { blankScene, confirmDiscard, openFile, startTitleService } from './app/f
 import { getState, setState } from './app/store.ts'
 import { resetHistory } from './app/doc.ts'
 import * as doc from './app/doc.ts'
+import { dropCopy, offerRecovery, startRecovery } from './app/recovery.ts'
 import { runAction } from './app/actions.tsx'
 import { isTauri, launchArgs, onOpenFiles, openedFiles, pageLog } from './platform/tauri.ts'
 import { startMcpIfEnabled } from './mcp/service.ts'
@@ -49,15 +50,17 @@ if (splash) {
   }
   resetHistory()
   startTitleService()
+  startRecovery()
   void splashStep('Building the window')
   void startMcpIfEnabled()
   scheduleUpdates()
   // The main window appears and the splash goes once the drawing or the
   // start page is there.
-  void start().finally(() => splashStep('Ready'))
+  void start().catch(e => { pageLog('start:', e); return false }).then(async offer => { await splashStep('Ready'); if (offer) await offerRecovery() })
 }
 
-async function start() {
+// False when a drawing was opened: an older one is not offered over it.
+async function start(): Promise<boolean> {
   // A drawing given to the app (a double-click in Finder / Explorer) opens;
   // else the start page, unless it was turned off: then a blank page.
   // The words of the chosen language, before the window shows.
@@ -66,8 +69,9 @@ async function start() {
   const drawing = (l: string[]) => l.find(a => /\.(svg|kpaint)$/i.test(a))
   const file = drawing([...await openedFiles(), ...await launchArgs()])
   void onOpenFiles(() => { void openedFiles().then(l => { const f = drawing(l); if (f) void openFile(f) }) })
-  if (file && await openFile(file)) return
+  if (file && await openFile(file)) return false
   if (getState().settings.showStart) setState({ start: true, startBack: false })
+  return true
 }
 
 // Closing with unsaved changes asks first (MainWindow.closeEvent).
@@ -76,6 +80,7 @@ if (splash) { /* the splash has nothing to save */ } else if (isTauri) {
     const win = getCurrentWindow()
     void win.onCloseRequested(async e => {
       if (!(await confirmDiscard())) e.preventDefault()
+      else await dropCopy()
     })
   })
 } else {

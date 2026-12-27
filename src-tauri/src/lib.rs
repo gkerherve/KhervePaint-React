@@ -5,10 +5,12 @@
 //! (src/platform/tauri.ts calls these commands), and the connection to
 //! Claude and other assistants (mcp.rs).
 
+mod fonts;
 mod fsops;
 mod mcp;
 mod mcp_json;
 pub mod mcp_server;
+mod recovery;
 mod updater;
 mod windowdrag;
 
@@ -53,6 +55,11 @@ pub fn run() {
             fsops::remove_object,
             fsops::user_data_dir,
             fsops::list_dir,
+            fonts::pdf_fonts,
+            recovery::recovery_keep,
+            recovery::recovery_clear,
+            recovery::recovery_left,
+            recovery::recovery_remove,
             windowdrag::start_window_drag,
             mcp::mcp_start,
             mcp::mcp_stop,

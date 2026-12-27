@@ -33,6 +33,8 @@ let history: string[] = []
 let at = 0
 let saved = ''
 const snapshot = () => JSON.stringify(sceneToDict(scene()))
+// The drawing after its last finished change.
+export const currentSnapshot = () => history[at]
 const flags = () => ({ canUndo: at > 0, canRedo: at < history.length - 1, dirty: history[at] !== saved })
 
 // The list itself is the stacking order, bottom to top: a new object pushed

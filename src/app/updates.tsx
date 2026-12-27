@@ -9,6 +9,7 @@ import { isTauri, openExternal } from '../platform/tauri.ts'
 import { askChoice, showInfo } from '../ui/Dialogs.tsx'
 import { SHORT_NAME, VERSION } from '../version.ts'
 import { confirmDiscard } from './file.ts'
+import { dropCopy } from './recovery.ts'
 import { getState, setSettings, setState, toast } from './store.ts'
 
 const RELEASES = 'https://api.github.com/repos/gkerherve/KhervePaint-React/releases?per_page=20'
@@ -79,6 +80,7 @@ async function offer(f: Found): Promise<void> {
 async function restart(version: number): Promise<void> {
   if (await askChoice('Updated', `${SHORT_NAME} v${version} is ready. Restart to use it.`, ['Restart now', 'Later']) !== 0) return
   if (!(await confirmDiscard())) return
+  await dropCopy()
   const { invoke } = await import('@tauri-apps/api/core')
   await invoke('update_restart')
 }

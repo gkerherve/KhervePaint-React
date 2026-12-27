@@ -14,6 +14,7 @@ import { baseName, download, DRAWINGS, isTauri, pickFiles, pickSavePath, readTex
 import { APP_NAME, SHORT_NAME } from '../version.ts'
 import { askChoice } from '../ui/Dialogs.tsx'
 import { markSaved, resetHistory } from './doc.ts'
+import { pdfParts } from './pdfParts.ts'
 import { presetOf, presetPx } from './page.ts'
 import { getState, setSettings, setState, subscribe, toast } from './store.ts'
 
@@ -22,7 +23,7 @@ const fitView = () => { requestAnimationFrame(() => window.dispatchEvent(new Eve
 
 export const documentName = () => { const s = getState(); return s.path ? baseName(s.path) : s.name === 'Untitled' ? t(s.name) : s.name }
 
-function show(scene: Scene, path: string | null, name: string, clean = true): void {
+export function show(scene: Scene, path: string | null, name: string, clean = true): void {
   setState({ scene, path, name, start: false, tool: 'pointer', placing: null })
   // A 1 pt pen and 9 pt letters, whatever the page's resolution.
   const pt = scene.dpi / 72
@@ -168,7 +169,11 @@ export function withDpi(png: Uint8Array, dpi: number): Uint8Array {
 export async function exportBytes(o: ExportOptions): Promise<Uint8Array> {
   const s = getState().scene
   const r = exportRect(s, o.crop)
-  if (o.kind === 'pdf') return sceneToPdf(s, r)
+  if (o.kind === 'pdf') {
+    const { fonts, pictures, missing } = await pdfParts(s)
+    if (missing) throw new Error(`no font on this computer can put these in a PDF: ${missing}`)
+    return sceneToPdf(s, r, fonts, pictures)
+  }
   if (o.kind === 'svg') {
     const inch = (v: number) => `${+(v / s.dpi).toFixed(4)}in`
     const svg = sceneToSvg(s, r, r.w, r.h, { background: o.transparent ? null : '#ffffff' })

@@ -23,6 +23,10 @@ tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 # The token of the connection to Claude, new at every start.
 getrandom = "0.3"
+# The letters put in a PDF (fonts.rs).
+fontdb = { version = "0.24.0", default-features = false, features = ["fs", "memmap", "std"] }
+ttf-parser = "0.25.1"
+subsetter = { version = "0.2.6", default-features = false }
 
 # The title bar's window drag (windowdrag.rs): AppKit calls.
 [target.'cfg(target_os = "macos")'.dependencies]

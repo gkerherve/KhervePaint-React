@@ -20,6 +20,10 @@ can be rewritten.
 **Open** also reads SVG files from other programs, and the `.kpaint` drawings of
 the first KhervePaint.
 
+If kPaint or the computer stops before you save, nothing much is lost: kPaint
+keeps a copy of an unsaved drawing, a moment after each change. The next start
+offers to **bring it back**. Save it then as usual.
+
 ## Exporting
 
 ![The export window](images/export.png)
@@ -30,6 +34,9 @@ the first KhervePaint.
 | PDF | LaTeX, and journals that want vectors |
 | SVG | Another drawing program |
 | JPEG | Where nothing else is accepted |
+
+A PDF holds the letters it uses, Greek and Chinese ones too, so it looks the
+same on every computer, and its text can be searched and copied.
 
 For line art most journals ask for 600 dpi or more. *Clear background* leaves
 out the white page. **Copy Picture** (Ctrl+Shift+C) puts what is picked on the

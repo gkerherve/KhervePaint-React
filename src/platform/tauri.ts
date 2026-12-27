@@ -73,6 +73,27 @@ export async function paintObjects(): Promise<{ dir: string, files: string[] }> 
 }
 export async function removeObject(path: string): Promise<void> { await invoke('remove_object', { path }) }
 
+// The letters of a PDF, cut out of the computer's fonts (fonts.rs): for each
+// text its characters as [face, glyph, advance]. A browser has none to give.
+export interface FoundFonts {
+  faces: { name: string, bold: boolean, italic: boolean, cff: boolean, ascent: number, descent: number, cap: number, angle: number, bbox: number[], data: number[] }[]
+  glyphs: Record<string, [number, number, number]>[]
+}
+export async function findFonts(wants: { family: string, bold: boolean, italic: boolean, text: string }[]): Promise<FoundFonts | null> {
+  return isTauri ? invoke('pdf_fonts', { wants }) : null
+}
+
+// The copy of an unsaved drawing (recovery.rs). A browser keeps one.
+const COPY = 'kpaint.recovery'
+export async function keepCopy(text: string): Promise<void> { if (isTauri) await invoke('recovery_keep', { text }); else localStorage.setItem(COPY, text) }
+export async function clearCopy(): Promise<void> { if (isTauri) await invoke('recovery_clear'); else localStorage.removeItem(COPY) }
+export async function leftCopies(): Promise<[string, string][]> {
+  if (isTauri) return invoke('recovery_left')
+  const text = localStorage.getItem(COPY)
+  return text ? [[COPY, text]] : []
+}
+export async function removeCopy(name: string): Promise<void> { if (isTauri) await invoke('recovery_remove', { name }); else localStorage.removeItem(name) }
+
 export async function openExternal(url: string): Promise<void> {
   if (!isTauri) { window.open(url, '_blank'); return }
   const { openUrl } = await import('@tauri-apps/plugin-opener')

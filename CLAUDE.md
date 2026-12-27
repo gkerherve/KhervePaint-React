@@ -39,6 +39,10 @@ React 19 + TypeScript, the successor of the Python KhervePaint
 - `src/app/updates.ts` + `updater.rs` — updates: a copy run from
   `src-tauri/target/release` pulls, builds and restarts; any other offers the
   newest GitHub release. `KHERVEPAINT_NO_UPDATE=1` turns it off.
+- `src/app/recovery.ts` + `recovery.rs` — a copy of the unsaved drawing, offered
+  at the next start; a file lock tells a copy left over from one in use.
+- `src/app/pdfParts.ts` + `fonts.rs` — the letters a PDF embeds, from the
+  computer's fonts. `npm run dev` has no fonts to give: Western letters only.
 - `src/i18n/` — French, Spanish, Chinese. Components stay in plain English: the
   JSX runtime (`jsx.ts`) looks every text up as it is made. `translate='no'`
   on what the user wrote; `t()` for texts cut or measured in code.

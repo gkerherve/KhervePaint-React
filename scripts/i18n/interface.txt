@@ -833,3 +833,8 @@ Show this page when {0} starts|Afficher cette page au démarrage de {0}|Mostrar 
 CH4 + 2 O2 -> CO2 + 2 H2O (or names: ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O (ou des noms : ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O (o nombres: ethanol + acetic acid <=> …)|CH4 + 2 O2 -> CO2 + 2 H2O （或名称：ethanol + acetic acid <=> …）
 Type an equation: names or formulas, with + and ->, <=> or <->. Write conditions as ->[above][below].|Tapez une équation : noms (en anglais) ou formules, avec + et ->, <=> ou <->. Les conditions s’écrivent ->[dessus][dessous].|Escriba una ecuación: nombres (en inglés) o fórmulas, con + y ->, <=> o <->. Las condiciones se escriben ->[encima][debajo].|输入方程式：名称（英文）或化学式，用 + 与 ->、<=> 或 <-> 连接。条件写作 ->[上方][下方]。
 ChatGPT (desktop app) and Codex|ChatGPT (application) et Codex|ChatGPT (aplicación) y Codex|ChatGPT（桌面应用）与 Codex
+kPaint closed before “{0}” was saved. Last change: {1}. Bring the drawing back?|kPaint s’est fermé avant l’enregistrement de « {0} ». Dernier changement : {1}. Reprendre le dessin ?|kPaint se cerró antes de guardar «{0}». Último cambio: {1}. ¿Recuperar el dibujo?|kPaint 在保存“{0}”之前关闭了。最后更改：{1}。要恢复图形吗？
+Bring It Back|Le reprendre|Recuperarlo|恢复
+Delete It|Le supprimer|Eliminarlo|删除
+Not Now|Pas maintenant|Ahora no|暂不
+no font on this computer can put these in a PDF: {0}|aucune police de cet ordinateur ne peut mettre ceci dans un PDF : {0}|ninguna fuente de este equipo puede poner esto en un PDF: {0}|此电脑上没有字体能将这些字符放入 PDF：{0}
