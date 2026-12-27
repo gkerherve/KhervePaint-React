@@ -6,7 +6,7 @@
 import { canLabel, hasLabel, isLine, type GroupItem, type ImageItem, type Item, type LineItem, type TextItem } from '../core/paint/paintModel.ts'
 import { fmt, UNITS } from '../core/figure/measure.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
-import { canStack, changeModel, isCrystal, modelOf } from '../core/three/models.ts'
+import { changeModel, isLattice, modelOf, stacks } from '../core/three/models.ts'
 import { changeSolid, solidOf } from '../core/three/solids.ts'
 import { boundsOf, capture, edit, inkRect, moveTo, redraw, resizeTo, rotateTo, setPage, touch } from '../app/doc.ts'
 import { editItem } from '../app/context.ts'
@@ -73,11 +73,11 @@ function SolidBox({ it }: { it: GroupItem }) {
 function ModelBox({ it }: { it: GroupItem }) {
   const t = modelOf(it)
   if (!t) return null
-  const crystal = isCrystal(t.name)
+  const crystal = isLattice(it)
   const cells = t.cells ?? [1, 1, 1]
   return <Box title={crystal ? 'Crystal' : 'Molecule'}>
     {!crystal && <Field label='Drawn as'><select value={t.repr ?? '3d'} onChange={e => void runAction('repr:' + e.target.value)}>{REPR_MODES.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select></Field>}
-    {crystal && canStack(t.name) && <Field label='Cells'>{[0, 1, 2].map(i => <Num key={i} label={`Cells along ${'abc'[i]}`} value={cells[i]} min={1} max={6} width={38} onSet={v => { const c = [...cells]; c[i] = Math.round(v); if (changeModel(it, { cells: c })) capture() }} />)}</Field>}
+    {crystal && stacks(it) && <Field label='Cells'>{[0, 1, 2].map(i => <Num key={i} label={`Cells along ${'abc'[i]}`} value={cells[i]} min={1} max={6} width={38} onSet={v => { const c = [...cells]; c[i] = Math.round(v); if (changeModel(it, { cells: c })) capture() }} />)}</Field>}
   </Box>
 }
 

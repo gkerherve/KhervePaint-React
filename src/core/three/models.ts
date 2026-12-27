@@ -9,6 +9,7 @@ import CRYSTALS from '../symbols/crystals.json' with { type: 'json' }
 import type { GroupItem, Item, Pt, Scene } from '../paint/paintModel.ts'
 import type { SymbolSpec } from '../paint/paintSymbols.ts'
 import { compoundModel } from '../mol/chem.ts'
+import { findBonds } from '../mol/files.ts'
 import { color as cpk, mix, radius as elRadius, vdwRadius } from '../mol/elements.ts'
 import { type Atom3, type Bond, DEFAULT_AZ, DEFAULT_EL, type Edge, emptyMol, type Mol3D, molSpecs, type MolStyle, project, type V3 } from '../mol/model.ts'
 import { FLAT_MODES, reprSpecs } from '../mol/repr.ts'
@@ -20,6 +21,9 @@ export const CRYSTAL_CATEGORIES = C.categories
 export const isCrystal = (name: string) => name in C.items
 export const crystalLabel = (name: string) => C.items[name]?.label ?? name
 export const canStack = (name: string) => !!C.items[name]?.stack
+// A crystal of the library, or one read from a file (its cell comes along).
+export const isLattice = (it: Item | null | undefined): boolean => it?.type === 'group' && !!it.model && (isCrystal(String(it.model)) || !!it.model_edges)
+export const stacks = (it: Item | null | undefined): boolean => it?.type === 'group' && !!it.model && (canStack(String(it.model)) || !!it.model_edges)
 
 export interface ModelTag {
   name: string
@@ -33,6 +37,8 @@ export interface ModelTag {
   cells: number[] | null
   // Cells of the stack turned on their own, "i,j,k" → degrees about x, y, z.
   tilts: Tilts | null
+  // The cell of a crystal read from a file.
+  edges?: Edge[] | null
 }
 export type Tilts = Record<string, number[]>
 
@@ -42,13 +48,15 @@ export function modelOf(it: Item | null | undefined): ModelTag | null {
     name: String(it.model), az: Number(it.model_az ?? DEFAULT_AZ), el: Number(it.model_el ?? DEFAULT_EL), bond: Number(it.model_bond ?? 1.6),
     box: Number(it.model_box ?? 200), repr: String(it.model_repr ?? '3d'), atoms: (it.model_atoms as Atom3[]) ?? null,
     bonds: (it.model_bonds as Bond[]) ?? null, cells: (it.model_cells as number[]) ?? null,
-    tilts: (it.model_tilts as Tilts) ?? null,
+    tilts: (it.model_tilts as Tilts) ?? null, edges: (it.model_edges as Edge[] | undefined) ?? null,
   }
 }
 function tag(g: GroupItem, t: ModelTag): void {
   Object.assign(g, { model: t.name, model_az: t.az, model_el: t.el, model_bond: t.bond, model_box: t.box, model_repr: t.repr,
     model_atoms: t.atoms, model_bonds: t.bonds, model_cells: t.cells, model_tilts: t.tilts })
+  if (t.edges) g.model_edges = t.edges; else delete g.model_edges
 }
+const cellOf = (t: { name: string } & Partial<ModelTag>): CrystalData | null => (t.edges && t.atoms?.length ? { label: t.name, atoms: t.atoms, bonds: t.bonds ?? [], edges: t.edges, stack: true } : C.items[t.name] ?? null)
 
 // A crystal's three cell vectors: its solid edges from the origin.
 function vectors(c: CrystalData): V3[] {
@@ -77,8 +85,8 @@ export interface Supercell { atoms: Atom3[], bonds: Bond[], edges: Edge[], membe
 // atoms it shares with its neighbours go with it, so those deform and the
 // lattice stays joined. An atom two tilted cells share moves by the average.
 // `members`: which atoms each cell has.
-export function supercell(name: string, cells: number[] | null, tilts: Tilts | null = null): Supercell {
-  const c = C.items[name]
+export function supercell(t: { name: string } & Partial<ModelTag>, cells: number[] | null, tilts: Tilts | null = null): Supercell {
+  const c = cellOf(t)!
   const v = vectors(c)
   if (!stacked(cells) || !c.stack || v.length < 3) return c
   const middle = [0, 1, 2].map(q => (v[0][q] + v[1][q] + v[2][q]) / 2) as V3
@@ -124,14 +132,15 @@ export function supercell(name: string, cells: number[] | null, tilts: Tilts | n
     for (const [a, b, o] of c.bonds) once('b' + [ids[a], ids[b]].sort().join(), () => bonds.push([ids[a], ids[b], o]))
     for (const [a, b, s] of c.edges) { const [p, q] = [mv(a), mv(b)]; once('e' + [at(p), at(q)].sort().join('|'), () => edges.push([place(p), place(q), s])) }
   })
-  return { atoms, bonds, edges, members }
+  // Bonds from one cell to the next are not in the file's cell.
+  return { atoms, bonds: t.edges ? findBonds(atoms) : bonds, edges, members }
 }
 
 // The molecule or crystal behind a tag; null when a file names one this
 // app does not have.
 export function molOf(t: ModelTag): Mol3D | null {
   const view = { az: t.az, el: t.el, bond: t.bond }
-  if (isCrystal(t.name)) return { ...emptyMol(t.name), label: crystalLabel(t.name), ...supercell(t.name, t.cells, t.tilts), crystal: true, rscale: 1, ...view }
+  if (cellOf(t)) return { ...emptyMol(t.name), label: crystalLabel(t.name), ...supercell(t, t.cells, t.tilts), crystal: true, rscale: 1, ...view }
   if (t.atoms?.length) return { ...emptyMol(t.name), atoms: t.atoms, bonds: t.bonds ?? [], ...view }
   for (const key of [t.name, t.name.replaceAll('_', ' '), t.name.replaceAll('_', '-')]) {
     try { return { ...compoundModel(key), ...view } } catch { /* the next spelling */ }
@@ -144,7 +153,7 @@ const STYLE: Record<string, MolStyle> = { '3d': 'ball_and_stick', space_filling:
 // The ball a model turns in: its middle and radius, so it has one scale
 // from every side. A tilted cell changes neither for the others.
 function ball(t: ModelTag, mol: Mol3D): { reach: number, c: V3 } {
-  const still = t.tilts && isCrystal(t.name) ? supercell(t.name, t.cells) : mol
+  const still = t.tilts && cellOf(t) ? supercell(t, t.cells) : mol
   const n = still.atoms.length
   const c = [1, 2, 3].map(k => still.atoms.reduce((s, a) => s + Number(a[k]), 0) / n) as V3
   const rad = (a: Atom3) => (t.repr === 'space_filling' ? vdwRadius(a[0]) * t.bond : elRadius(a[0]) * mol.rscale)
@@ -171,7 +180,7 @@ export { cpk }
 const defaultBox = (s: Scene) => Math.min(s.width, s.height) * 0.4
 
 export function placeModel(s: Scene, t: Partial<ModelTag> & { name: string }, where: Pt): GroupItem | null {
-  const crystal = isCrystal(t.name)
+  const crystal = isCrystal(t.name) || !!t.edges
   const full: ModelTag = { az: crystal ? 0.45 : DEFAULT_AZ, el: crystal ? 0.3 : DEFAULT_EL, bond: crystal ? 1 : 1.6, box: defaultBox(s), repr: '3d', atoms: null, bonds: null, cells: null, tilts: null, ...t }
   const mol = molOf(full)
   if (!mol) return null
@@ -181,7 +190,7 @@ export function placeModel(s: Scene, t: Partial<ModelTag> & { name: string }, wh
   if (!specs.length) return null
   const g = groupFrom(specs, full.box, where)
   tag(g, full)
-  g.symbol = `${crystal ? 'crystals' : 'molecules'}:${full.name}`
+  if (!t.edges) g.symbol = `${crystal ? 'crystals' : 'molecules'}:${full.name}`
   s.items.push(g)
   return g
 }

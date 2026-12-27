@@ -4,7 +4,7 @@
 // The right-click menu, and what a double-click on an object opens.
 import { canLabel, isLine, type Item } from '../core/paint/paintModel.ts'
 import { canMeasure } from '../core/figure/measure.ts'
-import { canStack, isCrystal } from '../core/three/models.ts'
+import { isLattice, stacks } from '../core/three/models.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
 import type { MenuEntry } from '../ui/ribbonModel.ts'
 import { canTurn, VIEWS } from './insert.ts'
@@ -43,9 +43,9 @@ export function contextEntries(under: Item | null): MenuEntry[] {
     out.push(cmd('Turn in 3D', 'orbit', 'orbit'), { text: 'View From', icon: 'cube', items: VIEWS.map(v => cmd(v[0], `view3d:${v[0]}`)) })
   }
   if (one?.type === 'group' && one.model) {
-    const crystal = isCrystal(String(one.model))
+    const crystal = isLattice(one)
     if (!crystal) out.push(cmd('Edit Atoms…', 'build_molecule', 'builder'), { text: 'Show As', icon: 'skeletal', items: REPR_MODES.map(([id, name]): MenuEntry => ({ text: name, command: `repr:${id}`, checked: (one.model_repr ?? '3d') === id })) })
-    if (crystal && canStack(String(one.model))) out.push({ text: 'Unit Cells', icon: 'crystal', items: [[1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 3, 1], [3, 3, 3]].map(c => cmd(c.join(' × '), `cells:${c.join('x')}`)) }, cmd('Tilt Cells…', 'tilt_cells', 'tilt'))
+    if (crystal && stacks(one)) out.push({ text: 'Unit Cells', icon: 'crystal', items: [[1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 3, 1], [3, 3, 3]].map(c => cmd(c.join(' × '), `cells:${c.join('x')}`)) }, cmd('Tilt Cells…', 'tilt_cells', 'tilt'))
   }
   if (one?.type === 'group' && one.reaction) out.push(cmd('Edit Reaction…', 'edit_reaction', 'reaction'))
   if (one?.type === 'image') out.push(cmd('Crop', 'crop', 'crop'), cmd('Remove Background', 'remove_bg', 'remove_bg'), cmd('Set the Scale…', 'set_scale', 'set_scale'), cmd('Add a Scale Bar…', 'scalebar', 'scalebar'))
@@ -64,6 +64,7 @@ export function contextEntries(under: Item | null): MenuEntry[] {
   if (sel.filter(i => !isLine(i)).length > 1) out.push(cmd('Join with Arrows', 'connect', 'connect'))
   out.push('-')
   if (sel.length > 1) out.push(cmd('Group', 'group', 'group', M + 'G'), { text: 'Align', icon: 'align_l', items: ALIGN })
+  if (sel.filter(i => !isLine(i) && i.type !== 'text' && i.type !== 'image').length > 1) out.push({ text: 'Combine', icon: 'unite', items: [cmd('Join Shapes', 'unite', 'unite'), cmd('Cut Out', 'cutout', 'cutout'), cmd('Keep the Overlap', 'intersect', 'intersect'), cmd('Take Out the Overlap', 'exclude', 'exclude')] })
   if (sel.some(it => it.type === 'group')) out.push(cmd('Ungroup', 'ungroup', 'ungroup', M + '⇧G'))
   out.push(cmd('Explode into Shapes', 'explode', 'explode'), cmd('Flip Horizontal', 'flip_h', 'flip_h'), cmd('Flip Vertical', 'flip_v', 'flip_v'), '-', cmd('Save to My Objects…', 'save_object', 'my_objects'), cmd('Properties', 'show_props', 'props'))
   return out

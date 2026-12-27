@@ -4,14 +4,16 @@
 // What every command does, by its id (ribbonModel.ts names them). Ids with
 // a colon carry a value: "align:left", "browse:labware", "place:optics:laser".
 import { setLanguage } from '../i18n/index.ts'
+import { combineShapes } from './combine.ts'
+import { openStructure } from './incoming.ts'
 import { showMcpDialog } from '../mcp/McpDialog.tsx'
 import type { GroupItem } from '../core/paint/paintModel.ts'
 import { MATERIALS, changeSolid, solidOf } from '../core/three/solids.ts'
-import { canStack, changeModel, modelOf, isCrystal, molOf } from '../core/three/models.ts'
+import { changeModel, isLattice, modelOf, molOf, stacks } from '../core/three/models.ts'
 import { zoomTo } from '../canvas/Canvas.tsx'
 import { APP_NAME, SHORT_NAME, VERSION } from '../version.ts'
 import { showInfo } from '../ui/Dialogs.tsx'
-import { pickFiles, PICTURES } from '../platform/tauri.ts'
+import { pickFiles, PICTURES, STRUCTURES } from '../platform/tauri.ts'
 import * as doc from './doc.ts'
 import { editItem } from './context.ts'
 import { clearRecent, copyPicture, newDrawing, openFile, save, saveAs } from './file.ts'
@@ -35,7 +37,7 @@ const DO: Record<string, () => unknown> = {
   export: dialog('export'), copy_picture: copyPicture,
   undo: doc.undo, redo: doc.redo, cut: doc.cut, copy: doc.copy, duplicate: doc.duplicate, delete: () => doc.remove(), select_all: doc.selectAll,
   paste: async () => { if (!doc.pasteItems()) toast('Nothing to paste yet. A picture on the clipboard is pasted with the keyboard shortcut.') },
-  group: doc.group, ungroup: doc.ungroup, explode: doc.explode, flip_h: () => doc.mirror(true), flip_v: () => doc.mirror(false),
+  group: doc.group, ungroup: doc.ungroup, explode: doc.explode, unite: () => combineShapes('unite'), cutout: () => combineShapes('cutout'), intersect: () => combineShapes('intersect'), exclude: () => combineShapes('exclude'), flip_h: () => doc.mirror(true), flip_v: () => doc.mirror(false),
   front: () => doc.arrange('front'), back: () => doc.arrange('back'), forward: () => doc.arrange('forward'), backward: () => doc.arrange('backward'),
   spread_h: () => doc.distribute(true), spread_v: () => doc.distribute(false),
   rotate_r: () => rotateBy(90), rotate_l: () => rotateBy(-90),
@@ -46,6 +48,7 @@ const DO: Record<string, () => unknown> = {
   image: async () => { const [f] = await pickFiles(PICTURES); if (f) await putPicture(f.name, f.bytes) },
   crop: () => { if (one()?.type === 'image') setState({ mode: 'crop' }); else toast('Pick a picture first.') },
   remove_bg: async () => { const it = one(); if (it?.type === 'image') await (await import('./imageops.ts')).removeBackground(it); else toast('Pick a picture first.') },
+  structure: async () => { const [f] = await pickFiles(STRUCTURES); if (f) openStructure(f.name, f.bytes) },
   molecule: dialog('molecule'), smiles: dialog('molecule', 'smiles'), reaction: dialog('reaction'),
   edit_reaction: () => { const it = one(); if (it?.type === 'group' && it.reaction) setState({ dialog: { kind: 'reaction', data: it } }) },
   save_object: saveObject, page_size: dialog('page'), fit_page: doc.fitPage,
@@ -63,12 +66,12 @@ const DO: Record<string, () => unknown> = {
   check_updates: async () => (await import('./updates.tsx')).checkUpdates(), auto_updates: () => setSettings({ updateCheck: !getState().settings.updateCheck }),
   build_molecule: () => {
     const it = one()
-    const mine = it?.type === 'group' && it.model && !isCrystal(String(it.model)) && molOf(modelOf(it)!)
+    const mine = it?.type === 'group' && it.model && !isLattice(it) && molOf(modelOf(it)!)
     setState({ dialog: { kind: 'builder', data: mine ? it : null } })
   },
   tilt_cells: () => {
     const it = doc.selection()[0]
-    if (it?.type === 'group' && it.model && canStack(String(it.model))) setState({ dialog: { kind: 'tilt', data: it } })
+    if (stacks(it)) setState({ dialog: { kind: 'tilt', data: it } })
     else toast('Pick a crystal that stacks first.')
   },
 }

@@ -12,7 +12,7 @@ import { freshIds } from '../core/paint/paintTags.ts'
 import { LIBRARIES, type Symbol } from '../core/symbols/index.ts'
 import { MESHES } from '../core/three/mesh.ts'
 import { extrudeTag, groupFrom, placeSolid, redraw as redrawGroup, revolveTag, solidOf, solidSpecs, DEFAULT_AZ, DEFAULT_EL } from '../core/three/solids.ts'
-import { changeModel, crystalLabel, placeModel } from '../core/three/models.ts'
+import { changeModel, crystalLabel, placeModel, type ModelTag } from '../core/three/models.ts'
 import { reactionSpecs, type Reaction } from '../core/mol/reaction.ts'
 import { compoundModel } from '../core/mol/chem.ts'
 import { capture, scene, selection, selectNew, touch } from './doc.ts'
@@ -134,6 +134,14 @@ export function placeMolecule(name: string, repr?: string): void {
 }
 
 // ── reactions ──
+// A molecule or a crystal read from a file, in the middle of the view.
+export function placeStructure(tag: Partial<ModelTag> & { name: string }, at = viewCentre()): GroupItem | null {
+  const it = placeModel(scene(), tag, at)
+  if (!it) return null
+  selectNew([it])
+  capture()
+  return it
+}
 export function placeReaction(rxn: Reaction, replace: GroupItem | null = null, where?: Pt, widest?: number): GroupItem {
   const s = scene()
   const unit = rxn.unit ?? Math.max(16, Math.min(s.width, s.height) / 16)

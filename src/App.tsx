@@ -6,7 +6,7 @@
 import { useEffect } from 'react'
 import { isTable } from './core/figure/plot.ts'
 import { isLine } from './core/paint/paintModel.ts'
-import { isCrystal } from './core/three/models.ts'
+import { isLattice } from './core/three/models.ts'
 import { runAction } from './app/actions.tsx'
 import { copy, cut, nudge, remove, scene } from './app/doc.ts'
 import { putPicture } from './app/insert.ts'
@@ -71,7 +71,7 @@ function contextOf(): ContextKind | null {
   if (sel.length !== 1) return null
   const it = sel[0]
   if (it.type === 'image') return 'image'
-  if (it.type === 'group') return it.solid ? 'solid' : it.model ? (isCrystal(String(it.model)) ? 'crystal' : 'molecule') : it.reaction ? 'reaction' : null
+  if (it.type === 'group') return it.solid ? 'solid' : it.model ? (isLattice(it) ? 'crystal' : 'molecule') : it.reaction ? 'reaction' : null
   return isLine(it) || it.type === 'text' ? null : 'shape'
 }
 

@@ -12,8 +12,8 @@ import { changeModel, modelOf, supercell, type Tilts } from '../src/core/three/m
 
 const dist = (a: readonly unknown[], b: readonly unknown[]) => Math.hypot(...[1, 2, 3].map(k => Number(a[k]) - Number(b[k])))
 describe('tilted cells', () => {
-  const flat = supercell('simple_cubic', [3, 1, 1])
-  const bent = supercell('simple_cubic', [3, 1, 1], { '1,0,0': [10, 0, 25] })
+  const flat = supercell({ name: 'simple_cubic' }, [3, 1, 1])
+  const bent = supercell({ name: 'simple_cubic' }, [3, 1, 1], { '1,0,0': [10, 0, 25] })
   it('adds and drops no atom, bond or edge', () => {
     expect([bent.atoms.length, bent.bonds.length, bent.edges.length]).toEqual([flat.atoms.length, flat.bonds.length, flat.edges.length])
   })
@@ -23,7 +23,7 @@ describe('tilted cells', () => {
     flat.atoms.forEach((a, i) => { const moved = dist(a, bent.atoms[i]); if (mine.includes(i)) expect(moved).toBeGreaterThan(0.01); else expect(moved).toBe(0) })
   })
   it('an atom two tilted cells share moves by the average', () => {
-    const [a, b, both] = ([{ '0,0,0': [0, 0, 20] }, { '1,0,0': [0, 0, 20] }, { '0,0,0': [0, 0, 20], '1,0,0': [0, 0, 20] }] as Tilts[]).map(t => supercell('simple_cubic', [2, 1, 1], t))
+    const [a, b, both] = ([{ '0,0,0': [0, 0, 20] }, { '1,0,0': [0, 0, 20] }, { '0,0,0': [0, 0, 20], '1,0,0': [0, 0, 20] }] as Tilts[]).map(t => supercell({ name: 'simple_cubic' }, [2, 1, 1], t))
     const shared = both.members!.get('0,0,0')!.filter(i => both.members!.get('1,0,0')!.includes(i))
     expect(shared).toHaveLength(4)
     for (const i of shared) for (const k of [1, 2, 3]) expect(both.atoms[i][k]).toBeCloseTo((Number(a.atoms[i][k]) + Number(b.atoms[i][k])) / 2, 9)

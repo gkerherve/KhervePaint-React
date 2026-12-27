@@ -19,7 +19,7 @@ import { buildMolecule } from '../core/mol/chem.ts'
 import type { Atom3, Bond } from '../core/mol/model.ts'
 import { ARROWS, autoBalance, balanceText, parseEquation, STYLES, toEquation, type Reaction } from '../core/mol/reaction.ts'
 import { REPR_MODES } from '../core/mol/repr.ts'
-import { canStack, changeModel, isCrystal, modelOf } from '../core/three/models.ts'
+import { changeModel, isLattice, modelOf, stacks } from '../core/three/models.ts'
 import { changeSolid, MATERIALS, solidOf } from '../core/three/solids.ts'
 import * as doc from '../app/doc.ts'
 import { EXAMPLES } from '../app/examples.ts'
@@ -436,7 +436,7 @@ export class ToolExecutor {
     }
     if (given(a.as) || given(a.cells) || given(a.tilts)) {
       if (!model) return fail(`${where}: this is not a molecule or a crystal.`)
-      if (given(a.cells)) { if (!isCrystal(model.name) || !canStack(model.name)) fail(`${where}: ${nameOf(it)} does not stack.`); if (!changeModel(it as GroupItem, { cells: cellCounts(a.cells) })) fail(`${where}: could not stack it.`) }
+      if (given(a.cells)) { if (!stacks(it)) fail(`${where}: ${nameOf(it)} does not stack.`); if (!changeModel(it as GroupItem, { cells: cellCounts(a.cells) })) fail(`${where}: could not stack it.`) }
       if (given(a.tilts)) {
         const cells = modelOf(it)!.cells ?? [1, 1, 1]
         for (const [k, t] of Object.entries(a.tilts as Args)) {
@@ -447,7 +447,7 @@ export class ToolExecutor {
         }
         changeModel(it as GroupItem, { tilts: a.tilts as Record<string, number[]> })
       }
-      if (given(a.as)) { if (isCrystal(model.name) && !['3d', 'space_filling', 'sticks'].includes(String(a.as))) fail(`${where}: a crystal has no such formula.`); changeModel(it as GroupItem, { repr: choice(a.as, REPRS, `${where}.as`) }) }
+      if (given(a.as)) { if (isLattice(it) && !['3d', 'space_filling', 'sticks'].includes(String(a.as))) fail(`${where}: a crystal has no such formula.`); changeModel(it as GroupItem, { repr: choice(a.as, REPRS, `${where}.as`) }) }
     }
     if (turned) {
       if (!canTurn(it)) return fail(`${where}: ${nameOf(it)} is flat and cannot be turned in 3D.`)

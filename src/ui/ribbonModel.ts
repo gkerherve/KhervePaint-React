@@ -118,6 +118,10 @@ const cmds: Command[] = [
   { id: 'image', text: 'Picture from a file…', ribbon: 'Picture', icon: 'image', tooltip: 'Or drop it on the page, or paste it' },
   // Arrange
   { id: 'group', text: 'Group', icon: 'group', shortcut: 'Ctrl+G' }, { id: 'ungroup', text: 'Ungroup', icon: 'ungroup', shortcut: 'Ctrl+Shift+G' },
+  { id: 'unite', text: 'Join shapes', ribbon: 'Merge', icon: 'unite', tooltip: 'Make one shape of the shapes picked' },
+  { id: 'cutout', text: 'Cut out', icon: 'cutout', tooltip: 'Cut the upper shapes out of the lowest one' },
+  { id: 'intersect', text: 'Keep the overlap', ribbon: 'Overlap', icon: 'intersect', tooltip: 'Keep only what all the shapes picked have in common' },
+  { id: 'exclude', text: 'Take out the overlap', ribbon: 'Exclude', icon: 'exclude', tooltip: 'Join the shapes picked, with a hole where they overlap' },
   { id: 'explode', text: 'Explode into shapes', ribbon: 'Explode', icon: 'explode', shortcut: 'Ctrl+Shift+E', tooltip: 'Break objects into the shapes and lines they are made of' },
   { id: 'front', text: 'Bring to front', ribbon: 'To Front', icon: 'front', shortcut: 'Ctrl+Shift+]' }, { id: 'forward', text: 'Bring forward', ribbon: 'Forward', icon: 'forward', shortcut: 'Ctrl+]' },
   { id: 'backward', text: 'Send backward', ribbon: 'Backward', icon: 'backward', shortcut: 'Ctrl+[' }, { id: 'back', text: 'Send to back', ribbon: 'To Back', icon: 'back', shortcut: 'Ctrl+Shift+[' },
@@ -170,6 +174,7 @@ const cmds: Command[] = [
   { id: 'edit_label', text: 'Edit text', ribbon: 'Edit Text', icon: 'text', shortcut: 'F2', tooltip: 'Type in the shape' },
   // Figures
   { id: 'set_scale', text: 'Set the scale of a picture…', ribbon: 'Set Scale', icon: 'set_scale', tooltip: 'Say what a length on the picture is; dimensions, areas and scale bars then show real sizes' },
+  { id: 'structure', text: 'Structure file…', ribbon: 'Structure File', icon: 'structure', tooltip: 'Open a CIF, MOL, SDF, XYZ or PDB file as a molecule or a unit cell' },
   { id: 'equation', text: 'Equation…', icon: 'equation', tooltip: 'Type a formula; double-click it to change it' },
   { id: 'plot', text: 'Graph from data…', ribbon: 'Graph', icon: 'plot', tooltip: 'Paste columns or open a CSV file; double-click the graph to change it' },
   { id: 'scalebar', text: 'Scale bar…', ribbon: 'Scale Bar', icon: 'scalebar', tooltip: 'A true bar from the scale of the picture. It stays right when the picture is resized' },
@@ -268,12 +273,12 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Browse', large: ['browse:solids'] },
   ] },
   { name: 'Chemistry', groups: [
-    { label: 'Build', large: ['molecule', 'build_molecule', 'smiles', 'reaction'] },
+    { label: 'Build', large: ['molecule', 'structure', 'build_molecule', 'smiles', 'reaction'] },
     { label: 'Show', large: ['repr_menu'] },
     { label: 'Bonds', rows: [t('chem_single', 'chem_double', 'chem_triple'), t('chem_wedge', 'chem_hash', 'chem_hbond'), t('chem_chain')] },
     { label: 'Rings', rows: [t('chem_benzene'), t('chem_cyclohexane'), t('chem_cyclopentane')], text: true },
     { label: 'Atoms', large: ['more_atoms'], rows: [a('C', 'H', 'O', 'N'), a('S', 'P', 'F', 'Cl'), a('Br', 'I', 'OH', 'NH2')] },
-    { label: 'Crystals', large: [...CRYSTAL_CATEGORIES.map((_, i) => `crystals_${i}`), 'cells_menu'] },
+    { label: 'Crystals', large: [...CRYSTAL_CATEGORIES.map((_, i) => `crystals_${i}`), 'cells_menu', 'structure'] },
     { label: 'Browse', large: ['browse:molecules', 'browse:crystals'] },
   ] },
   { name: 'Arrange', groups: [
@@ -281,6 +286,7 @@ export const RIBBON_TABS: RibbonTab[] = [
     { label: 'Align', rows: [['align:left', 'align:top'], ['align:center', 'align:middle'], ['align:right', 'align:bottom']], text: true },
     { label: 'Space Evenly', large: ['spread_h', 'spread_v'] },
     { label: 'Group', large: ['group', 'ungroup', 'explode'] },
+    { label: 'Combine', large: ['unite', 'cutout', 'intersect', 'exclude'] },
     { label: 'Arrows', large: ['connect', 'attach'] },
     { label: 'Layers', large: ['new_layer'], rows: [['lock'], ['hide'], ['free_all']], text: true },
     { label: 'Turn & Flip', large: ['rotate_l', 'rotate_r', 'flip_h', 'flip_v'] },

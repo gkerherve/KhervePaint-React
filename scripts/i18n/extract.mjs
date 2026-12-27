@@ -14,12 +14,12 @@ import { keyOf, has, setWords } from '../../src/i18n/index.ts'
 
 const ROOT = fileURLToPath(new URL('../../src/', import.meta.url))
 const files = ['ui', 'app', 'canvas'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => /\.tsx?$/.test(f) && !/icons|ribbonModel|figures|examples/i.test(f)).map(f => join(ROOT, d, f)))
-files.push(join(ROOT, 'math/EquationEditor.tsx'), join(ROOT, 'math/MathEditWidget.tsx'), join(ROOT, 'math/equations.ts'), join(ROOT, 'math/editorData.ts'), join(ROOT, 'math/symbols.ts'), join(ROOT, 'mcp/McpDialog.tsx'), join(ROOT, 'core/mol/repr.ts'), join(ROOT, 'core/mol/reaction.ts'), join(ROOT, 'core/mol/build.ts'), join(ROOT, 'core/mol/model.ts'))
+files.push(join(ROOT, 'core/mol/files.ts'), join(ROOT, 'math/EquationEditor.tsx'), join(ROOT, 'math/MathEditWidget.tsx'), join(ROOT, 'math/equations.ts'), join(ROOT, 'math/editorData.ts'), join(ROOT, 'math/symbols.ts'), join(ROOT, 'mcp/McpDialog.tsx'), join(ROOT, 'core/mol/repr.ts'), join(ROOT, 'core/mol/reaction.ts'), join(ROOT, 'core/mol/build.ts'), join(ROOT, 'core/mol/model.ts'))
 const out = new Set()
 const words = s => /[A-Za-z]{2}/.test(s.replace(/\{\d\}/g, '')) && (/^[“"(]?[A-Z]/.test(s) || /\s/.test(s.trim()) || /^\{0\}/.test(s))
 const code = s => /^[a-z0-9 .:#%()-]*$/.test(s) && !/[a-z]{2,} [a-z]{2,} [a-z]{2,}/.test(s) || /[{}<>;=]{2}|https?:|=>|^M ?-?\d|var\(|rgb|^\.|kp:|url\(|^(Arial|Digit|Arrow|Ctrl)/.test(s) || /^[A-Z][a-z]+([A-Z][a-z]+)+$/.test(s)
 // Not words: names, formulas, fonts, code, units.
-const SKIP = [/^(BCC|FCC|CH3|COOH|OH|NH2|NO2|HC|Hg|Li|Na|Si|Cl|Br|Si, Fe|NFD|INPUT|TEXTAREA|JPEG|JSON config|Enter|Return|Escape|Backspace|Shift|Alt|Science|English|Français|Español)$/, /^(?!.*(names|Type)).*->/, /Helvetica|Segoe UI|sans-serif|Georgia|Verdana|Menlo|Palatino|Garamond|Futura|Courier|Times New|Trebuchet/,
+const SKIP = [/^(BEGIN|END|CA|CTAB|HETATM|H He B C .*)$/, /^(BCC|FCC|CH3|COOH|OH|NH2|NO2|HC|Hg|Li|Na|Si|Cl|Br|Si, Fe|NFD|INPUT|TEXTAREA|JPEG|JSON config|Enter|Return|Escape|Backspace|Shift|Alt|Science|English|Français|Español)$/, /^(?!.*(names|Type)).*->/, /Helvetica|Segoe UI|sans-serif|Georgia|Verdana|Menlo|Palatino|Garamond|Futura|Courier|Times New|Trebuchet/,
   /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Sun|Mon|Tue|Wed|Thu|Fri|Sat|(Today|Yesterday)( at)? \{0\}|\{0\} at \{1\})$/, /^(M\{|kdlg|dlg kdlg|titlebar|rb-corner|button, a|crystal unit cell|xMid|width=|molecule \{0\}|kPaint \{0\}|File: |© |ChatGPT \/|Claude Desktop \/)|(gradient|matrix|repeat|translate)\(/,
   // The equation editor's formulas, keys and drawing.
   /^\\[a-z]|□|\\square|^[∬∭]|^<(line|rect|text)|^stroke=|^(BUTTON|Tab|End|KherveTeX|Leftrightarrow|Rightarrow|Time \(s\)[, ].*)$/, /^Capital$/,

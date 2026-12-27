@@ -7,6 +7,7 @@ import { contentRect, newScene, type GroupItem, type ImageItem } from '../core/p
 import { sceneToSvg } from '../core/paint/paintRender.ts'
 import { specToItem } from '../core/paint/paintOps.ts'
 import { buildMolecule, COMPOUNDS } from '../core/mol/chem.ts'
+import type { Structure } from '../core/mol/files.ts'
 import type { Mol3D } from '../core/mol/model.ts'
 import { molecularFormula, REPR_MODES } from '../core/mol/repr.ts'
 import { ARROWS, autoBalance, balanceText, newReaction, parseEquation, reactionSpecs, STYLES, toEquation, type Reaction, type Species } from '../core/mol/reaction.ts'
@@ -16,6 +17,7 @@ import { build, placeReaction, take } from '../app/insert.ts'
 import { PRESETS, presetPx } from '../app/page.ts'
 import { getState, setSettings, setState, useStore } from '../app/store.ts'
 import { BuilderDialog } from './BuilderDialog.tsx'
+import { StructureDialog } from './StructureDialog.tsx'
 import { TiltDialog } from './TiltDialog.tsx'
 import { Guide } from './Guide.tsx'
 import { Frame } from './Frame.tsx'
@@ -156,6 +158,7 @@ export function AppDialogs() {
     case 'scalebar': return <ScaleBarDialog item={(d.data as GroupItem | undefined) ?? null} />
     case 'equation': return <EquationDialog item={(d.data as GroupItem | undefined) ?? null} />
     case 'plot': return typeof d.data === 'string' ? <PlotDialog item={null} data={d.data} /> : <PlotDialog item={(d.data as GroupItem | undefined) ?? null} />
+    case 'structure': return <StructureDialog data={d.data as Structure} />
     case 'panels': return <PanelsDialog />
     case 'builder': return <BuilderDialog start={(d.data as GroupItem | undefined) ?? null} />
     case 'tilt': return <TiltDialog item={d.data as GroupItem} />

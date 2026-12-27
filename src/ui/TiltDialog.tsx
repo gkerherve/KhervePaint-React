@@ -31,7 +31,7 @@ export function TiltDialog({ item }: { item: GroupItem }) {
     const mol = molOf(t)
     if (!mol) return ''
     // The cell in hand is shown in gold.
-    const mine = new Set(supercell(t.name, cells).members?.get(key) ?? [])
+    const mine = new Set(supercell(t, cells).members?.get(key) ?? [])
     const atoms = mol.atoms.map((a, i) => (mine.has(i) ? [a[0], a[1], a[2], a[3], '#e6b325'] as unknown as Atom3 : a))
     return pictureOf(groupFrom(modelSpecs(t, { ...mol, atoms }), 400, { x: 200, y: 200 }), 96, 0.03)
   }, [item, cells, tilts, key]) // eslint-disable-line react-hooks/exhaustive-deps

@@ -1100,3 +1100,37 @@ Type to build the equation · / fraction · ^ superscript · _ subscript · \ co
 Vectors & matrices|Vecteurs et matrices|Vectores y matrices|向量与矩阵
 Vertical axis|Axe vertical|Eje vertical|纵轴
 {0} columns, {1} rows|{0} colonnes, {1} lignes|{0} columnas, {1} filas|{0} 列，{1} 行
+Combine|Combiner|Combinar|组合形状
+Course of the chain|Tracé de la chaîne|Trazado de la cadena|链的走向
+Cut out|Découper|Recortar|剪去
+Cut the upper shapes out of the lowest one|Découpe les formes du dessus dans celle du dessous|Recorta las formas superiores de la inferior|从最下面的形状中剪去上面的形状
+Exclude|Exclure|Excluir|排除
+Hydrogens|Hydrogènes|Hidrógenos|氢原子
+Join shapes|Joindre les formes|Unir formas|合并形状
+Join the shapes picked, with a hole where they overlap|Joint les formes choisies, avec un trou là où elles se chevauchent|Une las formas elegidas, con un hueco donde se solapan|合并所选形状,重叠处留空
+Keep only what all the shapes picked have in common|Garde seulement ce que toutes les formes choisies ont en commun|Conserva solo lo que las formas elegidas tienen en común|只保留所选形状的共同部分
+Keep the overlap|Garder l’intersection|Conservar la intersección|保留重叠部分
+Make one shape of the shapes picked|Fait une seule forme des formes choisies|Hace una sola forma de las elegidas|把所选形状合成一个形状
+Nothing would be left of the shape.|Il ne resterait rien de la forme.|No quedaría nada de la forma.|该形状将不剩任何部分。
+Open a CIF, MOL, SDF, XYZ or PDB file as a molecule or a unit cell|Ouvre un fichier CIF, MOL, SDF, XYZ ou PDB comme molécule ou maille|Abre un archivo CIF, MOL, SDF, XYZ o PDB como molécula o celda unidad|将 CIF、MOL、SDF、XYZ 或 PDB 文件打开为分子或晶胞
+Overlap|Intersection|Intersección|重叠
+Pick two closed shapes or more first.|Choisissez d’abord deux formes fermées ou plus.|Elija primero dos o más formas cerradas.|请先选择两个或更多封闭形状。
+Structure|Structure|Estructura|结构
+Structure file|Fichier de structure|Archivo de estructura|结构文件
+Structure from a file|Structure d’un fichier|Estructura de un archivo|来自文件的结构
+Take out the overlap|Retirer l’intersection|Quitar la intersección|去除重叠部分
+These shapes do not overlap.|Ces formes ne se chevauchent pas.|Estas formas no se solapan.|这些形状没有重叠。
+Too many atoms to draw: fewer cells, or no hydrogens.|Trop d’atomes à dessiner : moins de mailles, ou sans hydrogènes.|Demasiados átomos: menos celdas o sin hidrógenos.|原子太多:请减少晶胞数或不显示氢原子。
+Unit cell|Maille|Celda unidad|晶胞
+{0} atoms|{0} atomes|{0} átomos|{0} 个原子
+{0} could not be read.|{0} n’a pas pu être lu.|No se pudo leer {0}.|无法读取 {0}。
+It has {0} atoms; kPaint draws up to {1}.|Il a {0} atomes ; kPaint en dessine jusqu’à {1}.|Tiene {0} átomos; kPaint dibuja hasta {1}.|它有 {0} 个原子;kPaint 最多绘制 {1} 个。
+It is not a MOL file.|Ce n’est pas un fichier MOL.|No es un archivo MOL.|这不是 MOL 文件。
+Its hydrogens are left out: there are too many atoms.|Ses hydrogènes sont omis : il y a trop d’atomes.|Se omiten sus hidrógenos: hay demasiados átomos.|原子太多,已省略氢原子。
+No atoms were found in it.|Aucun atome n’y a été trouvé.|No se encontraron átomos en él.|其中没有找到原子。
+The file does not list its symmetry, so only the atoms written in it are drawn.|Le fichier ne donne pas sa symétrie : seuls les atomes écrits sont dessinés.|El archivo no indica su simetría: solo se dibujan los átomos escritos.|文件未列出对称操作,因此只绘制其中写出的原子。
+The water is left out.|L’eau est omise.|Se omite el agua.|已省略水分子。
+It has no unit cell with atoms in it.|Il n’a pas de maille contenant des atomes.|No tiene una celda unidad con átomos.|其中没有含原子的晶胞。
+Its unit cell has more than {0} atoms.|Sa maille a plus de {0} atomes.|Su celda unidad tiene más de {0} átomos.|其晶胞超过 {0} 个原子。
+The file is a flat drawing; its shape in space was worked out.|Le fichier est un dessin à plat ; sa forme dans l’espace a été calculée.|El archivo es un dibujo plano; se calculó su forma en el espacio.|文件是平面图;其空间构型为计算所得。
+Merge|Fusionner|Fusionar|合并
